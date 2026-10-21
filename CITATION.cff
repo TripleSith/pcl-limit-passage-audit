@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this corpus or the protocol, please cite it as below."
+type: dataset
+title: "Limit-passage audit protocol (PCL): validation corpus"
+version: "1.0"
+date-released: "2026-10-21"
+authors:
+  - family-names: "Giménez"
+    given-names: "Dario"
+    affiliation: "Independent researcher, Montevideo, Uruguay"
+    email: "dario@onland.com.uy"
+doi: "10.5281/zenodo.ZENODO-CORPUS-DOI"
+license: "CC-BY-4.0"
+keywords:
+  - "proof verification"
+  - "passage to the limit"
+  - "mathematical analysis"
+  - "Navier-Stokes"
+  - "AI-assisted reading"
+  - "openai/math"
+abstract: >-
+  A reading protocol for long proofs in analysis that records every passage to a limit as a fixed
+  tuple and declares an objection only when a property is used on the limit object without a
+  certificate, reported with four mandatory data. The corpus contains the protocol, 33 case sheets
+  (47 cases in seven classes: historical errors, specificity controls, published refutations read
+  blind, live preprints, 24 unrefuted proofs read blind with 3793 limit records and 0 objections,
+  and author-corrected editions read blind with pre-registered ground truth), the blind readers'
+  reports verbatim, the integrator checks, verification scripts with their outputs, the
+  methodological article and two short mathematical notes. Text in Spanish; README, validation
+  report, article and notes in English.
+references:
+  - type: article
+    title: "A quasianalytic obstruction for flat forcing at the singular point of the OpenAI Navier-Stokes construction"
+    authors:
+      - family-names: "Giménez"
+        given-names: "Dario"
+    doi: "10.5281/zenodo.22925482"
+    year: 2026
+  - type: article
+    title: "Rotation invariance of curl f replaces analyticity in Theorem 1.1 of Constantin-Ignatova-Vicol"
+    authors:
+      - family-names: "Giménez"
+        given-names: "Dario"
+    doi: "10.5281/zenodo.23021281"
+    year: 2026

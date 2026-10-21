@@ -1,0 +1,16 @@
+R= 0.70  angular=+1.940502  (2pi/sqrt2)J1(sqrt2 R)=+1.940502
+R= 3.10  angular=-0.879790  (2pi/sqrt2)J1(sqrt2 R)=-0.879790
+R=11.00  angular=+0.711759  (2pi/sqrt2)J1(sqrt2 R)=+0.711759
+N=    5  L_N=+3.487632   (pi=3.141593)
+N=   20  L_N=+3.146149   (pi=3.141593)
+N=   80  L_N=+3.141593   (pi=3.141593)
+N=  320  L_N=+3.141593   (pi=3.141593)
+N= 1280  L_N=+3.141593   (pi=3.141593)
+R= 0.70  angular2=-0.354363  -pi J2(sqrt2 R)=-0.354363
+R= 3.10  angular2=-0.801463  -pi J2(sqrt2 R)=-0.801463
+N=   20  M_N=-1.570866   -2*M_N=+3.141732
+N=  320  M_N=-1.570796   -2*M_N=+3.141593
+N= 1280  M_N=-1.570796   -2*M_N=+3.141593
+Frullani (texto, con valor absoluto): -1.570796  = -pi/2? -1.570796
+Conclusion: L = pi > 0 = -2*M; el texto imprime '+2 h1h2/|h|^4 sin' donde va '-2 h1h2/|h|^4 cos';
+la conclusion C_0 > 0 es correcta; la errata de signo y de sin/cos es intermedia.

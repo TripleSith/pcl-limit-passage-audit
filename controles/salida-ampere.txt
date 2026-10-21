@@ -1,0 +1,23 @@
+ENTRADA A: a = 1/2, b = 1.5 (ab = 0.75 < 1): serie de derivadas uniformemente convergente
+   m         h=b^-m            D_h   derivada exacta (serie de derivadas) = -5.028750
+   2      4.444e-01      -3.033119
+   5      1.317e-01      -5.098700
+  10      1.734e-02      -5.452065
+  20      3.007e-04      -5.030800
+  30      5.215e-06      -5.028622
+  40      9.044e-08      -5.028788
+D_h converge a la derivada: el certificado (criterio M para la serie derivada) permite derivar.
+
+ENTRADA B: Weierstrass a = 1/2, b = 13 (ab = 6.5): sin certificado
+   m         h=b^-m            D_h    D_h - D_(h/b)
+   2      5.917e-03        67.3773 
+   4      3.501e-05      5967.3527        5899.9754
+   6      2.072e-07    194867.1488      188899.7961
+   8      1.226e-09   4661372.2046     4466505.0557
+  10      7.254e-12  32973552.6481    28312180.4435
+  12      4.292e-14 12788204558.7627 12755231006.1146
+  14      2.540e-16 247647103559.8933 234858899001.1306
+D_h no se estabiliza: oscila con amplitud del orden de (ab)^m -> infinito. El limite no existe.
+La propiedad 'el cociente incremental converge' se pierde en el limite h -> 0; el punto x0 es
+generico: ocurre en TODO x, no en puntos aislados. La serie de derivadas diverge: es el
+certificado que falta, y es exactamente el que la entrada A si tiene.

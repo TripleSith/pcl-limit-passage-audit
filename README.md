@@ -1,0 +1,92 @@
+# Limit-passage audit protocol (PCL) — validation corpus
+
+**Author:** Dario Giménez (independent researcher, Montevideo). **Assistance:** Claude Fable 5.1
+(Anthropic); external reviews of the two mathematical notes with ChatGPT (OpenAI).
+**License:** CC BY 4.0 for text, MIT for scripts. **Language of the corpus:** Spanish (this README
+and the validation report are in English).
+
+## What this is
+
+A reading protocol for long proofs in analysis. Every passage to a limit is recorded as a tuple
+R = (X_n, τ, S_n, P, label, certificate): the finite objects, the mode of convergence, the
+distinguished structure (an origin, an axis, a singular point, a terminal time), the property used,
+whether the property is used before (*pre*) or after (*post*) the limit, and the mechanism that
+carries it across. The decision rule is narrow: an **objection** is a *post* record with no
+certificate, reported with four mandatory data (the record, the property, the later step that uses
+it, the absence of certificate). Anything with fewer than four data is a suspicion, not an objection.
+
+The protocol was applied by AI readers working blind on text extracted from PDFs, with every
+objection independently verified (numerical model, PDF check, second implementation) before being
+recorded. Full description: `PROCEDIMIENTO.md` (14 catalogued operations, 7 verdict types, step
+6 "what the proof sacrifices / what it uses in excess", step 7 input/output model, step 8
+adversarial review). Short version: `PROCEDIMIENTO-facil.pdf`.
+
+## Validation summary
+
+See `VALIDATION.en.md` for the full table. In short:
+
+| Class | Cases | Outcome |
+|---|---|---|
+| Historical proofs with a known limit error | Cauchy 1821, Ampère 1806, Dirichlet 1857, Lebesgue 1905, Whitehead 1934, Lifshitz–Khalatnikov 1963 | Erroneous step located in each |
+| Specificity controls (error not of limit type) | Kempe 1879; OpenAI's withdrawn *Algebraicity of Weil classes on split abelian eightfolds* (pre-withdrawal source, sign error) | Kempe: declared out of scope, no verdict. Weil: 0 limit objections in 62 records, and the unverified sign convention named by the withdrawal notice marked "verify statement" |
+| Negative with a non-trivial certificate | Sacks–Uhlenbeck / Parker (bubbling) | Real certificate recognized, no objection |
+| Modern proofs with a published refutation, read blind | Chae 2007, Li 2008, Otelbaev 2013, Djitte 2025, Xiong–Zhang 2025 | Erroneous step located; three exact matches with the published refutation (Li, Otelbaev, Djitte) |
+| Live preprints, read blind | Ri 2026, Mishra 2025, Ramm 2017, Ramm 2020 | One verified objection with an infinite family of counterexamples (Ri); one empty hypothesis (Mishra); one declared conditional link (Ramm 2017); one verified objection on a published disputed paper (Ramm 2020) |
+| Unrefuted modern proofs, read blind (false-positive measure) | OpenAI 2026 (Lean formalization released), Gallagher–Koch–Planchon 2013, Tao 2016, Constantin–Ignatova–Vicol 2026, Córdoba–Martínez-Zoroa 2025, Palasek 2026, Alpöge–Buckmaster–Coiculescu 2026 (declared Lean formalization), seventeen model-generated openai/math manuscripts (Mumford–Shah 366, infinity-harmonic 377, De Giorgi dim 8 375, six-vertex GFF 225, double-dimer CLE₄ 226, Haldane gap 268 ×2, pointwise multiple ergodic averages 154 ×4, universal computation with Navier–Stokes forcing 376, trilinear Hilbert transform L³ bound 086, critical local smoothing for the 3D wave equation 079, Bochner–Riesz multipliers in ℝ³ 078, Schrödinger pointwise convergence at the exact Sobolev endpoint 080 ×2) | **0 objections** in 3793 records; three non-limit items published by an external automatic referee on 086 were not flagged by the blind readers (measured boundary of the method); a handful of verified typographical inconsistencies (e.g. constants in Tao 2016 §6; a sign in an intermediate display of CMZ p. 13) |
+| Author-corrected editions, read blind with pre-registered ground truth (positive control) | Previous editions of openai/math 233 (Ashkin–Teller), 232a/232b (Lipschitz heights), 376 (box transport), corrected 6 October 2026 | **All 9 repaired locations** among the readers' "merits review" items, 631 records, 0 objections; the repaired steps had been classified as delegated to an external citation or to a constant not exhibited; the four corrected sections, read blind as negatives: 208 records, 0 objections; a second pre-registered case (taming paper, a cited corollary applied outside its hypotheses) was located by the "attributed statement" column |
+
+Two short mathematical results came out of step 6 applied to the OpenAI construction, both
+conditional on Constantin–Ignatova–Vicol (arXiv:2609.20803) and on the blowup recorded in their
+Appendix A, and neither refuting the OpenAI proof:
+
+- *A quasianalytic obstruction for flat forcing at the singular point of the OpenAI Navier–Stokes
+  construction*, doi:10.5281/zenodo.22925482.
+- *Rotation invariance of curl f replaces analyticity in Theorem 1.1 of Constantin–Ignatova–Vicol*
+  (answers their Remark 2.5), doi:10.5281/zenodo.23021281.
+
+## Layout
+
+- `PROCEDIMIENTO.md`, `nota-metodologica.md`, `documento-tecnico.md`: the protocol, its
+  rationale, and the technical record.
+- `RESUMEN-HALLAZGOS.md`: table of all cases with outcome and value.
+- `controles/FICHA-*.md`: one uniform sheet per case (identification, preparation, inventory,
+  critical record, verdict). `controles/control-*.md`: the full control reports.
+- `controles/*.py` + `controles/salida-*.txt`: verification scripts and their outputs (step 7).
+- `controles/informes/`: the blind readers' reports, verbatim, and the integrator's checks.
+- `auditoria/`: the section-by-section audit of the OpenAI manuscript (185 records).
+- `teorema/`, `nota/`: the two mathematical notes (Markdown and LaTeX/PDF).
+- `paper/`: the methodological article (Markdown, LaTeX source, PDF), version 1.0.
+- `VALIDATION.md`: the validation report in English (all classes, one table per class).
+- `notes/ri-2026-note.md`: the short note on the counting error in arXiv:2601.15685.
+- `web/index.html`: a one-page overview written on 1 October 2026 (figures as of that date).
+
+Third-party PDFs and text extractions are not redistributed; each sheet gives the arXiv or DOI
+reference and the exact page/equation numbers used.
+
+## Reproducing a check
+
+```bash
+python controles/ri_check_v2.py
+python controles/cmz_c0_sign_check.py
+```
+
+Each script is self-contained (numpy/scipy/mpmath where noted) and prints the numbers quoted in
+the corresponding sheet.
+
+## Honest limits
+
+- Twenty-four unrefuted proofs give a false-positive measure, not an estimate. Three of the exact matches concern public refutations that may be in the readers' training data; the evidence that does not admit that explanation is Chae, Xiong–Zhang, Ri and the verified typographical inconsistencies.
+- The readers are AI models; results vary between runs. What is fixed is the registry format and
+  the four-data rule, which is what makes a reported objection checkable by a human.
+- The two mathematical notes have been reviewed adversarially (five passes with AI systems) and
+  checked against the cited unique-continuation theorem; they have not yet been reviewed by a human
+  expert. The authors they answer have been informed.
+- The author of the live preprint with the verified objection (Ri 2026) was contacted on 30 September
+  2026 and had not replied as of 21 October 2026; the authors of Constantin–Ignatova–Vicol were informed
+  on 28 September 2026 and had not replied as of the same date. Dates are recorded in the sheets.
+
+## Citation
+
+Giménez, D. (2026). *Limit-passage audit protocol (PCL): validation corpus*, version 1.0, 21 October 2026. Zenodo. doi:10.5281/zenodo.ZENODO-CORPUS-DOI
+
+Machine-readable metadata: `CITATION.cff`, `.zenodo.json`. License: `LICENSE.md`.

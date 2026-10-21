@@ -1,0 +1,17 @@
+EDO X' = -kappa X^(11/6), kappa=1.3, X0=2.0
+     s     EDO exacta  formula texto  formula (5/6)
+   0.5     0.88911457     0.79456168     0.88911457
+   1.0     0.55047671     0.47450376     0.55047671
+   3.0     0.20078056     0.16620893     0.20078056
+  10.0     0.05394643     0.04377650     0.05394643
+La formula del texto queda por DEBAJO de la solucion exacta: como cota superior es falsa; la correcta lleva el factor 5/6.
+
+Condicion (1.17): K < 1 con K = alpha/kappa.  kappa_texto = 6a/5 - C0v ;  kappa_correcta = (5/6)kappa_texto = a - (5/6) C0v
+   alpha    K texto   K correcto
+       6    0.96774   1.16129032
+      10    0.90909   1.09090909
+     100    0.84034   1.00840336
+   10000    0.83340   1.00008334
+100000000    0.83333   1.00000001
+Con la constante correcta K = alpha/(alpha - c) > 1 para TODO alpha: la condicion K < 1 de (1.17) es inalcanzable,
+y la desigualdad y' <= c y^K con K > 1 solo da control local en tiempo (explosion de la EDO de comparacion).

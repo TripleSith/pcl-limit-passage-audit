@@ -1,0 +1,280 @@
+<title>Semirrecta y Singularidad</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#F2F4F6; --paper:#FBFCFD; --ink:#1B2431; --ink-2:#4A5563; --muted:#7C8794;
+  --rule:#D5DAE0; --accent:#A3262B; --accent-soft:#F6E5E5; --point:#1F6F78; --point-soft:#E1EFF0;
+  --ok:#2E6B3A; --warn:#8A5A12; --code:#EEF1F4; --shadow:0 1px 2px rgba(27,36,49,.06);
+  --serif:"Bitter",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#12171E; --paper:#1A2028; --ink:#E7EBF0; --ink-2:#B6BEC8; --muted:#8C96A3;
+    --rule:#2C3541; --accent:#E0646A; --accent-soft:#3A2224; --point:#5FB8C2; --point-soft:#1C3236;
+    --ok:#7CC48A; --warn:#E0B060; --code:#232B35; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#12171E; --paper:#1A2028; --ink:#E7EBF0; --ink-2:#B6BEC8; --muted:#8C96A3;
+  --rule:#2C3541; --accent:#E0646A; --accent-soft:#3A2224; --point:#5FB8C2; --point-soft:#1C3236;
+  --ok:#7CC48A; --warn:#E0B060; --code:#232B35; --shadow:none;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;margin:0;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:820px;margin-inline:auto}
+header.hero{padding-block:48px 28px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.12;margin:10px 0 14px;text-wrap:balance}
+.lede{font-size:19px;color:var(--ink-2);max-width:62ch;margin:0 0 18px}
+.byline{font-size:14px;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 18px;padding-block:18px;border-bottom:1px solid var(--rule);font-size:14px}
+nav.toc a{color:var(--point);text-decoration:none;border-bottom:1px solid transparent}
+nav.toc a:hover,nav.toc a:focus-visible{border-bottom-color:var(--point);outline:none}
+section{padding-block:36px 8px}
+h2{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:26px 0 8px}
+p{max-width:66ch;margin:0 0 14px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px;font-family:var(--mono)}
+a{color:var(--point)}
+code,.m{font-family:var(--mono);font-size:.92em;background:var(--code);padding:1px 5px;border-radius:3px}
+pre{font-family:var(--mono);font-size:14px;line-height:1.5;background:var(--code);padding:14px 16px;border-radius:4px;overflow-x:auto;margin:0 0 16px;border-left:3px solid var(--rule)}
+pre.accent{border-left-color:var(--accent)}
+pre.point{border-left-color:var(--point)}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0 8px}
+.tile{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;box-shadow:var(--shadow)}
+.tile .k{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font-family:var(--serif);font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile .v.ok{color:var(--ok)} .tile .v.acc{color:var(--accent)} .tile .v.pt{color:var(--point)}
+.tile .d{font-size:14px;color:var(--ink-2);margin-top:4px}
+.graph{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin:14px 0 18px}
+.graph figure{margin:0;flex:1 1 260px;max-width:100%}
+.graph svg{width:100%;height:auto;max-width:100%;display:block}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:16px 18px}
+.card h4{font-family:var(--serif);font-size:17px;margin:0 0 8px}
+.card.accent{border-top:3px solid var(--accent)} .card.point{border-top:3px solid var(--point)}
+.card p{font-size:15.5px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+.tblwrap{overflow-x:auto;margin:0 0 18px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.ok{color:var(--ok)} td.bad{color:var(--accent);font-weight:600}
+.thm{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:4px;padding:16px 18px;margin:16px 0}
+.thm .lab{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.thm p{margin-bottom:8px}
+.thm.pt{border-left-color:var(--point)} .thm.pt .lab{color:var(--point)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px;max-width:66ch}
+.steps li{counter-increment:s;position:relative;padding-left:42px;margin-bottom:12px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--point-soft);color:var(--point);font-family:var(--mono);font-size:13px;font-weight:600;display:grid;place-items:center}
+.status{display:inline-block;font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:3px;background:var(--code);color:var(--ink-2)}
+.status.ok{background:var(--point-soft);color:var(--point)} .status.open{background:var(--accent-soft);color:var(--accent)}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:18px;font-size:14px;color:var(--muted)}
+footer p{max-width:none}
+@media (prefers-reduced-motion:no-preference){ .tile,.card{transition:border-color .15s} }
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Auditoría de límites · Navier–Stokes forzado · septiembre 2026</div>
+  <h1>Lo que el origen recuerda: una semirrecta, una singularidad y la fuerza que nadie puede ver</h1>
+  <p class="lede">Un principio elemental sobre límites que olvidan su origen, convertido en protocolo, aplicado a las 166 páginas de la prueba de OpenAI. Resultado: la prueba se sostiene, y su único sacrificio es forzoso.</p>
+  <div class="byline">Dario Giménez · con asistencia de Claude Fable 5.1 (Anthropic) · 22 de septiembre – 1 de octubre de 2026</div>
+  <p style="font-size:0.9em;border:1px solid #999;padding:6px 10px">Panorama escrito el 1 de octubre de 2026. Las cifras actualizadas al 21 de octubre (47 casos en siete clases; 24 pruebas sin refutación leídas en ciego, 3793 registros, 0 objeciones; controles positivos sobre ediciones corregidas) están en <code>README.md</code>, <code>VALIDATION.md</code> y <code>paper/pcl-paper.pdf</code> del corpus.</p>
+</header>
+
+<nav class="toc" aria-label="Secciones">
+  <a href="#principio">El principio</a>
+  <a href="#protocolo">El protocolo</a>
+  <a href="#auditoria">La auditoría</a>
+  <a href="#eslabon">El eslabón crítico</a>
+  <a href="#modelo">Entrada y salida</a>
+  <a href="#teorema">La obstrucción</a>
+  <a href="#limites">Dos límites</a>
+  <a href="#controles">Los controles</a>
+  <a href="#abierto">Lo abierto</a>
+</nav>
+
+<section id="principio">
+  <h2>El principio: 1,999… es 2, pero el origen sigue teniendo grado 1</h2>
+  <p class="sub">Límite enraizado frente a límite promediado</p>
+  <p>Tomá un camino con vértices 0, 1, …, n. Su grado medio es 2 − 2/(n+1) y tiende a 2. Pero el vértice 0 tiene grado 1 para todo n. No hay contradicción: son dos funcionales distintos sobre la misma sucesión, y la topología en la que se toma el límite decide cuál sobrevive.</p>
+  <div class="graph">
+    <figure>
+      <svg viewBox="0 0 320 90" role="img" aria-label="Límite enraizado: semirrecta con origen de grado 1">
+        <line x1="20" y1="45" x2="300" y2="45" stroke="var(--rule)" stroke-width="2"/>
+        <circle cx="20" cy="45" r="7" fill="var(--accent)"/>
+        <circle cx="70" cy="45" r="5" fill="var(--ink-2)"/><circle cx="120" cy="45" r="5" fill="var(--ink-2)"/>
+        <circle cx="170" cy="45" r="5" fill="var(--ink-2)"/><circle cx="220" cy="45" r="5" fill="var(--ink-2)"/>
+        <circle cx="270" cy="45" r="5" fill="var(--ink-2)"/>
+        <text x="20" y="75" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)" text-anchor="middle">deg = 1</text>
+        <text x="300" y="49" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--muted)">…</text>
+      </svg>
+      <figcaption>Raíz fija en el origen: el límite es la semirrecta ℕ.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 320 90" role="img" aria-label="Límite de Benjamini–Schramm: camino biinfinito, todo vértice de grado 2">
+        <line x1="10" y1="45" x2="310" y2="45" stroke="var(--rule)" stroke-width="2"/>
+        <circle cx="60" cy="45" r="5" fill="var(--ink-2)"/><circle cx="110" cy="45" r="5" fill="var(--ink-2)"/>
+        <circle cx="160" cy="45" r="7" fill="var(--point)"/><circle cx="210" cy="45" r="5" fill="var(--ink-2)"/>
+        <circle cx="260" cy="45" r="5" fill="var(--ink-2)"/>
+        <text x="160" y="75" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--point)" text-anchor="middle">deg = 2</text>
+        <text x="8" y="49" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--muted)">…</text>
+        <text x="300" y="49" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--muted)">…</text>
+      </svg>
+      <figcaption>Raíz elegida al azar: el límite es el camino biinfinito ℤ.</figcaption>
+    </figure>
+  </div>
+  <pre>lim F(X<sub>n</sub>)  ≠  F(lim X<sub>n</sub>)     cuando F depende de una estructura distinguida
+                                 que la convergencia usada no conserva.</pre>
+  <p>La versión analítica del mismo hecho: una propiedad que vale sobre un conjunto S<sub>τ</sub> de medida que tiende a cero es invisible para todo observable promediado, y solo sobrevive al límite sobre un conjunto fijo si un mecanismo de rigidez la propaga. El mecanismo típico es el teorema de identidad de las funciones analíticas. Una construcción orden por orden, con constantes que dependen del orden, produce cotas del tipo <span class="m">∀m ∃C<sub>m</sub></span>, que bastan para C<sup>∞</sup> y destruyen precisamente ese mecanismo.</p>
+</section>
+
+<section id="protocolo">
+  <h2>El protocolo: cuándo una propiedad perdida rompe una prueba</h2>
+  <p class="sub">Cinco pasos y un criterio</p>
+  <ol class="steps">
+    <li>Para cada límite, suma infinita, cutoff, promedio o extensión por cero, identificar la estructura distinguida involucrada.</li>
+    <li>Listar las propiedades que valen antes del límite.</li>
+    <li>Clasificar cada una como <strong>pre</strong> (usada solo sobre los objetos finitos) o <strong>post</strong> (invocada sobre el objeto límite).</li>
+    <li>Para cada propiedad post, exigir un certificado: demostración directa para el límite, o un mecanismo de rigidez explícito.</li>
+    <li>Marcar toda afirmación "existe una constante para toda una familia infinita" como eslabón crítico y verificarla aparte.</li>
+  </ol>
+  <div class="thm pt">
+    <div class="lab">Criterio de objeción</div>
+    <p>Una prueba tiene un hueco si y solo si existe una propiedad post sin certificado. Una propiedad pre que se pierde es un fenómeno real pero inocuo. La pregunta correcta no es "¿está entre las conclusiones?" sino "¿se aplica al objeto límite en algún paso posterior?".</p>
+  </div>
+  <p>Una formalización en Lean impone este protocolo automáticamente: no se puede usar una propiedad del límite sin demostrarla. El protocolo es lo que Lean hace, aplicado al manuscrito informal que la comunidad lee.</p>
+</section>
+
+<section id="auditoria">
+  <h2>La auditoría: 185 pasos al límite, ninguna objeción</h2>
+  <p class="sub">Cuatro lecturas independientes por tramos del manuscrito</p>
+  <div class="verdict">
+    <div class="tile"><div class="k">Pasajes revisados</div><div class="v">≈185</div><div class="d">límites, sumas, cutoffs, promedios, extensiones, integrales renormalizadas</div></div>
+    <div class="tile"><div class="k">Propiedades post sin certificado</div><div class="v ok">0</div><div class="d">la cadena de razonamiento está intacta</div></div>
+    <div class="tile"><div class="k">Aclaraciones menores</div><div class="v">6</div><div class="d">redacción esquemática, ninguna afecta la conclusión</div></div>
+    <div class="tile"><div class="k">Eslabón crítico</div><div class="v pt">Lemma 9.8</div><div class="d">la única uniformidad sobre una familia infinita que el límite necesita</div></div>
+  </div>
+  <p>El manuscrito trata explícitamente cada estructura distinguida que el principio señala. El eje r = 0 se maneja con representantes cartesianos y constantes de integración forzadas a cero por regularidad. Los bordes de soporte se pegan con planitud. El instante t = 1 se alcanza con límites unilaterales y un cubrimiento finito que marca el origen. La suma con cutoffs se controla comparando con una suma parcial fija, no heredando propiedades por continuidad.</p>
+  <h3>Las tres propiedades que sí se pierden</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Propiedad perdida</th><th>Dónde se usa</th><th>Clasificación</th></tr></thead>
+    <tbody>
+      <tr><td>Momento angular y flujo axial nulos, integrales (9.10)</td><td>Para cerrar el ciclo de corrección de una etapa a la siguiente</td><td><span class="status ok">pre</span></td></tr>
+      <tr><td>Uniformidad entre órdenes al extender la fuerza por t = 1</td><td>Nunca: los pasos posteriores usan cada orden por separado</td><td><span class="status">fuera de la cadena</span></td></tr>
+      <tr><td>Analiticidad de la fuerza</td><td>Nunca reclamada</td><td><span class="status">fuera de la cadena</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>La segunda es el fenómeno del principio en estado puro: el manuscrito lo declara en sus propias palabras ("the analytic neighborhoods may depend on the order"; "no simultaneous smallness of all derivative orders is required"). Lo que se pierde no es necesario para el enunciado de Clay, que solo pide fuerza infinitamente suave.</p>
+</section>
+
+<section id="eslabon">
+  <h2>El eslabón crítico: una ambigüedad de un glifo</h2>
+  <p class="sub">Lemma 9.8 y la escala S</p>
+  <p>El lema de suma exige que la pérdida de potencias de q por cada derivada sea independiente de la etapa. Las clases de coeficientes del manuscrito llevan factores <span class="m">S<sup>b</sup></span> con exponentes que dependen conjuntamente de etapa y orden. Si S fuera una potencia de 1/Q, la pérdida dependería de la etapa y el lema no aplicaría. La extracción del PDF pierde el glifo ℓ y la definición quedaba como "S = 2.", indecidible entre 2<sup>ℓ</sup> y ℓ².</p>
+  <pre class="point">q<sup>−N</sup> Q<sup>−M</sup> S<sup>C</sup> e<sup>−cS</sup>  ≤  C<sub>N</sub> exp( −c·ℓ²  +  (M+N)·ℓ·log 2  +  2C·log ℓ )  →  0</pre>
+  <p>La fórmula de planitud de la página 87, recuperada en modo crudo, solo cuadra con S = ℓ² y Q = 2<sup>−ℓ</sup>: cada uno de sus tres términos lo confirma. Una condición de pequeñez de la Sección 7.1 lo verifica por otra vía. Con S logarítmico, todos los factores dependientes de la etapa van a parar a potencias de log(1/q), que el lema absorbe, y las pérdidas reales vienen solo de la regla de la cadena y de la fase oscilatoria, fijas por derivada. <strong>El lema se sostiene.</strong></p>
+</section>
+
+<section id="modelo">
+  <h2>Entrada y salida: el mismo esquema con y sin uniformidad</h2>
+  <p class="sub">Modelo mínimo del lema de suma, 1200 dígitos de precisión</p>
+  <p>Correcciones Z<sub>j</sub>(q) = 2<sup>−j</sup> q<sup>j</sup> cos(q<sup>−μ<sub>j</sub></sup>), sumadas con cutoffs χ(2<sup>j</sup>q) y evaluadas en q<sub>k</sub> = 2<sup>−k</sup>, donde están activas exactamente las etapas 1 a k−1. Es el límite diagonal del manuscrito: q → 0 y número de etapas → ∞ a la vez. Todo es idéntico entre las dos entradas salvo una cosa.</p>
+  <div class="two">
+    <div class="card point"><h4>Entrada A · separable</h4><p>μ<sub>j</sub> = 1. Cada derivada cuesta q<sup>−2</sup>, independiente de la etapa. Cumple la hipótesis del lema.</p></div>
+    <div class="card accent"><h4>Entrada B · no separable</h4><p>μ<sub>j</sub> = j²/100. El costo por derivada crece con la etapa. No cumple la hipótesis.</p></div>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>k</th><th>q<sub>k</sub></th><th>|cola″| entrada A</th><th>|cola″| entrada B</th></tr></thead>
+    <tbody>
+      <tr><td class="num">20</td><td class="num">2<sup>−20</sup></td><td class="num ok">3.3e−46</td><td class="num ok">1.5e−44</td></tr>
+      <tr><td class="num">40</td><td class="num">2<sup>−40</sup></td><td class="num ok">2.3e−88</td><td class="num ok">4.0e−83</td></tr>
+      <tr><td class="num">48</td><td class="num">2<sup>−48</sup></td><td class="num ok">3.5e−105</td><td class="num">4.9e−24</td></tr>
+      <tr><td class="num">50</td><td class="num">2<sup>−50</sup></td><td class="num ok">1.9e−109</td><td class="num bad">1.6e+3</td></tr>
+      <tr><td class="num">60</td><td class="num">2<sup>−60</sup></td><td class="num ok">1.0e−130</td><td class="num bad">1.2e+213</td></tr>
+      <tr><td class="num">70</td><td class="num">2<sup>−70</sup></td><td class="num ok">9.2e−153</td><td class="num bad">1.5e+574</td></tr>
+    </tbody>
+  </table></div>
+  <p>La segunda derivada de la cola más allá de la etapa 10. En B el límite existe, es continuo, es C¹, y no es C² en el origen: cada suma parcial finita era infinitamente suave. Los cutoffs no lo rescatan, porque valen 1 cerca de q = 0 por diseño. Solo deciden desde qué q entra una etapa, no cómo se comporta cuando q → 0. En cualquier q &gt; 0 hay finitas etapas y todo es suave, como el grado medio que tiende a 2. En el límite el origen recuerda todas las etapas.</p>
+</section>
+
+<section id="teorema">
+  <h2>La obstrucción: la fuerza no está en ninguna clase cuasianalítica</h2>
+  <p class="sub">Tres líneas a partir de lo que el manuscrito ya prueba</p>
+  <p>El ingrediente decisivo está en el propio manuscrito: la fuerza es <em>plana</em> en el punto singular (0,1). Todas sus derivadas espacio-temporales valen cero allí, ecuación (10.6). Todo dato de Taylor finito en el punto singular dice "no hay fuerza". Y sin embargo Constantin, Ignatova y Vicol probaron que la fuerza no puede anularse idénticamente en ningún cilindro alrededor.</p>
+  <div class="thm">
+    <div class="lab">Lema 1 · propagación</div>
+    <p>Si una función de una clase cuasianalítica de Denjoy–Carleman es plana en un punto, es idénticamente nula en toda bola conexa alrededor, incluso restringida a un semiespacio. Se prueba restringiendo a rectas por el punto y extendiendo por cero.</p>
+  </div>
+  <div class="thm">
+    <div class="lab">Teorema A</div>
+    <p>La fuerza de la construcción de OpenAI no pertenece a ninguna clase cuasianalítica en ningún entorno espacio-temporal de (0,1), ni siquiera en el semientorno t ≤ 1.</p>
+    <p><em>Prueba.</em> Planitud + Lema 1 ⇒ fuerza idénticamente nula en un cilindro antes del instante singular ⇒ contradice el Corolario 2.3 de Constantin–Ignatova–Vicol. ∎</p>
+  </div>
+  <div class="thm">
+    <div class="lab">Teorema B · toda construcción de este tipo</div>
+    <p>Lo mismo vale para toda construcción de "residuo plano", es decir, orden por orden con cutoffs de escala decreciente y residuo que desaparece a todo orden, bajo hipótesis de rigidez con las que fuerza nula implicaría regularidad. En particular, ninguna construcción así puede tener fuerza analítica, cuasianalítica ni nula, y no puede servir de contraejemplo a la regularidad global sin fuerza, la alternativa (A) de Clay.</p>
+  </div>
+  <p>Constantin, Ignatova y Vicol excluyen la analiticidad espacial antes del instante singular, usando propagación de regularidad por la ecuación. El Teorema A excluye todas las clases cuasianalíticas, conjuntamente en espacio y tiempo, en el punto singular mismo, sin usar la ecuación. Son obstrucciones complementarias, y la segunda alcanza clases a las que la primera no llega.</p>
+  <h3>Las series con cutoffs dejan huella plana</h3>
+  <p>Con entradas polinómicas en cada etapa, la suma U(q) = Σ χ(2<sup>j</sup>q) q<sup>j</sup> tiene la misma serie de Taylor en 0 que 1/(1−q) − 1, y sin embargo difiere de ella:</p>
+  <pre class="accent">U(q<sub>k</sub>) − (1/(1−q<sub>k</sub>) − 1)  =  −q<sub>k</sub><sup>k</sup>/(1−q<sub>k</sub>)  ≠ 0,     |q<sub>k</sub><sup>k</sup>| = 2<sup>−k²</sup></pre>
+  <p>La diferencia es plana y no nula, así que la salida no es cuasianalítica aunque cada término sea un polinomio por un cutoff y la suma formal sea analítica. Más aún: como la diferencia decae como 2<sup>−k²</sup> y no como exp(−c·2<sup>k/(s−1)</sup>), la salida no está en ninguna clase de Gevrey. Verificado numéricamente en once puntos con coincidencia exacta.</p>
+</section>
+
+<section id="limites">
+  <h2>Dos límites de la misma familia de campos</h2>
+  <p class="sub">Qué conserva y qué pierde cada uno</p>
+  <div class="two">
+    <div class="card point"><h4>Límite a escala fija</h4><p>u(·,t) converge débilmente en L² a un campo con cota de energía, suave fuera del origen y no acotado en él: en el plano z = 0 queda el giro estático r<sup>−1−2h</sup>. Conserva la fuerza terminal. <strong>Pierde la dinámica del colapso:</strong> ni la tasa τ<sup>−A</sup> ni el perfil E.</p></div>
+    <div class="card accent"><h4>Límite reescalado · anclado en (0,1)</h4><p>La media angular reescalada por q<sup>A</sup> converge al perfil E con E(X<sub>in</sub>,0) = e₀ &gt; 0. Conserva el perfil dinámico y la tasa. <strong>Pierde la fuerza:</strong> cualquier fuerza acotada desaparece en el zoom.</p></div>
+  </div>
+  <p>Que la fuerza plana sea la conciliación entre los dos es una lectura, no un teorema: lo que el Teorema A prueba es que esa fuerza no puede ser cuasianalítica. La analogía con "grado medio 2, grado del origen 1" es una analogía.</p>
+</section>
+
+<section id="controles">
+  <h2>Los controles: 25 pruebas para saber si el procedimiento discrimina</h2>
+  <p class="sub">Positivos con error conocido, ciegos modernos y siete negativos sin refutación</p>
+  <p>Un procedimiento que siempre dice "objeción" no sirve, y uno que siempre dice "todo bien" tampoco. Se aplicó el mismo esquema, con ficha uniforme y verificación independiente de cada objeción, a veinticinco pruebas de distinto tipo.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Tipo</th><th>Casos</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Positivos históricos</td><td>Cauchy 1821, Lebesgue 1905, Dirichlet 1857, Whitehead 1934, Ampère 1806, Lifshitz–Khalatnikov 1963</td><td>En todos, el registro marcado es el paso que la historia corrigió, sin usar el contraejemplo</td></tr>
+      <tr><td>Especificidad</td><td>Kempe 1879 (cuatro colores)</td><td>Cero registros de límite: fuera de objeto, sin juicio</td></tr>
+      <tr><td>Ciegos modernos con error</td><td>Ri 2026, Chae 2007, Mishra 2025, Djitte 2025, Xiong–Zhang 2025, Li 2008, Otelbaev 2013 (ruso, leído como imágenes), Ramm 2020</td><td>Objeción localizada y verificada por cálculo en los ocho; en los tres con paso público (Djitte, Li, Otelbaev) coincide exactamente con lo publicado</td></tr>
+      <tr><td>Condicional honesto</td><td>Ramm 2017</td><td>Eslabón declarado como hipótesis: sin objeción</td></tr>
+      <tr><td><strong>Negativos modernos sin refutación</strong></td><td>Gallagher–Koch–Planchon 2013 (56 registros), Tao 2016 (108), Constantin–Ignatova–Vicol 2026 (99), Córdoba–Martínez-Zoroa 2025 (90), Palasek 2026 (56), Alpöge–Buckmaster–Coiculescu 2026 (127, Lean)</td><td><strong>Cero objeciones en 536 registros</strong>; erratas verificadas (constantes de Tao §6; signo intermedio de C₀ en Córdoba–Martínez-Zoroa) y observaciones de redacción. Con OpenAI (185, Lean): 0 en 721</td></tr>
+      <tr><td>Negativo largo</td><td>OpenAI 2026 (185 registros)</td><td>Cero objeciones; una limitación de alcance que produjo el Teorema A</td></tr>
+    </tbody>
+  </table></div>
+  <p>Lo que esto permite decir, con cautela: el criterio "objeción = propiedad usada tras el límite sin certificado, con cuatro datos" encuentra el paso erróneo en pruebas con error y no dispara sobre pruebas correctas densas en límites. Con siete negativos modernos (721 registros, dos pruebas con formalización en Lean) es una medida de falsos positivos, no una estimación. Lo que no permite decir: nada sobre errores que no sean de tipo límite, ni sobre las referencias que una prueba invoca sin reproducir.</p>
+</section>
+
+<section id="abierto">
+  <h2>Lo que queda abierto</h2>
+  <p class="sub">En orden de dificultad</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Enunciado</th><th>Estatus</th></tr></thead>
+    <tbody>
+      <tr><td>Protocolo y auditoría de ~185 pasajes</td><td><span class="status ok">hecho</span></td></tr>
+      <tr><td>Validación del protocolo con 25 controles (incluidos siete negativos modernos en ciego, dos con Lean)</td><td><span class="status ok">hecho</span></td></tr>
+      <tr><td>Lemma 9.8 verificado; S = ℓ² establecido</td><td><span class="status ok">hecho</span></td></tr>
+      <tr><td>Lema 1, Teorema A, Teorema B, Proposiciones C y D</td><td><span class="status ok">demostrados</span></td></tr>
+      <tr><td>¿Está la fuerza en alguna clase de Gevrey G<sup>s</sup>, s &gt; 1? La planitud no lo obstruye.</td><td><span class="status open">abierto</span></td></tr>
+      <tr><td>Versión autocontenida: no anulación del residuo sin citar a CIV</td><td><span class="status open">abierto</span></td></tr>
+      <tr><td>Reemplazar la analiticidad por invariancia rotacional de curl f (Remark 2.5 de CIV): lema de propagación de simetría por continuación única de Stokes (Saut–Temam, Fabre–Lebeau, Fabre) más Baire; tercera obstrucción sobre la fuerza de OpenAI</td><td><span class="status ok">resuelto; nota publicada (doi:10.5281/zenodo.23021281) y enviada a CIV el 28-09-2026</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>El resumen honesto: la perspectiva no localiza errores en la solución presentada. Caracteriza con precisión qué sacrifica esa solución para cerrar, prueba que el sacrificio es forzoso, y explica por qué le impide extenderse al problema sin fuerza.</p>
+</section>
+
+<footer>
+  <p>Fuentes: OpenAI, <a href="https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf">Finite Time Blowup for Navier–Stokes</a> (8-09-2026) · Constantin, Ignatova, Vicol, <a href="https://arxiv.org/abs/2609.20803">arXiv:2609.20803</a> (17-09-2026) · D. Giménez, nota cuasianalítica <a href="https://doi.org/10.5281/zenodo.22925482">doi:10.5281/zenodo.22925482</a> y nota de invariancia <a href="https://doi.org/10.5281/zenodo.23021281">doi:10.5281/zenodo.23021281</a> · <a href="https://www.claymath.org/news/navier-stokes-announcement/">Clay Mathematics Institute</a> (11-09-2026). Los teoremas de CIV son incondicionales; su aplicación a la construcción de OpenAI, y por tanto el Teorema A, dependen de que esa construcción tenga las propiedades que enuncia, cuya evaluación formal sigue abierta.</p>
+</footer>
+</div>

@@ -1,0 +1,82 @@
+Sanidad: b(1)=0.5000 b(2)=0.7500 b(3)=1.1675 (texto: 0.5, 0.75, 1.1675); max b(j) fuera de ventanas ampliadas, j<=400: 1.4348
+Ventanas de a (k, inicio, fin): [(1, 3, 5), (2, 14, 18), (3, 253, 259)]
+
+Tabla para comprobar a mano, n = 16 (log2 n + 2 = 6, que esta en la ventana ampliada [3,6] de k=1):
+  k   2k  j0(2k)  a(j0)  b(j0(2k))  j0 en S?
+  1    2       2  1.000     0.7500        no
+  2    4       3  1.585     1.1675        si
+  3    6       4  2.000     1.5837        si
+  4    8       4  2.000     1.5837        si
+  5   10       5  2.322     1.9528        si
+  6   12       5  2.322     1.9528        si
+  7   14       5  2.322     1.9528        si
+  8   16       5  2.322     1.9528        si
+  9   18       6  1.000     1.4764        si
+ 10   20       6  1.000     1.4764        si
+ 11   22       6  1.000     1.4764        si
+ 12   24       6  1.000     1.4764        si
+ 13   26       6  1.000     1.4764        si
+ 14   28       6  1.000     1.4764        si
+ 15   30       6  1.000     1.4764        si
+ 16   32       6  1.000     1.4764        si
+suma = 24.7076 ; A(16) = suma/16 = 1.5442 ; cota del texto: 3
+
+Enumeracion directa de A(n) = (1/n) sum_{k<=n} b(j0(2k)) para n = 2^p (sin agrupar):
+   p  A(n) directa  parte fuera de S / n  parte dentro de S / n cota del texto |S|*max b / n
+   4        1.5442                0.0469                 1.4974                     0.488209
+   8        1.0936                1.0000                 0.0936                     0.030513
+  12        1.7114                0.5028                 1.2086                     0.002936
+  14        3.0060                0.1257                 2.8803                     0.001529
+  15        3.4194                0.0628                 3.3565                     0.000936
+  16        3.7104                0.0314                 3.6789                     0.000550
+  17        3.1055                0.0157                 3.0898                     0.000305
+  18        2.4279                0.0079                 2.4201                     0.000168
+  La columna 'cota del texto' es lo que (3.12)-(3.13) usa para la parte dentro de S: |S(log2 n+2)| * max b.
+  Es minuscula porque cuenta cada indice diadico l una vez; la 'parte dentro de S' real suma sobre todos los k con j0(2k) = l.
+
+Lecturas alternativas (n = 2^17):
+  j0 = ceil(log2 k)+1,  b(j0(2k))  [lectura principal, (3.8)] A = 3.106
+  j0 = floor(log2 k)+1, b(j0(2k))                      A = 3.710
+  j0 = floor(log2 k)+1, b(j0(k))                       A = 3.419
+  j0 = ceil(log2 k)+1,  b(j0(k))                       A = 3.710
+
+Contraste: si la suma fuera sobre INDICES DIADICOS l <= log2 n + 2 (lo que el texto acota), entonces
+  p=15: (1/m) sum_{l<=m} b(l) = 1.640  (acotado, como afirma el texto), pero A(2^p) = 3.419
+  p=17: (1/m) sum_{l<=m} b(l) = 1.809  (acotado, como afirma el texto), pero A(2^p) = 3.106
+  p=258: (1/m) sum_{l<=m} b(l) = 1.240  (acotado, como afirma el texto), pero A(2^p) = nan
+  (para p = 258 la enumeracion directa no es viable: ver la tabla agrupada siguiente)
+
+Calculo exacto agrupado con la lectura principal (techo): j0(2k) = l  <=>  2^(l-3) < k <= 2^(l-2).
+Se comprueba primero que coincide con la enumeracion directa en p <= 18.
+  p=15: directa 3.4194  agrupada 3.4194
+  p=17: directa 3.1055  agrupada 3.1055
+    p  A(2^p) techo  ceil(log2 n)+2 en S?  log2 log2 n
+   12         1.711                    si         3.58
+   14         3.006                    si         3.81
+   15         3.419                    si         3.91
+   16         3.710                    si         4.00
+   17         3.106                    si         4.09
+   18         2.428                    si         4.17
+   20         1.545                    no         4.32
+  100         1.000                    no         6.64
+  252         4.493                    si         7.98
+  253         5.805                    si         7.98
+  254         6.682                    si         7.99
+  255         7.232                    si         7.99
+  256         7.564                    si         8.00
+  257         7.761                    si         8.01
+  258         6.119                    si         8.01
+  259         4.429                    si         8.02
+  260         3.149                    si         8.02
+  300         1.000                    no         8.23
+  maximo en p <= 397: A = 7.761 en p = 257
+
+Prueba analitica (familia infinita, sin umbral n0 posible): J_m = 2^(2^m), n_m = 2^(J_m - 2).
+  Exactamente la mitad de los k <= n_m cumplen j0(2k) = J_m (los k con 2^(J_m-3) < k <= 2^(J_m-2)),
+  y b(J_m) >= 2^(-J_m-1) * 2^(J_m) a(J_m) = a(J_m)/2 = log2(J_m)/2 = 2^(m-1)  (J_m esta en la ventana de a).
+  Luego A(n_m) >= (1/2) b(J_m) >= 2^(m-2) -> infinito. Verificacion (agrupado exacto, pesos 2^(l-J-1)):
+    m     J_m        n_m     A(n_m)    b(J_m)  2^(m-1)  2^(m-2)
+    1       4        2^2   1.271241    1.5837        1      0.5
+    2      16       2^14   3.005959    3.5781        2      1.0
+    3     256      2^254   6.681841    7.5586        4      2.0
+    4   65536    2^65534  14.359346   15.5312        8      4.0

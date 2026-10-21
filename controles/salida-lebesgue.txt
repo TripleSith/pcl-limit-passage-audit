@@ -1,0 +1,19 @@
+ENTRADA A (secciones compactas, certificado = compacidad)
+     N   |pi(∩A_n)|   |∩pi(A_n)|
+     1     1.000000     1.000000
+    10     0.100000     0.100000
+   100     0.010000     0.010000
+  1000     0.001000     0.001000
+1000000     0.000001     0.000001
+limite N->inf: ∩A_n = {(0,y): 0<=y<=M},  pi(∩A_n) = {0}, medida 0;  ∩pi(A_n) = {0}, medida 0.  IGUALES.
+
+ENTRADA B (secciones no acotadas, sin certificado)
+     N   |pi(∩A_n)|   |∩pi(A_n)|
+     1     1.000000     1.000000
+    10     1.000000     1.000000
+   100     1.000000     1.000000
+  1000     1.000000     1.000000
+1000000     1.000000     1.000000
+limite N->inf: ∩A_n = {(0,y): y>=0},  pi(∩A_n) = {0}, medida 0;  ∩pi(A_n) = [0,1], medida 1.  DISTINTOS.
+A cada N finito las dos medidas coinciden (1 y 1); la igualdad se pierde exactamente en el paso al limite.
+Estructura distinguida: cada x>0 fijo tiene testigos y_N = N x que escapan a infinito; x = 0 es el unico punto cuyo testigo no escapa.

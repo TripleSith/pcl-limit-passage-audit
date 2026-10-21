@@ -1,0 +1,21 @@
+{
+  "title": "Limit-passage audit protocol (PCL): validation corpus",
+  "version": "1.0",
+  "publication_date": "2026-10-21",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {"name": "Giménez, Dario", "affiliation": "Independent researcher, Montevideo, Uruguay"}
+  ],
+  "description": "<p>A reading protocol for long proofs in analysis that records every passage to a limit as a fixed tuple (finite objects, mode of convergence, distinguished structure, property used, pre/post label, certificate) and declares an objection only when a property is used on the limit object without a certificate, reported with four mandatory data. The corpus contains the protocol, 33 case sheets covering 47 cases in seven classes (historical limit errors; specificity controls; published refutations read blind; live preprints; 24 unrefuted proofs read blind, 3793 limit records, 0 objections; author-corrected editions of openai/math manuscripts read blind with pre-registered ground truth, all 9 repaired locations found), the blind AI readers' reports verbatim, the integrator's checks against the cited PDFs, verification scripts with their outputs, the methodological article and two short mathematical notes on the OpenAI Navier&ndash;Stokes construction. Readers: Claude Fable 5.1 (Anthropic); external reviews with ChatGPT (OpenAI). Text in Spanish; README, validation report, article and notes in English. Third-party papers are not redistributed.</p>",
+  "keywords": ["proof verification", "passage to the limit", "mathematical analysis", "Navier-Stokes equations", "AI-assisted reading", "openai/math", "registry protocol"],
+  "language": "spa",
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.22925482", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.23021281", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
+    {"identifier": "arXiv:2601.15685", "relation": "reviews", "resource_type": "publication-preprint", "scheme": "arxiv"},
+    {"identifier": "arXiv:2609.20803", "relation": "references", "resource_type": "publication-preprint", "scheme": "arxiv"}
+  ],
+  "notes": "Version 1.0, 21 October 2026. The author of arXiv:2601.15685 (verified objection, separate note in notes/) was contacted on 30 September 2026 and the authors of arXiv:2609.20803 on 28 September 2026; neither had replied as of 21 October 2026."
+}

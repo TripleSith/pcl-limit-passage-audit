@@ -1,0 +1,154 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\Ro}{\mathcal{R}}
+\newcommand{\Pa}{\mathcal{P}}
+
+\title[Rotation-invariant curl replaces analyticity in CIV]{Rotation invariance of the curl of the force replaces analyticity in the regularity theorem of Constantin, Ignatova and Vicol}
+\author{Dario Gim\'enez}
+\address{Independent researcher, Montevideo, Uruguay}
+\email{dario@onland.com.uy}
+\date{September 27, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Constantin, Ignatova and Vicol (arXiv:2609.20803) prove that a suitable weak solution of the forced 3D Navier--Stokes equations which satisfies anisotropic Type II bounds on its angular mean and is exactly axisymmetric on a collapsing core is regular at the putative singular point, provided the force is bounded in $C^2$ up to the singular time and real analytic in space (their Theorem 1.1). They ask (Remark 2.5) whether the analyticity assumption may be replaced by the rotation invariance of $\curl f$. We answer affirmatively: the rotation invariance of $\curl f$, together with the exact axisymmetry on the core, propagates the symmetry to the whole ball by the classical unique continuation theorem for linearized Stokes systems (Saut--Temam, Fabre--Lebeau, Fabre), the required time thickness of the core being supplied by a Baire category argument. No analyticity and no regularity of the core radius are used. Consequently, at a singular point of this type the curl of the force cannot be rotation invariant on any space-time cylinder around the point; for the construction announced by OpenAI this gives, conditionally on the blowup, a third obstruction on the force.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and statements}
+
+We use the notation of \cite{CIV}. Let $Q = B(1)\times(-1,0)$ and let $(u,\pi)$ be a suitable weak solution of the forced Navier--Stokes equations
+\begin{equation}\label{eq:NS}
+\partial_t u + (u\cdot\nabla)u - \Delta u + \nabla\pi = f,\qquad \dv u = 0,
+\end{equation}
+on $Q$, smooth on compact subsets of $Q$ (hence $f$ is smooth there as well). For $\theta\in[0,2\pi)$ let $Q_\theta$ be the rotation of angle $\theta$ about the $z$-axis, $(\Ro_\theta u)(x,t) = Q_\theta u(Q_\theta^{-1}x,t)$, $\Pa u = \frac1{2\pi}\int_0^{2\pi}\Ro_\theta u\,d\theta$ the angular mean, $v=\Pa u$ and $w = u - v$. The hypotheses of \cite[Theorem 1.1]{CIV} are: the $C^2$ bound on the force
+\begin{equation}\label{eq:C2}
+M_f := \sup_{-1<t<0}\|f(\cdot,t)\|_{C^2_x(B(1))}<\infty;
+\end{equation}
+the spatial analyticity of $f$, locally uniformly on cylinders compactly contained in $Q$ \cite[(1.6)]{CIV}; the anisotropic Type II bounds \cite[(1.7)]{CIV} on $v$ and its derivatives up to order two on $B(1)$, with some $0<h<1/2$; and the exact axisymmetry on a collapsing core,
+\begin{equation}\label{eq:core}
+\text{for each } t\in(-1,0) \text{ there is } \rho(t)\in(0,1) \text{ with } w(\cdot,t)=0 \text{ on } B(\rho(t)),
+\end{equation}
+with no regularity and no lower bound assumed on $\rho$. The rotation invariance of the curl of the force is
+\begin{equation}\label{eq:curl}
+\Ro_\theta(\curl f) = \curl f \quad\text{on } Q,\ \text{for every } \theta\in[0,2\pi).
+\end{equation}
+In \cite[Remark 2.5]{CIV} it is shown that \eqref{eq:curl} follows from analyticity and \eqref{eq:core}, and it is asked whether \eqref{eq:curl} may replace the analyticity assumption in Theorem 1.1.
+
+\begin{lemma}[Propagation of symmetry]\label{lem:sym}
+Let $(u,\pi)$ solve \eqref{eq:NS} on $Q$, smooth on compact subsets of $Q$, with a force satisfying \eqref{eq:curl}. If $u$ satisfies \eqref{eq:core}, then $u = \Pa u$ on $Q$.
+\end{lemma}
+
+The lemma uses only the equation and interior smoothness: neither \eqref{eq:C2}, nor the Type II bounds, nor any analyticity.
+
+\begin{theorem}\label{thm:main}
+Let $(u,\pi)$ be a suitable weak solution of \eqref{eq:NS} on $Q$, smooth on compact subsets of $Q$, satisfying \eqref{eq:C2}, the anisotropic bounds \cite[(1.7)]{CIV} for some $0<h<1/2$, \eqref{eq:core} and \eqref{eq:curl}. Then $u = v$ on $Q$ and $(0,0)$ is a regular point.
+\end{theorem}
+
+This is \cite[Theorem 1.1]{CIV} with the analyticity assumption \cite[(1.6)]{CIV} replaced by \eqref{eq:curl}. Since \eqref{eq:curl} follows from (1.6) and \eqref{eq:core} by \cite[Remark 2.5]{CIV}, Theorem \ref{thm:main} contains \cite[Theorem 1.1]{CIV}.
+
+\begin{corollary}[The force at a singular point]\label{cor:force}
+Assume \eqref{eq:C2}, the bounds \cite[(1.7)]{CIV} for some $0<h<1/2$, and \eqref{eq:core}. If $(0,0)$ is a singular point, then $\curl f$ is not rotation invariant on any cylinder $B(R)\times(-\delta,0)$, $0<R\le 1$, $0<\delta\le 1$. In particular $f$ is not axisymmetric, not even modulo gradients, on any space-time neighborhood of the singular point.
+\end{corollary}
+
+\begin{corollary}[The OpenAI construction]\label{cor:openai}
+With the properties of the construction of \cite{OpenAI} recorded in \cite[Appendix A]{CIV} (Claims A.1 and A.2 give \eqref{eq:core} and the bounds (1.7); Section A.6 gives \eqref{eq:C2} and the solution class), and conditionally on the blowup \cite[(A.13)]{CIV}, the curl of the force of that construction is not rotation invariant on any cylinder around $(0,0)$.
+\end{corollary}
+
+This adds to the two obstructions of \cite[Section A.6]{CIV} (the force neither vanishes identically near the singular point nor is real analytic there) and to the quasianalytic obstruction of \cite{Gimenez}. It gives no quantitative bound on the asymmetry.
+
+\section{The unique continuation theorem}
+
+We use the following classical result in the form of \cite[Theorem 1.4]{Fabre}, which extends \cite{SautTemam} (coefficients $C^1$, $C^2$) and \cite{FabreLebeau} (bounded first order coefficients).
+
+\begin{theorem}[Saut--Temam, Fabre--Lebeau, Fabre]\label{thm:UCP}
+Let $\Omega\subset\R^n$ be a bounded, connected, regular open set, $n\ge 2$, $T>0$, and $a^j_{kl}, b^j_{kl}\in L^\infty_{\rm loc}(\Omega\times(-T,T))$, $1\le j,k,l\le n$. Let $(u,\pi)\in L^2_{\rm loc}(-T,T;H^1_{\rm loc}(\Omega))^n\times L^2_{\rm loc}(\Omega\times(-T,T))$ solve
+\[
+\partial_t u_j - \Delta u_j + a^j_{kl}\,\partial_k u_l + \partial_k\big(b^j_{kl}\,u_l\big) = \partial_j\pi,\qquad \dv u = 0\qquad\text{in }\Omega\times(-T,T).
+\]
+If $u$ vanishes on a nonempty open set $O\subset\Omega\times(-T,T)$, then $u$ vanishes on the horizontal component $C(O) = \{(x,t)\in\Omega\times(-T,T) : \exists\,x_0,\ (x_0,t)\in O\}$.
+\end{theorem}
+
+No boundary conditions and no time regularity of the coefficients are required. We apply it with $\Omega = B(1)$ and the time interval $(-1,0)$ shifted to $(-\tfrac12,\tfrac12)$. Since our coefficients are smooth on compact subsets, the version of \cite{SautTemam} already suffices.
+
+\section{Proofs}
+
+\begin{proof}[Proof of Lemma \ref{lem:sym}]
+\emph{Step 1: equivariance.} Fix $\theta$. The rotation $Q_\theta$ is proper and preserves $B(1)$ and the compact subsets of $Q$. Put $G := \Ro_\theta u$ and $\pi_\theta := \pi\circ Q_\theta^{-1}$. From $\partial_k G_j = (Q_\theta)_{jm}(Q_\theta)_{kn}\,(\partial_n u_m)\circ Q_\theta^{-1}$ one gets $(G\cdot\nabla)G = \Ro_\theta[(u\cdot\nabla)u]$, $\Delta G = \Ro_\theta(\Delta u)$, $\nabla\pi_\theta = \Ro_\theta(\nabla\pi)$ and $\dv G = 0$. Hence $(G,\pi_\theta)$ solves \eqref{eq:NS} on $Q$ with force $\Ro_\theta f$, and is smooth on compact subsets of $Q$.
+
+\emph{Step 2: the equation of the difference.} Since $\curl$ commutes with proper rotations, \eqref{eq:curl} gives $\curl(f-\Ro_\theta f)=0$ on $Q$. As $B(1)$ is star-shaped,
+\[
+\varphi_\theta(x,t) := \int_0^1 x\cdot (f-\Ro_\theta f)(sx,t)\,ds
+\]
+is smooth on compact subsets of $Q$ and $\nabla\varphi_\theta = f - \Ro_\theta f$. Let $F := u - G$. Subtracting the two equations and using $(u\cdot\nabla)u - (G\cdot\nabla)G = (u\cdot\nabla)F + (F\cdot\nabla)G$,
+\[
+\partial_t F - \Delta F + (u\cdot\nabla)F + (F\cdot\nabla)G = \nabla\Pi,\qquad \dv F = 0,\qquad \Pi := \varphi_\theta - \pi + \pi_\theta,
+\]
+with $\Pi$ smooth on compact subsets of $Q$. Since $\dv F = 0$ we have $(F\cdot\nabla)G_j = \sum_k\partial_k(G_jF_k)$, so $F$ solves the system of Theorem \ref{thm:UCP} with
+\[
+a^j_{kl} = u_k\,\delta_{jl},\qquad b^j_{kl} = G_j\,\delta_{kl},
+\]
+which are smooth on compact subsets of $Q$; and $(F,\Pi)$ lies in the required class.
+
+\emph{Step 3: time thickness of the core.} The field $w = u - \Pa u$ is continuous on $Q$. For $r>0$ let $S_r := \{t\in(-1,0) : w(\cdot,t)\equiv 0 \text{ on } B(r)\}$; by continuity of $w$, $S_r$ is closed in $(-1,0)$. By \eqref{eq:core}, $(-1,0) = \bigcup_{m\ge1} S_{1/m}$. Let $J\subset(-1,0)$ be a nondegenerate compact interval. By the Baire category theorem in $J$, some $S_{1/m}\cap J$ has nonempty interior in $J$, so there is an open interval $I\subset J$ with $w = 0$ on $B(1/m)\times I$. On $B(1/m)$, for $t\in I$, we have $u = v$; since $v$ is $\Ro_\theta$-invariant and $Q_\theta$ preserves the ball, $F = v - \Ro_\theta v = 0$ on the nonempty open set $O := B(1/m)\times I$.
+
+\emph{Step 4: unique continuation.} Theorem \ref{thm:UCP} with $\Omega = B(1)$ gives $F = 0$ on $C(O) = B(1)\times I$. Doing this for every $J$, the union $D$ of the intervals $I$ so obtained is dense in $(-1,0)$ and $F = 0$ on $B(1)\times D$. Since $F$ is continuous on $Q$, $F\equiv 0$ on $Q$, that is $\Ro_\theta u = u$ for every $\theta$. Averaging in $\theta$ gives $u = \Pa u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+By Lemma \ref{lem:sym}, $u = v$ on $Q$, which is \cite[(2.5)]{CIV}. From there the argument is that of \cite[Section 2.2]{CIV} verbatim: averaging \eqref{eq:NS} over the rotations leaves the velocity terms unchanged and replaces $\pi$ and $f$ by their angular means; $(u,\bar\pi,\bar f)$ is an axisymmetric suitable weak solution with $\|\bar f\|_{C^2}\le CM_f$; the bounds (1.7) on $v$ are the bounds (1.11) on $u$; and \cite[Theorem 1.3]{CIV}, which uses only \eqref{eq:C2} and (1.11) \cite[Remark 1.2(a)]{CIV}, makes $(0,0)$ regular.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:force}]
+This is the contrapositive. Given a cylinder $B(R)\times(-\delta,0)$ on which \eqref{eq:curl}, \eqref{eq:C2}, (1.7) and \eqref{eq:core} hold, choose $0<r<\min\{R,\sqrt\delta\}$ and restrict to $B(r)\times(-r^2,0)$, where all hypotheses are inherited by restriction. The Navier--Stokes scaling $u\mapsto ru(r\,\cdot,r^2\,\cdot)$, $f\mapsto r^3 f(r\,\cdot,r^2\,\cdot)$ of \cite[footnote 3]{CIV} carries this cylinder to $Q$; $\curl f_r = r^4(\curl f)(r\,\cdot,r^2\,\cdot)$ and rotations about the $z$-axis commute with dilations, so \eqref{eq:curl} is preserved; \eqref{eq:core} is preserved with $\tilde\rho(s) = \min\{\rho(r^2 s)/r,\,1/2\}>0$; \eqref{eq:C2} and (1.7) are preserved with constants changed by fixed powers of $r$. Theorem \ref{thm:main} would then make $(0,0)$ regular.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:openai}]
+By \cite[Section A.6]{CIV} the construction is a suitable weak solution of the required class with \eqref{eq:C2} on a cylinder $B(R_0)\times(-\tau_0(c),0)$, and \cite[Claims A.1 and A.2]{CIV} give \eqref{eq:core}, with $\rho(t) = c\sqrt{-t}$, and the bounds (1.7). Apply Corollary \ref{cor:force}.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[What is replaced]
+In \cite{CIV} the analyticity of $f$ is used at exactly one point \cite[Section 2.3]{CIV}: to make $u(\cdot,t)$ real analytic at each fixed time (Kahane's theorem) and apply the identity theorem to $F$ at that fixed time, so that the core radius and the analyticity radii may tend to zero at unrelated rates. Here the certificate couples different times, and the time thickness it needs is extracted from \eqref{eq:core} as stated, by Baire, without any regularity of $\rho$. No hypothesis is added: \eqref{eq:curl} replaces (1.6). Lemma \ref{lem:sym} isolates the contribution.
+\end{remark}
+
+\begin{remark}[Exact vanishing]
+The argument does not replace the exact vanishing in \eqref{eq:core} by smallness (\cite[Remark 2.4]{CIV}): Theorem \ref{thm:UCP} requires vanishing on an open set. A version with vanishing of infinite order at the origin and a merely smooth force would require a strong unique continuation property for the linearized system; the result of \cite{IK} for Navier--Stokes with non-analytic forcing requires Gevrey-type hypotheses and further conditions and does not apply as it stands. We leave this open. Under the analyticity assumption (1.6), on the other hand, \eqref{eq:core} may be weakened to vanishing of infinite order of $w(\cdot,t)$ at $x=0$ for each $t$, since $F_\theta(\cdot,t)$ is then real analytic on the connected ball \cite[Corollary 2.2]{CIV}; this is consistent with \cite[Remark 2.4]{CIV}, where the authors state that they do not know how to replace exact vanishing by an algebraic rate of smallness.
+\end{remark}
+
+\begin{remark}[Two complementary obstructions]
+The quasianalytic obstruction of \cite{Gimenez} and Corollary \ref{cor:force} constrain different properties of the force. The former combines flatness at the singular point with quasianalyticity to force local vanishing, contradicting the non-vanishing consequence of \cite[Corollary 2.3]{CIV}. The latter uses unique continuation for the velocity difference to propagate rotational symmetry. They therefore give complementary restrictions, on regularity and on symmetry.
+\end{remark}
+
+\subsection*{Acknowledgments and disclosure}
+This note was developed with the assistance of Claude (Anthropic), and the argument and exposition were subsequently reviewed with Claude and ChatGPT (OpenAI). The author takes responsibility for the statements and proofs.
+
+\begin{thebibliography}{9}
+\bibitem{CIV} P. Constantin, M. Ignatova, V. Vicol, \emph{Regularity of asymptotically axisymmetric solutions to the 3D Navier--Stokes equations with analytic forcing}, arXiv:2609.20803, 17 September 2026.
+\bibitem{Fabre} C. Fabre, \emph{Uniqueness results for Stokes equations and their consequences in linear and nonlinear control problems}, ESAIM: Control, Optimisation and Calculus of Variations 1 (1996), 267--302.
+\bibitem{FabreLebeau} C. Fabre, G. Lebeau, \emph{Prolongement unique des solutions de l'\'equation de Stokes}, Comm. Partial Differential Equations 21 (1996), 573--596.
+\bibitem{SautTemam} J.-C. Saut, R. Temam, \emph{Generic properties of Navier--Stokes equations}, Indiana Univ. Math. J. 29 (1980), 427--445; cited in \cite[p.~269]{Fabre} as the origin of the unique continuation theorem with $C^1$, $C^2$ coefficients.
+\bibitem{IK} M. Ignatova, I. Kukavica, \emph{Strong unique continuation for the Navier--Stokes equation with non-analytic forcing}, J. Dynam. Differential Equations 25 (2013), 1--15.
+\bibitem{Gimenez} D. Gim\'enez, \emph{A quasianalytic obstruction for flat forcing at the singular point of the OpenAI Navier--Stokes construction}, Zenodo (23 September 2026), doi:10.5281/zenodo.22925482.
+\bibitem{OpenAI} OpenAI, \emph{Finite time blowup for Navier--Stokes}, manuscript, 8 September 2026.
+\end{thebibliography}
+
+\end{document}

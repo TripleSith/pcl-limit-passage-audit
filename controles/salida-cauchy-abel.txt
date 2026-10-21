@@ -1,0 +1,20 @@
+ENTRADA A: sum sin(nx)/n^2  (certificado: criterio M de Weierstrass)
+     N  S_N(pi-0.1)   sup|S_N-g|   S_N(pi-pi/N)
+    10    0.06535    0.05494    0.21724
+    50    0.06946    0.01109    0.04355
+   200    0.06926    0.00128    0.01089
+  1000    0.06927    0.00006    0.00218
+  5000    0.06927    0.00000    0.00044
+limite g(pi-0.1) =    0.06927;  g(pi) =    0.00000  (continuo en pi)
+
+ENTRADA B: serie de Abel  (sin certificado: convergencia solo puntual)
+     N  S_N(pi-0.1)   sup|S_N-f|   S_N(pi-pi/N)    S_N(pi)
+    10    0.93791    1.56667    1.69224    0.00000
+    50    1.49042    1.56683    1.82042    0.00000
+   200    1.50054    1.56686    1.84408    0.00000
+  1000    1.51198    1.56687    1.85037    0.00000
+  5000    1.52252    1.56687    1.85162    0.00000
+limite f(pi-0.1) =    1.52080;  f(pi^-) =    1.57080;  f(pi) = 0;  f(pi^+) =   -1.57080
+prediccion diagonal (Gibbs): S_N(pi-pi/N) -> Si(pi) =    1.85194  >  pi/2 =    1.57080
+prediccion sup:              sup|S_N-f| >= pi/2 - o(1) =    1.57080 para todo N (S_N(pi)=0, f(pi^-)=pi/2, S_N continua)
+                             el sobrepaso de Gibbs, Si(pi) - pi/2 =    0.28114, es el segundo efecto, por encima de f

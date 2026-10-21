@@ -1,0 +1,16 @@
+Norma anisotropa de v(.,0) sobre el cilindro D_r x (-r,r), perfil f(xh/|x3|)/|x3|, f = 1_{D_1}
+         r     p1=inf,p2=2     p1=3,p2=3   p1=4,p2=8/3
+     1e+00          1.7725        4.2089        3.3906
+     1e-01          1.7725        4.2089        3.3906
+     1e-02          1.7725        4.2089        3.3906
+     1e-03          1.7725        4.2089        3.3906
+     1e-04          1.7725        4.2089        3.3906
+
+Norma global del perfil en D_1 x (-1,1):
+  p1 = inf, p2 = 2 : sup_x3 ||v(.,x3)||_2 = sqrt(pi) = 1.772454 (finita); ||v||_{L^2(R^3)}^2 = 2 pi (finita)
+  p1 = 3, p2 = 3: ||v(.,x3)||_{p2} = c |x3|^(-1/3)  =>  int_{|x3|<1} |x3|^-1 dx3 = INFINITA: el perfil no esta en el espacio
+  p1 = 4, p2 = 2.67: ||v(.,x3)||_{p2} = c |x3|^(-1/4)  =>  int_{|x3|<1} |x3|^-1 dx3 = INFINITA: el perfil no esta en el espacio
+=> La constancia de N(r) es invariancia de escala. Con p1 = inf el perfil pertenece al espacio y la norma sobre
+   cilindros que se contraen NO tiende a 0 (vale ||f||_{L^2} para todo r). Con p1 < inf, toda funcion del espacio
+   tiene norma -> 0 sobre cilindros que se contraen (convergencia dominada). El paso (2.55) carece de certificado
+   exactamente en el caso p1 = inf que el texto destaca (Remark 1.7).

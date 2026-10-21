@@ -1,0 +1,37 @@
+PASS: defining sum and recurrence for b(j), j=1..419
+PASS: direct enumeration == correct grouping == averaged recurrence, p=0..18
+
+n=16:
+  l=2, multiplicity=1, b(l)=0.750000000, in S=False
+  l=3, multiplicity=1, b(l)=1.167481250, in S=True
+  l=4, multiplicity=2, b(l)=1.583740625, in S=True
+  l=5, multiplicity=4, b(l)=1.952834360, in S=True
+  l=6, multiplicity=8, b(l)=1.476417180, in S=True
+  actual special-index sum=23.957637381
+  |S(6)|*max(b)=7.811337440
+PASS: (3.12) intermediate |S|*max(b) bound is violated
+
+Average A(2^p) = 2^(-p) sum_{k=1}^{2^p} b(j0(2k)):
+  p=  4, A=1.544227336
+  p= 14, A=3.005959425
+  p= 15, A=3.419372239
+  p= 16, A=3.710363633
+  p= 17, A=3.105520573
+  p= 18, A=2.427929665
+  p=100, A=1.000000000
+  p=254, A=6.681840935
+  p=255, A=7.231979366
+  p=256, A=7.564325946
+  p=257, A=7.760533176
+  p=258, A=6.119451690
+  p=300, A=1.000000000
+
+Arbitrarily late violations: J_m=2^(2^m), p=J_m-2
+  m=1, J=4, p=2, b(J)=1.583740625, A(2^p)=1.271240625, exact lower bound=0.5
+  m=2, J=16, p=14, b(J)=3.578107265, A(2^p)=3.005959425, exact lower bound=1
+  m=3, J=256, p=254, b(J)=7.558611043, A(2^p)=6.681840935, exact lower bound=2
+  m=4, J=65536, p=65534, b(J)=15.531232113, A(2^p)=14.359346106, exact lower bound=4
+
+Proof: at n=2^(J_m-2), exactly n/2 values of k map to j0(2k)=J_m;
+b(J_m) >= a(J_m)/2 = 2^(m-1), so A(n) >= 2^(m-2) -> infinity.
+This contradicts the uniform bound in (3.12) for every possible n0.

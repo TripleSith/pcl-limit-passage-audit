@@ -1,0 +1,21 @@
+Sucesion minimizante u_n(x) = arctan(n x)/arctan(n), u_n(±1) = ±1, admisible para todo n.
+
+ENTRADA A: I(u) = ∫ u'^2  (certificado: coercividad + semicontinuidad debil en H^1). Minimo = 2 en u = x.
+       n       I(u_n)     |u_n(0)|
+       1      2.08381        1.273
+      10      7.25499        6.798
+     100     64.48030       64.070
+    1000    637.43112      637.025
+   10000   6367.00837     6366.603
+I(u_n) crece: u_n NO es minimizante para I; el minimizador u = x existe y es admisible.
+
+ENTRADA B: J(u) = ∫ (x u')^2  (Weierstrass; sin certificado: el peso se anula en x = 0)
+       n       J(u_n)     |u_n(0)|  ||u_n - sign||_L2
+       1     0.462670        1.273           0.748568
+      10     0.063400        6.798           0.374602
+     100     0.006366       64.070           0.130221
+    1000     0.000637      637.025           0.041887
+   10000     0.000064     6366.603           0.013280
+J(u_n) -> 0 = inf J, pero |u_n'(0)| -> infinito y u_n -> sign(x), que no es admisible.
+El infimo no se alcanza: la propiedad 'estar en la clase admisible' se pierde en el limite,
+exactamente en la estructura distinguida x = 0, donde el peso x^2 no ve la pendiente.

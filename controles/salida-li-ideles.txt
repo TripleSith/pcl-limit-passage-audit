@@ -1,0 +1,11 @@
+         N    prod_{p<=N}(1-1/p)    e^-gamma/log N
+        10              0.228571          0.243839
+       100              0.120317          0.121919
+      1000              0.080965          0.081280
+     10000              0.060885          0.060960
+    100000              0.048753          0.048768
+   1000000              0.040638          0.040640
+
+El producto tiende a 0 (como 1/log N): la medida de {x_p unidad para todo p} es 0, y J es union
+numerable de trasladados/variantes de ese conjunto => medida(J) = 0 en A. La extension por cero de h
+es nula c.p.d. y no puede sostener las integrales sobre A de (7.13)-(7.14).

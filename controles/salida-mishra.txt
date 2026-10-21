@@ -1,0 +1,37 @@
+Punto fijo x* de x = log(e+x): 1.420370
+
+(a),(b): L_j(r) para varios r y j
+   j           r=0           r=1          r=10       r=1e+06
+   1      1.000000      1.313262      2.543040     13.815513
+   2      1.313262      1.394149      1.660382      2.805406
+   3      1.394149      1.414014      1.476744      1.709046
+   5      1.418833      1.419999      1.423634      1.436531
+  10      1.420369      1.420370      1.420373      1.420383
+  30      1.420370      1.420370      1.420370      1.420370
+Todos los L_j(r) >= 1 y convergen a x* ~ 1.42 sea cual sea r: infinitos niveles no aportan decaimiento en r.
+
+(c),(d): log10 del producto truncado prod_{j<=N}(1+L_j(r))^{delta_j}.
+   delta_j = 1: NO cumple la hipotesis del paper (sum 1/j! = e-1 < inf); el Teorema 31(1) del paper afirma que
+   inf delta_j > 0 implica sum delta_j/j! = inf, y delta_j = 1 es contraejemplo. delta_j = j!: SI cumple (sum 1 = inf).
+
+   delta_j = 1:
+     N       log10 prod, r=0       log10 prod, r=1      log10 prod, r=10   log10 prod, r=1e+06  log10 cota 2^sum
+     1                 0.301                 0.364                 0.549                 1.171             0.301
+     2                 0.665                 0.743                 0.974                 1.751             0.602
+     3                 1.044                 1.126                 1.368                 2.184             0.903
+     5                 1.811                 1.894                 2.139                 2.967             1.505
+     8                 2.962                 3.045                 3.291                 4.119             2.408
+    12                 4.498                 4.581                 4.826                 5.655             3.612
+
+   delta_j = j!:
+     N       log10 prod, r=0       log10 prod, r=1      log10 prod, r=10   log10 prod, r=1e+06  log10 cota 2^sum
+     1                 0.301                 0.364                 0.549                 1.171             0.301
+     2                 1.029                 1.123                 1.399                 2.332             0.903
+     3                 3.304                 3.419                 3.763                 4.928             2.709
+     5                58.523                58.683                59.170                60.841            46.058
+     8             17747.509             17747.887             17749.049             17753.112         13917.520
+    12         200753391.386         200753399.127         200753423.238         200753508.508     157425536.635
+
+Con sum delta_j = inf el producto diverge para TODO r (ya con delta_j = j! supera 1e30 en N = 5).
+=> Phi(r) = 1/producto = 0 para todo r; la condicion (12) es ||(-Delta)^{1/4}u0||_{Lq} <= 0; solo u0 = 0 la cumple.
+=> El espacio de la Definicion 17, {f : ||(-Delta)^{1/4}f||_{Lq} <= C Phi(||f||)}, es {0}.

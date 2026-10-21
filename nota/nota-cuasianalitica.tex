@@ -1,0 +1,178 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\CM}{C^{M}}
+
+\title[A quasianalytic obstruction for flat forcing]{A quasianalytic obstruction for flat forcing at the singular point of the OpenAI Navier--Stokes construction}
+\author{Dario Gim\'enez}
+\date{September 2026. Draft.}
+
+\begin{document}
+
+\begin{abstract}
+The force in the finite-time blowup construction announced by OpenAI \cite{OpenAI}, whose correctness is under evaluation and on whose stated properties all conclusions about it below are conditional, is smooth and, by construction, flat at the singular point $(x,t)=(0,1)$: every space--time derivative vanishes there. Constantin, Ignatova and Vicol \cite{CIV} proved that, under two structural properties of that construction, the force cannot vanish identically on any cylinder around the singular point, and cannot be real analytic in space locally uniformly in time before the singular time. We observe that flatness at a point, combined with the Denjoy--Carleman theorem, upgrades the second statement in a different direction: the force belongs to no quasianalytic Denjoy--Carleman class in any space--time neighbourhood of the singular point, not even in the half-neighbourhood $\{t\le 1\}$. The quasianalyticity argument is elementary; its only PDE input is the local non-vanishing conclusion of Constantin--Ignatova--Vicol. It applies verbatim to any construction whose force is flat at an isolated singular point and satisfies a rigidity hypothesis of the type proved in \cite{CIV}. Whether the force may lie in a non-quasianalytic Gevrey class is left open; a lower bound on the size of the force near the singular point of the form $\exp(-C\log^2(1/d))$ would suffice to exclude every Gevrey class.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and statements}
+
+OpenAI \cite{OpenAI} announced the following result. For every $\nu>0$ there exist a force $f\in C_c^\infty(\R^3\times(0,\infty);\R^3)$, a compact set $K\subset\R^3$ and smooth fields $(u,p)$ on $\R^3\times[0,1)$ with
+\begin{equation}\label{eq:NS}
+\partial_t u+(u\cdot\nabla)u-\nu\Delta u+\nabla p=f,\qquad \nabla\cdot u=0,\qquad u(\cdot,0)=0,
+\end{equation}
+$\operatorname{supp}u(\cdot,t)\cup\operatorname{supp}p(\cdot,t)\subset K$ for $t<1$, $\sup_{t<1}\|u(t)\|_{L^2}<\infty$ and $\limsup_{t\to1}\|u(t)\|_{L^\infty}=\infty$ \cite[Theorem~1.1]{OpenAI}. The singular point is $(x,t)=(0,1)$ and it is isolated: away from the origin every space--time derivative of $u$ has a one-sided limit as $t\to1$ \cite[Theorem~3.1(ii)]{OpenAI}. We refer to this as the OpenAI construction. Its correctness is under evaluation. The theorems of \cite{CIV} are unconditional; their application to the OpenAI construction, recorded in \cite[Appendix~A]{CIV}, depends on that construction having the properties stated in \cite{OpenAI}. All conclusions below concerning the OpenAI construction are conditional on those stated properties; the lemmas of Section~2 and the example in Remark~\ref{rem:example} are not.
+
+Constantin, Ignatova and Vicol \cite{CIV} isolated two properties of the construction: (i) the angular mean of the velocity satisfies anisotropic Type~II bounds \cite[(1.7)]{CIV}, and (ii) the velocity is exactly axisymmetric on a collapsing core $B(c\sqrt{1-t})$ \cite[(1.8)]{CIV}. They proved that if the force is bounded in $C^2$ up to the singular time and real analytic in space, locally uniformly in time on compact subintervals of $(0,1)$, then the point is regular \cite[Theorem~1.1]{CIV}. Consequently \cite[Corollary~2.3 and \S A.6]{CIV}, conditionally on the blowup, the force of the OpenAI construction is not spatially analytic in that sense, and does not vanish identically on any cylinder $B(R)\times(1-\delta,1)$.
+
+Their proof of the analytic case uses the equation in an essential way: Kahane's theorem propagates spatial analyticity from the force to the solution, and the identity theorem then propagates axisymmetry from the collapsing core to a fixed ball. That mechanism is not available for general quasianalytic classes, for which no propagation theorem of Kahane type is known to us.
+
+The purpose of this note is to point out that a different, elementary mechanism, whose only input from the equation is the non-vanishing statement of \cite{CIV}, yields non-membership in \emph{every} quasianalytic Denjoy--Carleman class, jointly in space and time, at the singular point. The input is a property that the OpenAI construction has by design: its force is flat at $(0,1)$.
+
+\begin{theorem}\label{thm:A}
+Let $f$ be the force of the OpenAI construction \cite[Theorem~1.1]{OpenAI}, for any fixed viscosity, and assume the conclusions of \cite[Corollary~2.3]{CIV} for it. Let $M=(M_n)_{n\ge0}$ be any sequence for which the Denjoy--Carleman class $\CM$ is quasianalytic. Then for every $0<r<1$,
+\[
+f\notin \CM\bigl(B_r(0,1)\cap\{t\le1\}\bigr),\qquad\text{and in particular}\qquad f\notin\CM\bigl(B_r(0,1)\bigr),
+\]
+where $B_r(0,1)$ is the ball of radius $r$ about $(0,1)$ in $\R^3\times\R$.
+\end{theorem}
+
+The statement for the half-ball is the stronger one: it concerns only the force on the time interval where the solution exists, and does not involve the extension of $f$ past $t=1$.
+
+\begin{theorem}\label{thm:B}
+Let $(u,p,f)$ be a smooth solution of \eqref{eq:NS} on $\R^3\times[0,T)$ with $f\in C^\infty(\R^3\times[0,T])$, and let $(x_0,T)$ be a singular point of $u$ at which $f$ is flat: $\partial_x^\alpha\partial_t^j f(x_0,T)=0$ for all $\alpha,j$. Suppose that $(u,p,f)$ satisfies, on some cylinder around $(x_0,T)$, hypotheses under which the identical vanishing of $f$ on a smaller cylinder $B(x_0,R)\times(T-\delta,T)$ would force $(x_0,T)$ to be a regular point. Then $f$ belongs to no quasianalytic Denjoy--Carleman class on any half-neighbourhood $B_r(x_0,T)\cap\{t\le T\}$ with $0<r<T$, and no $C^\infty$ extension of $f$ past $t=T$ belongs to such a class on a full neighbourhood of $(x_0,T)$.
+\end{theorem}
+
+The hypotheses of \cite[Theorem~1.1]{CIV} (suitable weak solution smooth on compact subsets, the $C^2$ bound (1.5), the Type~II bounds (1.7) and the axisymmetric core (1.8)), applied with zero force, are an instance of the rigidity hypothesis in Theorem~\ref{thm:B}, since the zero force is analytic. Flatness of the force at the singular point is not implied by smooth extendability; it is an additional property of schemes in which the momentum residual is made to vanish to infinite order at the singularity, which is how \cite{OpenAI} obtains the smooth extension \cite[Lemma~5.4, Proposition~9.9, Lemma~10.2]{OpenAI}.
+
+\begin{corollary}\label{cor:B}
+No construction as in Theorem~\ref{thm:B} can have a force that is real analytic, quasianalytic, or identically zero near the singular point. In particular, no such construction produces a singularity with identically vanishing force near the singular point, and hence none can serve as a counterexample to global regularity for the unforced equations, alternative (A) of \cite{Fefferman}.
+\end{corollary}
+
+\section{Denjoy--Carleman classes and a propagation lemma}
+
+\begin{definition}
+Let $M=(M_n)_{n\ge0}$ be a sequence of positive numbers. For an open set $\Omega\subset\R^d$, $\CM(\Omega)$ is the set of $f\in C^\infty(\Omega)$ such that for every compact $K\subset\Omega$ there are $C,A>0$ with
+\begin{equation}\label{eq:class}
+|\partial^\alpha f(x)|\le C\,A^{|\alpha|}M_{|\alpha|}\qquad(x\in K,\ \alpha\in\N_0^d).
+\end{equation}
+If $H\subset\R^d$ is a closed half-space, $\CM(\Omega\cap H)$ is the set of $f\in C^\infty(\Omega\cap H)$, meaning that all derivatives extend continuously to $\Omega\cap H$, satisfying \eqref{eq:class} on compact subsets of $\Omega\cap H$. The class is \emph{quasianalytic} if every $g\in\CM(I)$, $I\subset\R$ an open interval, with $g^{(n)}(p)=0$ for all $n$ at some $p\in I$, vanishes identically on $I$.
+\end{definition}
+
+The Denjoy--Carleman theorem \cite{Carleman,Hormander} characterises quasianalyticity: for logarithmically convex $M$ with $M_0=1$, the class $\CM$ is quasianalytic if and only if $\sum_{n\ge1}M_{n-1}/M_n=\infty$, equivalently $\sum_n M_n^{-1/n}=\infty$. The analytic class ($M_n=n!$) is quasianalytic; the Gevrey classes $G^s$ ($M_n=(n!)^s$, $s>1$) are not. We shall only use the definition.
+
+\begin{lemma}[restriction to lines]\label{lem:lines}
+Let $f\in\CM(\Omega)$, $p\in\Omega$, $v\in\R^d$ with $|v|=1$, and $a>0$ with $p+sv\in\Omega$ for $0\le s<a$. Then $g(s)=f(p+sv)$ satisfies, on compact subsets of $[0,a)$, $|g^{(n)}(s)|\le C(A\sqrt d)^nM_n$ with the constants of \eqref{eq:class}. The same holds with $\Omega$ replaced by $\Omega\cap H$ when $p+sv\in\Omega\cap H$ for $0\le s<a$.
+\end{lemma}
+
+\begin{proof}
+By the chain rule and the multinomial theorem,
+\begin{align*}
+|g^{(n)}(s)|&=\Bigl|\sum_{|\alpha|=n}\frac{n!}{\alpha!}v^\alpha\,\partial^\alpha f(p+sv)\Bigr|
+\le C A^nM_n\sum_{|\alpha|=n}\frac{n!}{\alpha!}|v^\alpha|\\
+&= C A^nM_n\Bigl(\sum_{i=1}^d|v_i|\Bigr)^n\le C(A\sqrt d)^nM_n,
+\end{align*}
+where the last step is the Cauchy--Schwarz inequality $\sum_i|v_i|\le\sqrt d\,|v|$.
+\end{proof}
+
+\begin{lemma}[one-sided flatness]\label{lem:onesided}
+Let $g\in C^\infty([0,a))$ with $|g^{(n)}(s)|\le CA^nM_n$ on $[0,a)$ and $g^{(n)}(0)=0$ for all $n\ge0$. Let $\tilde g$ be the extension of $g$ by zero to $(-a,a)$. Then $\tilde g\in C^\infty((-a,a))$, $|\tilde g^{(n)}|\le CA^nM_n$ on $(-a,a)$, and $\tilde g^{(n)}(0)=0$ for all $n$.
+\end{lemma}
+
+\begin{proof}
+On $(-a,0)$ all derivatives of $\tilde g$ vanish, and on $[0,a)$ they are those of $g$. At $0$ the one-sided derivatives of every order agree, both being zero. A function which is $C^\infty$ on $(-a,0]$ and on $[0,a)$, with all one-sided derivatives matching at $0$, is $C^\infty$ on $(-a,a)$: by induction on $n$, $\tilde g^{(n)}$ is continuous, and $\tilde g^{(n+1)}(0)$ exists and equals the common one-sided value by the mean value theorem applied to $\tilde g^{(n)}$ on each side. The bounds are inherited from $g$ and from the zero function.
+\end{proof}
+
+\begin{lemma}[propagation]\label{lem:prop}
+Let $\CM$ be quasianalytic, $B\subset\R^d$ an open ball centred at $p$, and $H$ either $\R^d$ or a closed half-space with $p\in\partial H$. Let $f\in\CM(B\cap H)$ be flat at $p$, that is, $\partial^\alpha f(p)=0$ for all $\alpha$. Then $f\equiv0$ on $B\cap H$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in B\cap H$, $x\ne p$, and $v=(x-p)/|x-p|$. The segment $\{p+sv:0\le s<a\}$ with $a$ the distance from $p$ to $\partial B$ lies in $B\cap H$ because $B$ is a ball centred at $p$ and $H$ is a half-space with $p$ on its boundary (or $H=\R^d$). Choose $a'$ with $|x-p|<a'<a$. By Lemma~\ref{lem:lines}, $g(s)=f(p+sv)$ satisfies $|g^{(n)}|\le C(A\sqrt d)^nM_n$ on $[0,a']$, and $g^{(n)}(0)=0$ for all $n$ by flatness. By Lemma~\ref{lem:onesided}, the extension $\tilde g$ by zero lies in $\CM((-a',a'))$ and is flat at $0$. Since $\CM$ is quasianalytic, $\tilde g\equiv0$ on $(-a',a')$; as $|x-p|<a'$, $f(x)=g(|x-p|)=0$. The hypothesis that the bounds \eqref{eq:class} hold on compact subsets of $B\cap H$ meeting the flat face, and not merely on compact subsets of the open half-ball, is essential: it is what makes $g$ belong to $\CM$ on $[0,a')$ rather than on $(0,a')$.
+\end{proof}
+
+\section{Flatness of the force at the singular point}
+
+We record the properties of the OpenAI force that we use, with their locations in \cite{OpenAI}.
+
+\begin{fact}\label{fact:flat}
+Let $f$ be the force of \cite[Theorem~1.1]{OpenAI} at viscosity one, defined for $t<1$ as the momentum residual of the constructed fields \cite[(10.5)]{OpenAI}. Then:
+\begin{enumerate}
+\item[(a)] \cite[Lemma~10.2, (10.6)]{OpenAI}: for every spatial multi-index $\alpha$ and integer $j\ge0$, $\partial_x^\alpha\partial_t^jf(\cdot,t)$ converges uniformly on $\R^3$ as $t\to1^-$; there are $F_j\in C_c^\infty(\R^3;\R^3)$ with $\lim_{t\to1^-}\partial_x^\alpha\partial_t^jf(x,t)=\partial^\alpha F_j(x)$ and $\partial^\alpha F_j(0)=0$.
+\item[(b)] \cite[(10.9)]{OpenAI}: on a fixed neighbourhood of $(0,1)$ intersected with $\{t<1\}$, with $\tau=1-t$ and $D=\tfrac12-h$, for every $\alpha,j,N$ there is $C_{\alpha,j,N}$ with $|\partial_x^\alpha\partial_t^jf(x,t)|\le C_{\alpha,j,N}\,(\tau+|x_3|^{1/D})^N$.
+\item[(c)] \cite[Lemma~10.3]{OpenAI}: $f$ extends to an element of $C_c^\infty(\R^3\times(0,\infty);\R^3)$ whose derivatives at $t=1$ are the limits in (a).
+\end{enumerate}
+Consequently $f\in C^\infty(\R^3\times[0,1])$ in the sense that all derivatives extend continuously to $t=1$, and $f$ is flat at $(0,1)$: $\partial_x^\alpha\partial_t^jf(0,1)=\partial^\alpha F_j(0)=0$ for all $\alpha,j$.
+\end{fact}
+
+For general viscosity $\nu>0$, \cite[(10.22)]{OpenAI} defines $f_\nu(x,t)=\sqrt\nu\, f(x/\sqrt\nu,t)$; multiplication by a nonzero constant and spatial dilation preserve flatness at $(0,1)$, membership in $\CM$ up to a change of $A$, and the vanishing or non-vanishing of $f$ on cylinders around $(0,1)$. We therefore work at viscosity one.
+
+\begin{fact}\label{fact:nonvanishing}
+\cite[Corollary~2.3 and \S A.6]{CIV}: the hypotheses (1.3), (1.5), (1.7), (1.8) of \cite[Theorem~1.1]{CIV} are verified for the OpenAI construction in \cite[Appendix~A]{CIV} from statements of \cite{OpenAI}; consequently, conditionally on the blowup, its force does not vanish identically on any cylinder $B(R)\times(1-\delta,1)$ with $R,\delta>0$ (in the time coordinate of \cite{OpenAI}; \cite{CIV} shift the singular time to $0$).
+\end{fact}
+
+\section{Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Fix $0<r<1$ and a quasianalytic $\CM$, and suppose $f\in\CM(B_r(0,1)\cap\{t\le1\})$. By Fact~\ref{fact:flat}, $f$ is $C^\infty$ up to $t=1$ and flat at $(0,1)$. Lemma~\ref{lem:prop}, with $d=4$, $p=(0,1)$ and $H=\{t\le1\}$, gives $f\equiv0$ on $B_r(0,1)\cap\{t\le1\}$, which contains a cylinder $B(R)\times(1-\delta,1)$. This contradicts Fact~\ref{fact:nonvanishing}. The statement for the full ball follows since $\CM(B_r(0,1))\subset\CM(B_r(0,1)\cap\{t\le1\})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Identical: if $f$, or a $C^\infty$ extension of $f$ past $t=T$, belongs to a quasianalytic $\CM$ on a half-neighbourhood or a neighbourhood of $(x_0,T)$, then Lemma~\ref{lem:prop} and flatness give $f\equiv0$ on a cylinder $B(x_0,R)\times(T-\delta,T)$, and the rigidity hypothesis makes $(x_0,T)$ regular, contrary to assumption.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+Analytic and identically zero forces belong to the quasianalytic class $M_n=n!$.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[Relation to \cite{CIV}]
+For the analytic class, Theorem~\ref{thm:A} and \cite[Corollary~2.3]{CIV} exclude different things by different means. \cite{CIV} exclude spatial analyticity, locally uniformly in time, on compact time intervals before the singular time, using Kahane's propagation theorem and the equation; this also excludes joint analyticity near $(0,1)$. Theorem~\ref{thm:A} excludes joint membership in every quasianalytic class at the singular point, using only flatness there and the non-vanishing statement of \cite{CIV}. The non-vanishing statement is the only input from the equation; it is the contrapositive of the regularity theorem of \cite{CIV} applied to the zero force.
+\end{remark}
+
+\begin{remark}[Why flatness is intrinsic to the mechanism]\label{rem:example}
+The force of \cite{OpenAI} is the residual of an ansatz corrected to every order and summed with cutoffs of decreasing scale \cite[Lemma~5.4, Proposition~9.9]{OpenAI}; flatness of the residual at the singularity is what \cite{OpenAI} uses to extend the force smoothly through $t=1$ \cite[Lemma~10.2]{OpenAI}. Such summations can produce flat, nonzero discrepancies from the formal sum even when each term is a polynomial multiplied by a cutoff and the formal sum is analytic. For instance, with $\chi\in C^\infty(\R)$, $\chi=1$ on $[0,\tfrac12]$, $\chi=0$ on $[1,\infty)$, the function $U(q)=\sum_{j\ge1}\chi(2^jq)\,q^j$ is $C^\infty$ on $[0,\infty)$: on $q\le 2^{-J-1}$ the first $J$ cutoffs equal one and the tail, with its derivatives of order $\le J/2$, is $O(q^{J/2})$. Hence $U$ has the Taylor series of $q/(1-q)$ at $0$. At $q_k=2^{-k}$ each cutoff equals exactly $0$ or $1$, and
+\begin{equation}\label{eq:U}
+h(q_k):=U(q_k)-\frac{q_k}{1-q_k}=-\frac{q_k^{\,k}}{1-q_k}\ne0,\qquad |q_k^{\,k}|=2^{-k^2}.
+\end{equation}
+The difference $h$ is flat at $0$ and nonzero on a sequence accumulating at $0$, so $U$ lies in no quasianalytic class containing the analytic functions. More is true: $U$ lies in no Gevrey class $G^s$, $s>1$. Indeed, if $U\in G^s$ near $0$ then so is $h$, and $h$ is flat at $0$, so by \eqref{eq:rate} below $|h(q)|\le C'\exp(-c\,q^{-1/(s-1)})$; at $q=q_k$ this is $\exp(-c\,2^{k/(s-1)})$, which is eventually smaller than $2^{-k^2}/(1-q_k)$, contradicting \eqref{eq:U}. In this example, along $q_k=2^{-k}$, the discrepancy has logarithmic-square decay, $\exp(-c\log^2(1/q_k))$, rather than the decay $\exp(-c\,q^{-b})$ that Gevrey flatness would impose.
+\end{remark}
+
+\begin{remark}[The Gevrey question]\label{rem:gevrey}
+Theorem~\ref{thm:A} says nothing about non-quasianalytic classes, and cannot: there are nonzero flat functions in every Gevrey class $G^s$, $s>1$. What flatness does control in $G^s$ is the rate. If $f\in G^s$ on a neighbourhood of $p$ and $f$ is flat at $p$, then Taylor's formula with the bound $|\partial^nf|\le CA^n(n!)^s$ gives $|f(x)|\le CA^n(n!)^{s-1}|x-p|^n$ for every $n$, and minimising over $n$,
+\begin{equation}\label{eq:rate}
+|f(x)|\le C'\exp\bigl(-c\,|x-p|^{-1/(s-1)}\bigr).
+\end{equation}
+This gives a sufficient condition for exclusion: if there are points $P_k\to(0,1)$ with $d_k=|P_k-(0,1)|$ and a constant $C_0$ such that $|f(P_k)|\ge\exp(-C_0\log^2(1/d_k))$, then $f$ lies in no Gevrey class near $(0,1)$, since $\exp(-c\,d^{-1/(s-1)})$ is eventually smaller than $\exp(-C_0\log^2(1/d))$ for every $s>1$. The condition is not necessary: a flat function may satisfy the bound \eqref{eq:rate} in size and still fail to be Gevrey through the growth of its derivatives, and Gevrey membership may also be excluded that way. The construction of \cite{OpenAI} yields only upper bounds on $|f|$, and we do not establish a quantitative rate for its force. The example above suggests where to look: its flat error terms are bounded, at face value, by expressions such as $e^{-cS}$ with $S=\ell^2$ on the dyadic band $Q=2^{-\ell}$ for the temporal cutoff tails \cite[\S7.4]{OpenAI}, and $q^{g_j}$ on the transition region $q\approx 1/a_j$ for the summation cutoffs \cite[(5.34), (5.37)]{OpenAI}, where the scales $a_j$ are chosen recursively to satisfy the estimates in \cite[(5.37)]{OpenAI} together with $a_{j+1}\ge2a_j$; this growth inequality alone does not determine a quantitative decay rate. Establishing a lower bound of the above form would require a non-cancellation statement for the residual near the singular point, which is of a different nature from the estimates in \cite{OpenAI}. We leave this open.
+\end{remark}
+
+\section*{Acknowledgements and disclosure}
+The location of the relevant statements in the 166-page manuscript \cite{OpenAI}, a systematic audit of its limiting arguments, and the drafting of this note were carried out with the assistance of Claude Fable 5.1 (Anthropic) within Claude Code. All mathematical statements and proofs were verified by the author, who takes full responsibility for them.
+
+\begin{thebibliography}{9}
+\bibitem{Carleman} T. Carleman, \emph{Les fonctions quasi analytiques}, Gauthier-Villars, Paris, 1926.
+\bibitem{CIV} P. Constantin, M. Ignatova, V. Vicol, \emph{Regularity of asymptotically axisymmetric solutions to the 3D Navier--Stokes equations with analytic forcing}, arXiv:2609.20803, 17 September 2026.
+\bibitem{Fefferman} C. L. Fefferman, \emph{Existence and smoothness of the Navier--Stokes equation}, Clay Mathematics Institute Millennium Prize problem description, 2000.
+\bibitem{Hormander} L. H\"ormander, \emph{The Analysis of Linear Partial Differential Operators I}, Springer, 1983, Theorem~1.3.8.
+\bibitem{OpenAI} OpenAI, \emph{Finite time blowup for Navier--Stokes}, 8 September 2026, \url{https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf}.
+\end{thebibliography}
+
+\end{document}
