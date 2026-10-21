@@ -85,6 +85,17 @@ the corresponding sheet.
   2026 and had not replied as of 21 October 2026; the authors of Constantin–Ignatova–Vicol were informed
   on 28 September 2026 and had not replied as of the same date. Dates are recorded in the sheets.
 
+## Context (October 2026)
+
+Tao's "Math 2.0" (Caltech, 9–10 October 2026) describes an era of proof abundance in which validation is
+the scarce resource and proposes, among the sustainable uses of AI, "ablation studies" and exploring "the
+neighborhood of a theorem". This protocol is a validation and digestion instrument of that kind, and its
+sixth step is an ablation study. Hales (on Tao's blog, 9 October) asks for a human audit of statement
+fidelity before any Lean proof is accepted; Bastounis–Circelli–Hansen (arXiv:2610.08144) document two
+mismatches between the Lean code and the text of the OpenAI Navier–Stokes proof. The limit audit of the
+natural-language text in this corpus is the complementary third reading. Details and sources:
+`controles/informes/contexto-publicacion-21-10.md` (Spanish).
+
 ## Citation
 
 Giménez, D. (2026). *Limit-passage audit protocol (PCL): validation corpus*, version 1.0, 21 October 2026. Zenodo. doi:10.5281/zenodo.ZENODO-CORPUS-DOI

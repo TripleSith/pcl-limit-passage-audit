@@ -406,6 +406,31 @@ the properties the construction is stated to have.
   systematically repeated. Authors are recognizable, and the integrator was never blind. Cases were
   selected by the author, and the protocol changed during the validation (Section 4.1).
 
+### 6.1 Related developments (October 2026) and the measured boundary
+
+Two independent instruments have, since the first draft, found defects in texts of this corpus that this
+protocol does not look for. An automatic referee (OSVerify, Stanford), which by 21 October reports five major
+and thirteen minor items over eleven openai/math preprints, each verified by human experts [OSV], published
+three items on the trilinear Hilbert transform manuscript (086) before our reading: an index-boundary
+hypothesis, an algebraic identity, an inverted counting convention. They were pre-registered; the blind readers
+read the three passages, rated them sound and flagged none. Bastounis, Circelli and Hansen documented two
+mismatches between the Lean formalization of the OpenAI Navier–Stokes proof and its natural-language text, a
+derivative count (m+5 against m+4 in Lemma 8.6) and the exponent structure of a pressure-flux bound (10.19),
+and argue that faithful autoformalization is in general harder than the halting problem [BCH]; our 185-record
+audit of the same natural-language text found its limit passages certified and did not look at the Lean code.
+None of these five items is a passage to a limit. The boundary is therefore now measured twice: what is not of
+limit type, other instruments see and this one does not, and conversely the limit inventory and the step-6
+results are not produced by a formal check or by a bookkeeping referee. The three readings of the OpenAI proof,
+kernel check with statement audit [Hales], formal/informal comparison [BCH], and limit audit of the text (this
+work), are complementary and none replaces the others.
+
+On disclosure and responsibility the practice here follows the norms Tao has proposed [Tao-views]: every use of
+AI is disclosed (the readers are AI systems; the integrator is the author; the two notes were reviewed with a
+second system), the author can present the protocol, the corpus and the two notes at expert level, and does
+not claim to present the audited proofs as a specialist would. We note, without engaging it here, that a case
+for total opposition to AI in mathematics has been made and accepted for publication [Weinreich]; this paper
+reports a practice and its measured error rates, which is the kind of evidence that debate needs.
+
 ## 7. Reproducibility
 
 The corpus (protocol, 33 case sheets covering the 47 cases, readers' reports verbatim, integrator
@@ -441,6 +466,14 @@ what to claim are the author's, who takes responsibility for the text.
 - [Ramm20] A. G. Ramm, *Navier–Stokes equations paradox*, Reports on Mathematical Physics (2021), with the hypersingular-integral note of 2020; zbMATH review.
 - [Tao] T. Tao, *Finite time blowup for an averaged three-dimensional Navier–Stokes equation*, J. Amer. Math. Soc. 29 (2016) 601–674, https://www.ams.org/jams/2016-29-03/S0894-0347-2015-00838-4/; arXiv:1402.0290v3 (version audited).
 - [GKP] I. Gallagher, G. S. Koch, F. Planchon, *A profile decomposition approach to the L^∞_t(L³_x) Navier–Stokes regularity criterion*, Math. Ann. 355 (2013); arXiv:1012.0145v3 (version audited).
+- [Tao-M2] T. Tao, *Math 2.0*, public lecture, Caltech, 9 October 2026; slides and blog post of 10 October 2026, https://terrytao.wordpress.com/2026/10/10/math-2-0/
+- [Tao-views] T. Tao, *Terence Tao on AI: a living summary*, https://teorth.github.io/tao-web/ai-views.html (consulted 21 October 2026); see also *Mathematics in the age of AI*, arXiv:2608.16753 (2026).
+- [Hales] T. Hales, *What mathematicians should know about the Lean theorem prover: questions of reliability and AI*, guest post on T. Tao's blog, 9 October 2026.
+- [BCH] A. Bastounis, F. Circelli, A. C. Hansen, *Navier–Stokes lost in translation: why Lean verification of AI autoformalisation does not guarantee correct natural language proofs*, arXiv:2610.08144 (6 October 2026).
+- [AGMAI] Advisory Group on Mathematics and Artificial Intelligence, *General guidelines for the responsible release of AI-generated mathematics* (29 September 2026) and *On OpenAI's release of mathematical results* (6 October 2026), https://agmai.org/
+- [OSV] OSVerify, *One-sided verification under limited expert review*, case studies on openai/math preprints, https://osverify.github.io/ (consulted 21 October 2026).
+- [SS] M. Sienicki, K. Sienicki, *A human audit of OpenAI's AI-generated mathematical proofs*, arXiv:2608.14673v3 (2026).
+- [Weinreich] M. Weinreich, *The crisis of AI-generated mathematics*, arXiv:2608.02859v2 (18 October 2026), to appear in Notices Amer. Math. Soc.
 - [CMZ] D. Córdoba, L. Martínez-Zoroa, *Finite time singularities of smooth solutions for the 2D incompressible porous media (IPM) equation with a smooth source*, arXiv:2410.22920v3 (2025).
 - [Palasek] S. Palasek, *Finite-time blow-up in an elementary model of the 3D Navier–Stokes equations*, arXiv:2605.13827v1 (2026).
 - [ABC] L. Alpöge, T. Buckmaster, M. P. Coiculescu, *Extending the Córdoba–Martínez-Zoroa IPM blow-up to uniformly space-time smooth forcing*, arXiv:2609.16470v1 (2026).
