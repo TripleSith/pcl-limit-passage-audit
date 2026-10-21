@@ -47,8 +47,10 @@ cost was estimated by OpenAI at "several million dollars" [Quanta]. Nine days af
 such construction can have a real-analytic force near the singular point: the OpenAI force does not
 satisfy their hypothesis (1.6).
 
-A machine-checked proof settles the theorem as stated. It says nothing about what the statement
-leaves implicit: which properties of the constructed objects are lost at the limit, which
+A machine-checked proof settles the formal statement, and only after a human audit of statement
+fidelity [Hales]; in the Navier–Stokes case two concrete mismatches between the Lean code and the
+natural-language proof have since been documented [BCH]. Neither check says anything about what the
+statement leaves implicit: which properties of the constructed objects are lost at the limit, which
 uniformities hold and which do not, what the construction cannot do. Those are natural questions
 for a human reader of a 166-page manuscript. They are also, as a working hypothesis that this paper
 does not claim to have tested, the questions on which long flawed proofs often fail: a property of a
@@ -68,6 +70,22 @@ silent on proofs with no known flaw.
 class. (iii) Two conditional results on the OpenAI construction obtained by the protocol's sixth
 step (Section 5), deposited separately (Zenodo, not peer reviewed) [G1, G2]. (iv) A list of what
 the numbers do not support (Section 6).
+
+**Where this sits in October 2026.** Tao describes the present as an era of proof abundance in which
+problem solving has become a misaligned proxy and "validation is in short supply", and proposes, among
+the uses of AI that strengthen human understanding, "ablation studies" (what can still be proved after
+removing some key inputs) and exploring "the neighborhood of a theorem" (what survives when hypotheses
+are modified or dropped) [Tao-M2, Tao-views]. The protocol below is an instrument of validation and
+digestion, not a solver: it produces a machine-readable inventory of the limit passages of a long proof,
+each with its certificate or its absence, and its sixth step ("what does the proof sacrifice, what does
+it use in excess") is an ablation study in exactly Tao's sense; the two conditional results of Section 5
+are what it returned on the OpenAI construction. The advisory group formed before the openai/math release
+asked for machine-readable links between natural-language and formal proofs and for people to digest the
+results, and wrote after it that the release "is the beginning, not the completion, of the process of
+human understanding" [AGMAI]; the registry format of Section 2 is one concrete form such a digest can
+take. A human audit of OpenAI's August results reached a similar conclusion on method, recommending that
+confidence rest on formal checking, human reconstruction, independent use and a public, correctable
+record [SS]; this corpus is such a record for seventeen manuscripts of the October release.
 
 **What this is not.** Not an automatic proof checker, not a claim that the OpenAI proof is wrong (we
 found no objection in 185 records), and not a claim of superiority over the agent run or over the
