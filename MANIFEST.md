@@ -1,6 +1,6 @@
 # Manifest
 
-216 archivos.
+218 archivos.
 
 - `PROCEDIMIENTO.md`
 - `nota-metodologica.md`
@@ -30,6 +30,8 @@
 - `paper/pcl-paper.pdf`
 - `notes/ri-2026-note.md`
 - `notes/ri-2026-note.pdf`
+- `divulgacion/explicacion-publica.md`
+- `divulgacion/explicacion-publica.pdf`
 - `controles/CANDIDATOS-openai-math.md`
 - `controles/CANDIDATOS-otros-campos.md`
 - `controles/CANDIDATOS.md`
