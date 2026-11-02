@@ -1,6 +1,6 @@
 # Manifest
 
-215 archivos.
+216 archivos.
 
 - `PROCEDIMIENTO.md`
 - `nota-metodologica.md`
@@ -208,6 +208,7 @@
 - `controles/informes/otelbaev-2013-seccion6-lector.md`
 - `controles/informes/palasek-2026-lector.md`
 - `controles/informes/paper-revision-adversarial-1.md`
+- `controles/informes/paper-revision-adversarial-2-cotejo.md`
 - `controles/informes/ramm-2019-1904.11569-lector.md`
 - `controles/informes/tao-2014-tramo1.md`
 - `controles/informes/tao-2014-tramo2.md`

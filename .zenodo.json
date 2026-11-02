@@ -1,7 +1,7 @@
 {
   "title": "Limit-passage audit protocol (PCL): validation corpus",
-  "version": "1.0",
-  "publication_date": "2026-10-21",
+  "version": "1.1",
+  "publication_date": "2026-11-02",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "CC-BY-4.0",
@@ -17,5 +17,5 @@
     {"identifier": "arXiv:2601.15685", "relation": "reviews", "resource_type": "publication-preprint", "scheme": "arxiv"},
     {"identifier": "arXiv:2609.20803", "relation": "references", "resource_type": "publication-preprint", "scheme": "arxiv"}
   ],
-  "notes": "Version 1.0, 21 October 2026. The author of arXiv:2601.15685 (verified objection, separate note in notes/) was contacted on 30 September 2026 and the authors of arXiv:2609.20803 on 28 September 2026; neither had replied as of 21 October 2026."
+  "notes": "Version 1.1, 2 November 2026 (second adversarial review integrated). The author of arXiv:2601.15685 (verified objection, separate note in notes/) was contacted on 30 September 2026 and the authors of arXiv:2609.20803 on 28 September 2026; neither had replied as of 21 October 2026."
 }

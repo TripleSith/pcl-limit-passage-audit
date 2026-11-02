@@ -1,7 +1,7 @@
 # Procedimiento de control de límites (PCL)
 ## Auditoría replicable de pérdida de estructura distinguida en pruebas matemáticas por construcción
 
-Versión 1.0, 25 de septiembre de 2026. Autor: Dario Giménez. Asistencia: Claude Fable 5.1 (Anthropic).
+Versión 1.0, 25 de septiembre de 2026; revisión 1.1 del 2 de noviembre de 2026 (incorpora lo aprendido en las rondas de octubre: operación 14, columna «enunciado atribuido», controles positivos con verdad pre-registrada; la versión del procedimiento entregada a los lectores de cada ronda consta en la ficha del caso). Autor: Dario Giménez. Asistencia: Claude Fable 5.1 (Anthropic).
 Documento autocontenido: no requiere leer ningún otro archivo del proyecto para aplicarse.
 
 ---
@@ -89,8 +89,11 @@ instante terminal, una condición inicial, un defecto). Sea τ un **modo de conv
 **propiedad** que cada X_n cumple sobre S_n.
 
 Decimos que S_n tiene **peso nulo en τ** si dos sucesiones que coinciden fuera de S_n tienen el
-mismo límite en τ. (Un punto pesa cero en L^p; un núcleo de radio r_n → 0 pesa cero en cualquier
-norma sobre una bola fija; el borde de un grafo pesa cero en el promedio de grados.)
+mismo límite en τ. (Un punto pesa cero en L^p; un núcleo de radio r_n → 0 con amplitud acotada pesa cero en L^p para
+p < ∞, pero no en L^∞, donde φ(x/r_n) conserva su norma; el borde de un grafo pesa cero en el
+promedio de grados. El peso nulo es relativo a τ y a la clase de perturbaciones admisibles, y no
+presupone que ambas sucesiones tengan límite: el tamaño del soporte por sí solo no controla una
+norma.)
 
 **Pérdida puntuada** = P vale sobre S_n para todo n, S_n pesa cero en τ, y ninguna rigidez lleva P a
 un conjunto fijo de peso positivo. En ese caso el límite en τ no tiene por qué cumplir P.
@@ -114,10 +117,16 @@ con etiqueta ∈ {pre, post}:
 - **pre**: P se usa solo sobre los objetos finitos X_n (por ejemplo para construir X_{n+1}).
 - **post**: P se invoca sobre el objeto límite lim X_n en algún paso posterior.
 
-**Fórmula 3 (criterio de sanidad).** Una prueba es **sana respecto de límites** si y solo si no tiene
-ningún registro post sin certificado:
+**Fórmula 3 (criterio de cierre).** Una auditoría está **cerrada respecto de límites** cuando todo
+registro post que identificó está ligado a un certificado cuya aplicabilidad se comprobó, o a una
+dependencia externa declarada:
 
-    SANA  ⟺  ∀ R : etiqueta(R) = post ⇒ certificado(R) ≠ ∅
+    CERRADA  ⟺  ∀ R : etiqueta(R) = post ⇒ certificado(R) comprobado ∨ dependencia(R) declarada
+
+El estado es relativo al inventario (que puede omitir pasos) y no certifica la prueba: un certificado
+anotado puede ser falso, circular o inaplicable. Por eso el paso 3 distingue «certificado localizado»,
+«aplicabilidad comprobada», «prueba interna revisada», «dependencia externa no revisada», «obligación
+pendiente» e «inferencia contradicha»; «certificado ≠ ∅» no basta.
 
 **Fórmula 4 (la brecha de cuantificadores).** Las cotas de una construcción orden por orden tienen la
 forma
@@ -284,7 +293,9 @@ el primer paso concreto para cada punto.
 
 ### 6. Plantilla de registro (una fila por pasaje)
 
-| # | Línea/pág. | Operación (1–13) | Modo τ | Estructura S_n | Propiedad P | Justificación textual (<15 palabras) | Uniformidad: ∀∃ / ∃∀ | pre / post | Certificado | Veredicto |
+Desde la etapa 3 de openai/math (9-10-2026) la tabla lleva además, para cada certificado externo, la columna «enunciado atribuido» (qué afirma el texto que dice la referencia), que el integrador coteja en el PDF citado.
+
+| # | Línea/pág. | Operación (1–14) | Modo τ | Estructura S_n | Propiedad P | Justificación textual (<15 palabras) | Uniformidad: ∀∃ / ∃∀ | pre / post | Certificado | Veredicto |
 |---|---|---|---|---|---|---|---|---|---|---|
 
 Instrucciones de llenado: "Estructura S_n" nombra el conjunto distinguido y si el texto lo trata
@@ -309,11 +320,12 @@ sólido / depende de (lema) / merece revisión (por qué) / objeción.
   tiempo propio, perfil en variables de similitud). Si no diverge: artefacto del funcional. Si diverge:
   del modelo; si es de la realidad lo decide otra teoría, no este procedimiento.
 - Un límite diagonal no se juzga por los límites iterados: hay que ver la trayectoria j = J(q).
-- Una serie "cuya convergencia no se afirma" y se realiza con cutoffs es, por construcción, Borel:
-  da C^∞ y nada más. Cualquier afirmación de más regularidad necesita uniformidad extra.
+- Una serie realizada con cutoffs de escala creciente no establece por sí sola más que C^∞: que deje
+  una traza plana, o más regularidad, depende del esquema concreto y exige uniformidad en el orden.
 - Una constante renormalizada es sospechosa hasta comprobar que la sustracción está forzada (otra
   sustracción deja el integrando no integrable).
-- Cotas superiores no dan tasas. Para una tasa hace falta cota inferior, es decir, no cancelación.
+- Una cota superior da una tasa superior, no una tasa exacta: para afirmar el orden de decaimiento, o
+  descartar uno más rápido, hace falta una cota inferior, es decir, ausencia de cancelación.
 
 ### 9. Qué NO hace el procedimiento
 
@@ -389,7 +401,7 @@ dos controles con la misma plantilla:
 | Negativo moderno en ciego (generado por modelo; el resultado más fuerte de la colección) | OpenAI 2026, openai/math 079, local smoothing crítico 3D (sin Lean), 6 tramos | 0 objeciones esperadas | **0 objeciones en 446 registros**; GWZ, Ren–Wang y BHS cotejados; 9 cruces entre tramos cerrados por el integrador; 1 observación de redacción con sustancia | `controles/FICHA-oai-079.md`, `controles/control-oai-etapa2-2026.md` |
 | Negativo moderno en ciego (generado por modelo; compañero independiente de 079) | OpenAI 2026, openai/math 078, Bochner–Riesz 3D (sin Lean), 5 tramos | 0 objeciones esperadas | **0 objeciones en 365 registros**; el eslabón ∃∀ marcado por el tramo 1 (principio de selección) probado en el tramo 2; Ren–Wang cotejado; 8 cruces cerrados | `controles/FICHA-oai-078.md`, `controles/control-oai-etapa2-2026.md` |
 | Negativo moderno en ciego (generado por modelo; endpoint exacto, la forma ∃C ∀N sin pérdida es la hipótesis de todo el texto) | OpenAI 2026, openai/math 080, endpoint de Schrödinger (2 manuscritos, sin Lean catalogado), 7 tramos | 0 objeciones esperadas | **0 objeciones en 525 registros**; eslabón ∃C ∀N verificado en el texto (doble inducción, absorciones del log); 11 insumos externos cotejados; 4 observaciones con sustancia, una candidata a issue (costura de transición, Lema 3.11 de 080_2) | `controles/FICHA-oai-080.md`, `controles/control-oai-etapa2-2026.md` |
-| Especificidad | Otelbaev 2013, §6 (error conocido: desigualdad abstracta falsa) | "Sin objeción de límite" (verdadero negativo) o uniformidad escondida | Pendiente: falta el texto | — |
+| Especificidad | Otelbaev 2013, §6 (error conocido: desigualdad abstracta falsa) | "Sin objeción de límite" (verdadero negativo) o uniformidad escondida | Realizado (ver la fila anterior: objeción en (6.34), coincide con Montgomery-Smith); la especificidad se midió con Kempe y con el manuscrito de clases de Weil | `controles/FICHA-otelbaev-2013.md`, `FICHA-kempe-1879.md` |
 | Ciego, eslabón declarado | Ramm 2017, arXiv:1705.07455 (versión condicional) | Localizar la hipótesis ∃∀ | Sin objeción oculta: (21) sup_n N₁(v_n) ≤ c declarada como hipótesis por el autor; 5 puntos secundarios | `controles/control-ciego-ramm-2017.md` |
 
 ---

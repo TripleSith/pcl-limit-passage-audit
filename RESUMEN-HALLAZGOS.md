@@ -1,6 +1,6 @@
 # Resumen de lo hecho y de los hallazgos, con su valor
 
-Fecha: 1 de octubre de 2026 (actualizado tras la ronda 4 de negativos: 25 casos). Proyecto NSatack (Dario Giménez, con Claude Fable 5.1 de Anthropic).
+Fecha: 1 de octubre de 2026; actualizado el 2 de noviembre de 2026 (47 casos en siete clases; los conteos parciales que quedan en secciones antiguas son cortes históricos y se marcan como tales). Proyecto NSatack (Dario Giménez, con Claude Fable 5.1 de Anthropic).
 
 ## 1. Qué se hizo, en orden
 
@@ -15,7 +15,7 @@ Fecha: 1 de octubre de 2026 (actualizado tras la ronda 4 de negativos: 25 casos)
 4. **Teorema A** (obstrucción cuasianalítica de la fuerza) con Lema 1, Teorema B, Proposiciones C, C2,
    D, D'; nota LaTeX revisada en tres rondas, publicada en Zenodo (registro 22925482, CC BY 4.0) y
    enviada a Constantin, Ignatova y Vicol.
-5. **Campaña de controles**: 19 casos (históricos, especificidad, negativo con certificado, ciegos
+5. **Campaña de controles**: 47 casos al 2-11 (19 al 1-10) (históricos, especificidad, negativo con certificado, ciegos
    modernos con error, y dos negativos modernos correctos) con ficha uniforme, modelo de
    entrada/salida cuando procede, y verificación independiente de cada objeción antes de
    documentarla.
@@ -78,8 +78,8 @@ procedimiento?).
 
 **Más valor.**
 1. La **colección de controles en sí**: 17 pruebas con error conocido y localizado, salida esperada,
-   modelo verificable, y tres coincidencias exactas en ciego (Djitte, Li, y Chae en el sentido de
-   haber encontrado el paso no publicado). Es un banco de evaluación pequeño y real.
+   modelo verificable, y tres coincidencias exactas en ciego con una localización pública (Djitte, Li, Otelbaev) y dos
+   pasos localizados que nunca se publicaron (Chae, Xiong–Zhang). Es un banco de evaluación pequeño y real.
 2. **Ri 2026**: si la segunda verificación humana confirma el conteo, es el único hallazgo con valor
    matemático propio sobre un texto vivo.
 3. **Teorema A**: resultado corto, verdadero, publicado; su valor es delimitar, no resolver.
@@ -107,9 +107,11 @@ revisión" del lector del tramo, siempre como certificado externo no reproducido
 exhibida, nunca como objeción: el procedimiento localiza el eslabón delegado; no decide si está roto.
 
 ## 4. Pendientes al cierre de este resumen
-- Más negativos modernos en ciego (hoy siete) si se quiere convertir la medida en estimación.
+- Una comparación controlada (lectura sin PCL con el mismo presupuesto, criterio congelado,
+  adjudicación externa ciega de una muestra) antes de afirmar eficacia diferencial; los 24 negativos
+  actuales (2-11) son resultados descriptivos, no una tasa.
 - Segunda verificación humana de Ri 2026 antes de cualquier comunicación.
-- Textos externos (Otelbaev §6, Ramm 2019/2021 y reseña zbMATH, Lifshitz–Khalatnikov 1963):
+- (Resuelto al 2-11: Otelbaev §6 y Lifshitz–Khalatnikov cotejados con los originales, Ramm con la reseña zbMATH; ver fichas.) Textos externos (Otelbaev §6, Ramm 2019/2021 y reseña zbMATH, Lifshitz–Khalatnikov 1963):
   `controles/PROMPT-gemini-busqueda.md`.
 - Li 2008 v5–v10 (2024–2025): texto nuevo, candidato ciego vivo no auditado.
 - Empaquetado como skill y script local, y decisión sobre contacto con laboratorios (ver conversación

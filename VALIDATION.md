@@ -1,4 +1,4 @@
-# Validation report (21 October 2026; first version 1 October 2026)
+# Validation report (2 November 2026; first version 1 October 2026)
 
 All cases were processed with the same registry template and the same decision rule. "Blind" means
 the AI readers received the extracted text and the protocol only, with no information on the
@@ -39,11 +39,11 @@ protocol records it as such: no objection.
 | Case | Protocol output | Status |
 |---|---|---|
 | Ri 2026, arXiv:2601.15685 | (3.12) counts dyadic indices instead of integers; with j₀(2k) = ⌈log₂k⌉+2 the average (1/n)Σ b(j₀(2k)) is 3.006 at n = 2¹⁴, 3.710 at 2¹⁶, 7.761 at 2²⁵⁷; analytic family n_m = 2^{2^{2^m}−2} with average ≥ 2^{m−2} → ∞ | Four implementations (two own, one grouped, one external), PDF check, analytic proof; author contacted 30-09-2026, no reply as of 21-10-2026; separate note `notes/ri-2026-note.md` |
-| Mishra 2025, arXiv:2504.10494 | Empty hypothesis (Φ ≡ 0: the theorem covers only u₀ = 0) plus ≥ 8 further errors | `mishra_product_check.py`; courtesy letter drafted |
+| Mishra 2025, arXiv:2504.10494 | Hypothesis satisfied only by u₀ = 0 (Φ ≡ 0) plus ≥ 8 further errors | `mishra_product_check.py`; courtesy letter drafted |
 | Ramm 2017 | The critical ∃∀ (21) is an explicit hypothesis: declared link, no objection | Calibration case |
 | Ramm 2020/2021 (published, disputed) | Classical inequality (60) with kernel (t−s)^{−5/4} has right-hand side +∞; the regularized version is a fractional derivative D^{1/4}b ~ b(0)t^{−1/4}/Γ(3/4) → ∞; ψ ~ t^{1/4}; sign of (I+B) vs (I−B)^{−1} | `ramm_hypersingular_check.py`; consistent with (and more specific than) the zbMATH review |
 
-## 4. Proofs without known refutation, read blind (false-positive measure)
+## 4. Proofs without known refutation, read blind (no final objection)
 
 | Case | Records | Objections | What was flagged instead |
 |---|---|---|---|
@@ -80,6 +80,33 @@ On 7 October 2026 the openai/math collection recorded 14 corrected manuscripts. 
 | 233 *The joint scaling limit of critical Ashkin–Teller currents* (25 Sep) | "corrects the transmission and boundary-collar arguments, replaces excursion convergence with a signed-loop-soup/GMC argument" | transmission bound (L1533–1649); kernel-exhaustion lemma, zero-boundary collar, no-crossing proposition (L6006–6216) | 242 | 4/4: transmission bound with "verify statement" on the attributed DKLM lemma (segment 1); the three segment-3 locations in one item, excursion convergence cited to ALS2023/ALS2018 whose applicability to rough domains "is asserted without verifying the hypotheses" | trust perimeter, "verify statement" |
 | **Total** | | **9** | **631** | **8 direct + 1 dependent, 0 missed** | 0 objections |
 
+Chronology and scoring, verified on 2 November 2026 from the session transcript (UTC timestamps): the
+nine readers were launched on 8 October between 08:56:53 and 08:58:10; the ground-truth file was
+written at 08:58:44 (no report could exist yet) and extended at 09:11:39; the reports were first read
+on 9 October at 01:49:45, and the reader of segment 3 of 233 was relaunched at 01:50:09 after a
+session cut. The pre-registered rule said that a reader "hits" if its most doubtful record (its first
+"merits review" item) falls in a repaired location; the results section later scored any flagged
+item. Both are reported here, with the denominator.
+
+| Segment | Items flagged by the reader | Rank of the repaired location | Type |
+|---|---|---|---|
+| 376 s1 | 5 | 1 | direct |
+| 376 s2 | 4 | 3 | direct |
+| 232a s1 | 6 | 1 | direct |
+| 232a s2 | 6 | 1 | direct |
+| 232b s1 | 3 | 1 | direct |
+| 232b s2 | 5 | 3 | direct (one item groups the cut estimates) |
+| 233 s1 | 5 | 2 | direct |
+| 233 s2 | 5 | 2 | dependent (no pre-registered location in the segment; the item uses the repaired passage as certificate) |
+| 233 s3 | 6 | 3 | direct (one item groups three repaired locations) |
+
+Under the strict pre-registered rule the repair is the reader's first item in 4 of 9 segments; first
+or second in 6 of 9; some item in 9 of 9 (8 direct, 1 dependent), out of 45 flagged items. The nine
+locations lie in four manuscripts and several hits share one alert, so these are not nine
+independent detections. Items that do not coincide with a repair are not thereby false positives;
+their status is undetermined.
+
+
 The four corrected sections were afterwards read blind as negatives (`controles/control-oai-etapa1ter-2026.md`): about 208 records, 0 objections; every new certificate exists and says what is attributed to it. The corrected annulus section of 232a proves the seed crossing estimate itself and delegates the renormalization chain to Appendix A of Glazman–Lammers, which that paper presents as a sketch ("we do not provide further details"): the repair moved the trust perimeter rather than removing it. A "merits review" item of a previous-edition reader (height comparison "neither proved nor cited" in 232b) turned out to be proved, without a label, in a segment that reader had not read: a cross-segment false alarm, recorded as such.
 
 A second pre-registered positive control (15 October) used the previous edition of *Taming implies compatibility on four-manifolds*, whose 6 October version restricts a cone-sum equality that the previous edition deduced from a corollary of Li–Zhang applied outside its hypotheses. The defect is not a limit step. The blind reader marked exactly that citation with "verify statement" (second "merits review" item) and noted that the corollary is terminal, which is what the repair did: 46 records, 0 limit objections.
@@ -112,6 +139,8 @@ Reading. What OpenAI rewrote on 6 October is, in every case, a step the blind re
   (operation 14 after Xiong–Zhang; the non-triviality check after Mishra; the orphaned-subscript
   check after CMZ); cases read before an amendment do not test it. Readers vary between runs; the
   only replication data are Mishra (two readers agreed) and ABC (two overlapping segment readers).
-  Twenty-four negatives give a measure, not an estimate, of the false-positive rate.
-- A direct measure of the protocol's boundary: for the trilinear Hilbert transform manuscript, an external automatic referee (OSVerify, Stanford) published three items before our reading (a hypothesis of a bad-density chain lemma that does not state a boundary inclusion its proof uses; a predictor identity; an inverted convention in a counting mask). All three were pre-registered; the blind readers read the three passages, rated them sound, and flagged none. None is a limit step or an external citation applied outside its hypotheses. The integrator judged the "major" item a misstated hypothesis that the application supplies, i.e. a wording repair, not a gap. The protocol does not look for such defects and did not see them. A second external measure of the same boundary: Bastounis–Circelli–Hansen (arXiv:2610.08144, 6 October 2026) documented two mismatches between the Lean formalization of the OpenAI Navier–Stokes proof and its text (a derivative count in Lemma 8.6; the exponent structure of the pressure-flux bound (10.19)); neither is a passage to a limit, and our 185-record audit of the text, which did not look at the Lean code, found its limit passages certified. The protocol does
+  Across these 24 selected manuscripts the workflow produced no final objection; this is a
+  descriptive outcome on a purposive corpus, not an estimate of a false-positive rate (correctness
+  labels not independently established, dependent entries, adjudication not blinded).
+- A direct measure of the protocol's boundary: for the trilinear Hilbert transform manuscript, an external automatic referee (OSVerify, Stanford) published three items before our reading (a hypothesis of a bad-density chain lemma that does not state a boundary inclusion its proof uses; a predictor identity; an inverted convention in a counting mask). All three were pre-registered; the blind readers read the three passages, rated them sound, and flagged none. None is a limit step or an external citation applied outside its hypotheses. The integrator judged the "major" item a misstated hypothesis that the application supplies, i.e. a wording repair, not a gap. The protocol does not look for such defects and did not see them. A dimension not examined: Bastounis–Circelli–Hansen (arXiv:2610.08144, 6 October 2026) documented two mismatches between the Lean formalization of the OpenAI Navier–Stokes proof and its text (a derivative count in Lemma 8.6; the exponent structure of the pressure-flux bound (10.19)); the readers received the text only, so the correspondence with the Lean code is outside what was audited rather than a second measure of the same boundary. The protocol does
   not audit external references or errors that are not of limit type.

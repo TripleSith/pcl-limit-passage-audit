@@ -529,3 +529,24 @@ Lectura: en todos los casos recibidos el pasaje que OpenAI reparó el 6-10 apare
 | **Total** | **9** | **8 directas + 1 dependiente; 0 omitidas** | 0 objeciones; 0 falsos positivos promovidos |
 
 Registros de la ronda: 62 + 102 + 57 + 36 + 60 + 72 + 45 + 75 + 122 = 631.
+
+
+## Cronología verificada y rangos (añadido el 2-11-2026; el texto anterior no se modificó)
+
+Marcas de tiempo (UTC) de la transcripción de la sesión: los nueve lectores se lanzaron el 8-10-2026 entre las 08:56:53 y las 08:58:10; este archivo se escribió a las 08:58:44 (ningún informe podía existir todavía) y se amplió a las 09:11:39; los informes se leyeron por primera vez el 9-10 a la 01:49:45; el lector de 233 t3 se relanzó el 9-10 a la 01:50:09. El encabezado "9-10-2026" y el "relanzado el 8-10" son deslices de fecha del integrador.
+
+Dos criterios conviven en este archivo: el pre-registrado ("registro más dudoso" = primer ítem de (b)) y el usado en los resultados ("cualquier ítem merece revisión"). Rangos reales, con el número de ítems (b) de cada lector:
+
+| Tramo | Ítems (b) | Rango del acierto | Tipo |
+|---|---|---|---|
+| 376 t1 | 5 | 1 | directo |
+| 376 t2 | 4 | 3 | directo |
+| 232a t1 | 6 | 1 | directo |
+| 232a t2 | 6 | 1 | directo |
+| 232b t1 | 3 | 1 | directo |
+| 232b t2 | 5 | 3 | directo (B3 agrupa las estimaciones de cortes) |
+| 233 t1 | 5 | 2 | directo |
+| 233 t2 | 5 | 2 | dependiente (sin ubicación pre-registrada en el tramo) |
+| 233 t3 | 6 | 3 | directo (B3 agrupa tres ubicaciones) |
+
+Criterio estricto: 4/9; primero o segundo: 6/9; algún ítem: 9/9 (8 directos, 1 dependiente) sobre 45 ítems. No son nueve detecciones independientes: nueve ubicaciones en cuatro manuscritos, con alertas compartidas. Un ítem que no coincide con una reparación no es un falso positivo: su estado queda indeterminado.

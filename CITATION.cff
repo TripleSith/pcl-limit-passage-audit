@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this corpus or the protocol, please cite it as below."
 type: dataset
 title: "Limit-passage audit protocol (PCL): validation corpus"
-version: "1.0"
-date-released: "2026-10-21"
+version: "1.1"
+date-released: "2026-11-02"
 authors:
   - family-names: "Giménez"
     given-names: "Dario"

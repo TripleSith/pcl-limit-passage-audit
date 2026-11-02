@@ -2,7 +2,7 @@
 
 **Dario Giménez** — Independent researcher, Montevideo, Uruguay — dario@onland.com.uy
 
-Note of 21 October 2026. Found on 26 September 2026 by two blind AI readers (Claude Fable 5.1, Anthropic) following the limit-passage audit protocol (PCL); verified by the author with two independent implementations, a PDF check and an analytic argument, and reproduced by a second AI system (OpenAI, 27 September 2026). The author of the preprint was informed on 30 September 2026 and had not replied as of 21 October 2026. This note is part of the PCL validation corpus (doi:10.5281/zenodo.ZENODO-CORPUS-DOI), case sheet `controles/FICHA-ri-2026.md`.
+Note of 21 October 2026, revised 2 November 2026. Found on 26 September 2026 by two blind AI readers (Claude Fable 5.1, Anthropic) following the limit-passage audit protocol (PCL); verified by the author with two independent implementations, a PDF check and an analytic argument, and reproduced by a second AI system (OpenAI, 27 September 2026). The author of the preprint was informed on 30 September 2026 and had not replied as of 21 October 2026. This note is part of the PCL validation corpus (doi:10.5281/zenodo.ZENODO-CORPUS-DOI), case sheet `controles/FICHA-ri-2026.md`.
 
 ## 1. The claim and the step
 
@@ -12,7 +12,7 @@ for n ≥ n₀, with j₀(2k) = ⌈log₂ k⌉ + 2 by (3.8),
 
  Σ_{k=1}^{n} b(j₀(2k)) ≤ 3n.
 
-The weights come from the definitions (2.2) and (3.1): a(j) = log₂ j if j lies in one of the windows [2^{2^m} − m, 2^{2^m} + m], m ∈ ℕ, and a(j) = 1 otherwise; b(j) = 2^{−j−1} Σ_{i=1}^{j} 2^i a(i). Lemma 3.1 gives b ≤ 2 outside the windows and b(j) ≤ log₂ j inside; Lemma 3.2 bounds the number of dyadic indices l ≤ n that fall in the enlarged windows S(n) by O((log₂ log₂ n)²).
+The weights come from the definitions (2.2) and (3.1): a(j) = log₂ j if j lies in one of the windows [2^{2^m} − m, 2^{2^m} + m], m ∈ ℕ, and a(j) = 1 otherwise; b(j) = 2^{−j−1} Σ_{i=1}^{j} 2^i a(i), so that b(j) = b(j−1)/2 + a(j)/2. The enlarged windows of (3.5) are [2^{2^m} − m, 2^{2^m} + 2m], and S(n) is the set of indices l ≤ n lying in them. Lemma 3.1 gives b ≤ 2 outside the enlarged windows and b(j) ≤ log₂ j inside; Lemma 3.2 bounds |S(n)| by O((log₂ log₂ n)²).
 
 ## 2. The count
 
@@ -20,13 +20,13 @@ The sum in (3.11) runs over the integers k = 1, …, n. The proof of (3.12) spli
 
  |S(⌈log₂ n⌉ + 2)| · max b(j₀(2k)) ≤ |S| · log₂(⌈log₂ n⌉ + 2) ≤ n (n ≥ n₀).
 
-The first inequality replaces "the sum over the k whose index lies in S" by "the number of indices in S times the maximum term". This is valid only if each dyadic index l ∈ S corresponds to one value of k. It does not: j₀(2k) = l for every k with 2^{l−3} < k ≤ 2^{l−2}, i.e. for 2^{l−3} values of k (l ≥ 3). The number of terms in the second part is Σ_{l∈S} 2^{l−3}, not |S|, and when ⌈log₂ n⌉ + 2 lies in a window this is a fixed fraction of n, while the terms there are of size log₂ log₂ n.
+The first inequality replaces "the sum over the k whose index lies in S" by "the number of indices in S times the maximum term". This cardinality argument omits the multiplicities and does not justify the bound: j₀(2k) = l for every k with 2^{l−3} < k ≤ 2^{l−2}, i.e. for 2^{l−3} values of k when the block is complete (l ≥ 3; for the last block, min(n, 2^{l−2}) − 2^{l−3} values; k = 1 gives l = 2). The number of terms in the second part is Σ_{l∈S} c_l(n) with these multiplicities, not |S|, and when ⌈log₂ n⌉ + 2 lies in a window this is a fixed fraction of n, while the terms there are of size log₂ log₂ n.
 
 Example, n = 16 (computed from the definitions): the second part has 15 terms and sums to 23.96; the bound used in the text, |S(6)| · max b = 4 · 1.9528, is 7.81. At n = 16 the total 24.71 is still below 3n = 48; the point is that the number of terms grows like n, not like |S|.
 
 ## 3. The average is unbounded
 
-Let A(n) = (1/n) Σ_{k=1}^{n} b(j₀(2k)). Computed from (2.2), (3.1), (3.5), (3.8) with the ceiling in j₀ (the reading printed on p. 11 and p. 13):
+Let A(n) = (1/n) Σ_{k=1}^{n} b(j₀(2k)). Computed from (2.2), (3.1), (3.5), (3.8) with the ceiling in j₀ (the reading printed on p. 11 and p. 13), by grouped floating-point summation (the analytic family below needs no numerics):
 
 | n | A(n) | ⌈log₂ n⌉ + 2 in a window |
 |---|---|---|
@@ -38,7 +38,7 @@ Let A(n) = (1/n) Σ_{k=1}^{n} b(j₀(2k)). Computed from (2.2), (3.1), (3.5), (3
 | 2^257 | 7.761 | yes |
 | 2^300 | 1.000 | no |
 
-The same values, shifted by one position in the exponent, are obtained with the floor; the maximum is the same. Outside the windows A(n) → 1.
+With the floor in j₀ the block endpoints shift and the values change slightly, with the same behaviour. Far from the windows A(n) equals 1 to three decimals (n = 2¹⁰⁰, 2³⁰⁰). Just past an enlarged window the average is still large: for N_m = 2^{J_m+2m−1}, whose index ⌈log₂ N_m⌉ + 2 = J_m + 2m + 1 lies outside S, the geometric tail of b (b(l) ≥ 2^{r−l−1} a(r) for l ≥ r = J_m + m) gives A(N_m) ≥ (m+2)/8, numerically 1.902 and 2.292 for m = 2, 3. The failure of (3.12) is therefore not confined to indices inside the enlarged windows.
 
 Analytic family. Let J_m = 2^{2^m} and n_m = 2^{J_m − 2}. Exactly half of the integers 1 ≤ k ≤ n_m satisfy j₀(2k) = J_m. Since all terms in (3.1) are positive, b(J_m) ≥ 2^{−J_m−1} · 2^{J_m} a(J_m) = a(J_m)/2 = 2^{m−1}, because J_m is the centre of its window and a(J_m) = log₂ J_m = 2^m. Hence
 
@@ -52,11 +52,11 @@ If (3.12) does not hold with a universal constant, C₂ in (3.15) carries a fact
 
 ## 5. Verification record
 
-1. Two blind readers (26 September 2026), reading pp. 1–720 and 700–1395 of the extracted text separately, flagged the same mechanism from two sides: the count in (3.12) and the gain/loss cancellation in the windows.
+1. Two blind readers (26 September 2026), reading lines 1–720 and 700–1395 of the extracted text separately, flagged the same mechanism from two sides: the count in (3.12) and the gain/loss cancellation in the windows.
 2. Integrator's first implementation, grouped by dyadic index (`controles/ri_averaging_check.py`, output `controles/salida-ri-averaging.txt`).
 3. Second implementation by direct enumeration up to n = 2^18 and exact grouped computation up to n = 2^397, including the n = 16 table, the floor/ceiling readings and the family n_m (`controles/ri_check_v2.py`, 27 September; the k = 1 term of the grouped function corrected after an external review).
-4. Independent reproduction by a second AI system (OpenAI, 27 September 2026): recurrence of order O(p) with assertions, three routes agreeing (`controles/ri_check_v3_openai.py`).
-5. PDF check of (2.2), (3.1), (3.5), (3.8), (3.11), (3.12) and of the uses in (3.14), (3.15), (3.29)–(3.30) on the rendered pages; a step-by-step guide for a human verification with the PDF in hand is in `controles/RI-2026-verificacion-humana.md`. No human expert verification of the count has been reported to the author of this note.
+4. Independent reproduction by a second AI system (OpenAI, 27 September 2026), re-derived from the definitions rather than copied from the first scripts: recurrence of order O(p) with assertions, three routes agreeing (`controles/ri_check_v3_openai.py`). The two own implementations use different logic (grouping by dyadic index; direct enumeration), so a shared transcription error would not pass unnoticed between them; the analytic family in Section 3 needs no computation at all.
+5. PDF check of (2.2), (3.1), (3.5), (3.8), (3.11), (3.12) and of the uses in (3.14), (3.15), (3.29)–(3.30) on the rendered pages; a step-by-step guide for a human verification with the PDF in hand is in `controles/RI-2026-verificacion-humana.md`. No verification by an external specialist has been reported to the author of this note; the author's own checks are the ones listed above. A second external review (October 2026) reproduced the numbers and the analytic family and corrected the statement about the average outside the windows that an earlier draft of this note contained.
 
 Reproduce: `python controles/ri_check_v2.py` prints every number quoted above.
 
