@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\setlength{\parskip}{4pt}
+\begin{document}
+
+\begin{center}{\LARGE\bfseries Cómo leer una prueba matemática larga sin fiarse del último paso}\end{center}
+
+\section*{Explicación para público general de lo que vamos a publicar}
+
+\textbf{Dario Giménez} (investigador independiente, Montevideo), con la asistencia de Claude Fable 5.1 (Anthropic). Noviembre de 2026. Versión de divulgación del artículo \emph{Auditing limit passages in long analytic proofs with AI readers} y de su corpus de validación.
+
+
+\section*{En una frase}
+
+Diseñamos un método de lectura que obliga a anotar, uno por uno, todos los momentos en que una prueba matemática "pasa al límite", y a preguntar en cada uno de ellos dónde está la justificación. Lo probamos con lectores de inteligencia artificial sobre 47 casos, desde errores célebres del siglo XIX hasta los manuscritos que OpenAI publicó en octubre de 2026, y publicamos todo: el método, las fichas, los informes de los lectores tal cual salieron, los programas de verificación y lo que los números permiten afirmar y lo que no.
+
+
+\section*{El problema: cuando lo que vale en cada paso deja de valer al final}
+
+Muchas pruebas de análisis matemático construyen un objeto complicado como límite de objetos sencillos. Primero se construye una aproximación, después otra mejor, después otra, y al final se dice: "el objeto que buscamos es el límite de esta sucesión". Hasta ahí, nada raro: es como aproximar un círculo con polígonos de cada vez más lados.
+
+
+El peligro aparece cuando una propiedad que vale en cada aproximación se usa, sin más, como si valiera también en el límite. A veces vale. A veces no. Un ejemplo que cualquiera puede seguir:
+
+
+Tomemos un camino de n+1 puntos en fila, numerados 0, 1, 2, \ldots{}, n. Cada punto tiene dos vecinos, salvo los dos extremos, que tienen uno. El "grado promedio" (vecinos por punto, en promedio) es $2-2/(n+1)$, que se acerca a 2 cuando n crece. Pero el punto 0 tiene siempre un solo vecino, para todo n.
+
+
+Ahora hagamos crecer n hasta el infinito. Si miramos el camino "desde el punto 0", el límite es una semirrecta: el origen sigue teniendo un vecino. Si miramos el camino "desde un punto elegido al azar", el límite es una recta completa: todos los puntos tienen dos vecinos y el origen desapareció. Los dos límites existen y son distintos. La propiedad "el punto 0 tiene un solo vecino" valía en todos los pasos y se perdió en uno de los dos límites, porque esa forma de tomar el límite no ve a un punto aislado.
+
+
+Esto es lo que buscamos en las pruebas: un dato señalado por el problema (un origen, un eje, un borde, un instante singular) que la construcción conserva en cada paso pero que la forma de pasar al límite no "pesa", y una propiedad de ese dato que luego se usa como si hubiera sobrevivido.
+
+
+\section*{La fórmula que resume el fenómeno}
+
+Escrito en símbolos, el fenómeno es:
+
+
+\begin{equation*}
+\lim_{n\to\infty} F(X_n) \;\neq\; F\bigl(\lim_{n\to\infty} X_n\bigr)
+\end{equation*}
+
+Se lee así: "el límite de la medida F aplicada a las aproximaciones X\_n no tiene por qué coincidir con la medida F aplicada al objeto límite". En el ejemplo del camino, X\_n es el camino de n+1 puntos, F es "el grado del punto 0", y lim X\_n es la recta o la semirrecta según cómo se tome el límite.
+
+
+La fórmula no dice que las dos cosas sean siempre distintas. Dice que \textbf{no son iguales por defecto}: para que lo sean hace falta un argumento, y ese argumento es lo que el método llama \emph{certificado}.
+
+
+\section*{El núcleo del método: una ficha por cada paso al límite}
+
+El procedimiento (lo llamamos PCL, Procedimiento de Control de Límites) pide que cada paso al límite de una prueba se anote en una ficha fija con seis casillas:
+
+
+\begin{equation*}
+R = \bigl(\,X_n,\ \tau,\ S_n,\ P,\ \text{etiqueta},\ K\,\bigr)
+\end{equation*}
+
+\begin{itemize}
+\item \textbf{X\_n}: los objetos finitos o aproximantes.
+\item \textbf{$	au$}: la forma de tomar el límite (en qué sentido "se acercan" los X\_n: en promedio, punto a punto, en energía\ldots{}).
+\item \textbf{S\_n}: la estructura distinguida, el dato que el problema señala (el origen, el borde, el instante singular).
+\item \textbf{P}: la propiedad que cada X\_n cumple sobre ese dato.
+\item \textbf{etiqueta}: \emph{pre} si la propiedad solo se usa antes del límite; \emph{post} si se usa después, sobre el objeto límite.
+\item \textbf{K}: el certificado, es decir, el argumento del texto que lleva la propiedad a través del límite. Puede ser un teorema de rigidez, una estimación uniforme, una cita a otro trabajo.
+\end{itemize}
+
+La regla de decisión es deliberadamente estrecha. El lector solo puede levantar una \textbf{objeción} si encuentra una ficha etiquetada \emph{post} sin certificado, y para hacerlo debe entregar cuatro datos: la ficha, la propiedad, el paso posterior que la usa, y la constatación de que el certificado no está. Con menos de cuatro datos no hay objeción: hay una sospecha, que queda anotada como "merece revisión" y la resuelve después una persona con el texto original a la vista.
+
+
+Lo que esto consigue es que cualquier objeción sea comprobable por un tercero en minutos: va a la línea indicada, lee la propiedad, busca el certificado. Si el certificado está, la objeción cae.
+
+
+\section*{La pregunta que decide muchas pruebas: el orden de los cuantificadores}
+
+Hay una trampa lógica que aparece una y otra vez en las pruebas largas, y que conviene explicar con un ejemplo de la vida diaria.
+
+
+"Para cada examen hay un alumno que lo aprueba" es una afirmación débil: puede ser un alumno distinto cada vez. "Hay un alumno que aprueba todos los exámenes" es mucho más fuerte: el mismo alumno sirve para todos.
+
+
+En matemáticas las dos frases se escriben así:
+
+
+\begin{gather*}
+\forall\varepsilon\ \exists C_\varepsilon \quad\text{(para cada tolerancia $\varepsilon$ hay una constante que sirve para esa $\varepsilon$)}\\\exists C\ \forall\varepsilon \quad\text{(una sola constante sirve para todas las tolerancias)}
+\end{gather*}
+
+Muchas construcciones producen, legítimamente, cotas del primer tipo: para cada orden de derivada m hay una constante C\_m. Eso basta para decir que la función es infinitamente derivable (lo que los matemáticos llaman C\textasciicircum{}$\infty$), y nada más. Para afirmar algo más fuerte, por ejemplo que la función pertenece a una clase "cuasianalítica" (volveremos a esto), haría falta una constante que sirva para todos los órdenes a la vez:
+
+
+\begin{gather*}
+\forall m\ \exists C_m:\ |\partial^m f|\le C_m \qquad\longrightarrow\ \text{solo } C^\infty\\\exists C,A\ \forall m:\ |\partial^m f|\le C\,A^m M_m \qquad\longrightarrow\ \text{clase fijada por la sucesión } M_m
+\end{gather*}
+
+El método registra, en cada afirmación de uniformidad, cuál de las dos formas tiene el texto, y trata toda afirmación del segundo tipo sobre una familia infinita como un "eslabón crítico" que se audita por separado. Buena parte de lo que encontramos en las pruebas con error conocido está exactamente ahí: un "existe una constante" que en realidad era "para cada caso existe una constante".
+
+
+\section*{Cómo se hizo la lectura}
+
+\begin{itemize}
+\item El texto de cada prueba se corta en tramos de unas mil a dos mil líneas.
+\item Cada tramo lo lee un lector de inteligencia artificial (un agente de Claude Fable 5.1) que recibe el procedimiento, la plantilla y el tramo, y nada más: no sabe si la prueba es famosa, si fue refutada ni quién la escribió, y tiene prohibido buscar fuera del texto. Debe citar la línea y la frase exacta de cada ficha; no puede inventar.
+\item Los informes se guardan tal cual salen.
+\item El integrador (el autor, trabajando con el mismo modelo) revisa cada ficha marcada contra el documento original, busca los certificados que el lector no encontró, coteja las citas a otros trabajos en el PDF citado y, cuando el paso se puede calcular, escribe un pequeño programa que lo recalcula desde las definiciones.
+\item Ninguna objeción entra en el registro sin una verificación independiente del informe del lector.
+\end{itemize}
+
+Todo el uso de inteligencia artificial está declarado. Los lectores son sistemas de IA; el integrador es una persona; las dos notas matemáticas fueron además revisadas con un segundo sistema (ChatGPT), y el artículo pasó por dos revisiones adversariales cuyos informes también se publican.
+
+
+\section*{Qué se probó: 47 casos en siete clases}
+
+\textbf{Errores históricos con un paso al límite mal dado (6 casos).} Cauchy 1821 (una serie de funciones continuas "siempre" tiene suma continua: falso), Ampère 1806, el principio de Dirichlet en Riemann 1857, Lebesgue 1905, Whitehead 1934, y una singularidad cosmológica de Lifshitz y Khalatnikov de 1963. En los seis el método señaló el paso que la historia señaló.
+
+
+\textbf{Controles de especificidad (2 casos).} Pruebas cuyo error conocido no es de límite (el "teorema" de los cuatro colores de Kempe en 1879; un manuscrito que OpenAI retiró en octubre de 2026 por un error de signo). Aquí lo correcto era no objetar, y el método no objetó; en el caso de OpenAI marcó, sin embargo, "verificar" exactamente la convención de signo que motivó el retiro.
+
+
+\textbf{Un negativo con certificado difícil (1 caso).} La "burbuja" de Sacks y Uhlenbeck en mapas armónicos, donde la propiedad sí sobrevive al límite por un teorema real. El método reconoció el certificado.
+
+
+\textbf{Pruebas modernas retiradas o refutadas, leídas a ciegas (5 casos).} Chae 2007, Li 2008 (hipótesis de Riemann), Otelbaev 2013 (Navier–Stokes), Djitte 2025, Xiong–Zhang 2025. En las cinco los lectores señalaron un paso al límite; en tres (Li, Otelbaev, Djitte) el mismo paso que nombró la refutación pública o la nota del propio autor. En las otras dos no existe refutación publicada con la que comparar.
+
+
+\textbf{Preprints vivos o discutidos (4 casos).} Aquí está el hallazgo más concreto: el manuscrito de Ri (2026), que afirma regularidad global para Navier–Stokes. Lo explicamos en la sección 8.
+
+
+\textbf{Pruebas sin refutación conocida, leídas a ciegas (24 casos).} Entre ellas la prueba de explosión de Navier–Stokes con fuerza suave de OpenAI (formalizada en Lean), trabajos publicados de Tao, Gallagher–Koch–Planchon, Constantin–Ignatova–Vicol, y 17 manuscritos generados por el modelo de OpenAI en su colección de octubre, incluidos los de mayor alcance en análisis armónico (local smoothing crítico, Bochner–Riesz en tres dimensiones, el endpoint de Schrödinger). Resultado: 3793 fichas, ninguna objeción final.
+
+
+\textbf{Ediciones corregidas por sus autores, con la verdad anotada de antemano (5 casos).} OpenAI corrigió el 6 de octubre varios manuscritos. Tomamos cuatro ediciones \emph{previas}, anotamos antes de leer informe alguno dónde estaba cada reparación (comparando palabra por palabra las dos versiones), y mandamos lectores a ciegas sobre la versión vieja. Las nueve reparaciones aparecieron entre los pasos que los lectores marcaron como "merece revisión": en cuatro de nueve tramos como el primer ítem de la lista, en seis como primero o segundo, en nueve como algún ítem de 45 marcados en total. Nunca como objeción: lo que los lectores vieron fue, cada vez, un paso delegado a una cita externa o a una constante que el texto no exhibía, y eso es exactamente lo que los autores reescribieron.
+
+
+\section*{El caso Ri: un error que se puede explicar con una tabla}
+
+El manuscrito de M.-H. Ri (enero de 2026) necesita, en un punto, que cierto promedio esté acotado por 3 para todo n grande:
+
+
+\begin{equation*}
+A(n) \;=\; \frac{1}{n}\sum_{k=1}^{n} b\bigl(j_0(2k)\bigr) \;\le\; 3 \qquad\text{(afirmación (3.12) del texto)}
+\end{equation*}
+
+Los pesos b dependen de un índice $j_0(2k)=\lceil\log_2 k\rceil+2$, que crece muy despacio con k. La prueba del texto acota la parte "mala" de la suma contando \textbf{cuántos índices distintos} $j_0$ caen en ciertas ventanas, como si cada índice correspondiera a un solo valor de k.
+
+
+Pero no es así. Todos los k entre 2\textasciicircum{}\{l--3\} y 2\textasciicircum{}\{l--2\} tienen el mismo índice $j_0(2k)=l$. Es decir, a cada índice l le corresponden 2\textasciicircum{}\{l--3\} valores de k. Con n = 16:
+
+
+\begin{center}\begin{tabular}{llll}\toprule
+
+k & $j_0$(2k) & peso b & ¿índice en ventana? \\ \midrule
+
+1 & 2 & 0,75 & no \\
+
+2 & 3 & 1,17 & sí \\
+
+3, 4 & 4 & 1,58 & sí \\
+
+5 a 8 & 5 & 1,95 & sí \\
+
+9 a 16 & 6 & 1,48 & sí \\
+
+\bottomrule\end{tabular}\end{center}
+
+La parte "en ventana" tiene 15 sumandos, no 4 (los cuatro índices 3, 4, 5, 6). Con n = 16 el total todavía cabe, pero el número de sumandos crece como n, no como el número de índices, y los pesos en las ventanas crecen como $\log\log n$. Resultado: el promedio no está acotado. Calculado desde las definiciones del propio texto, vale 3,006 en n = $2^{14}$, 7,76 en n = $2^{257}$, y hay una familia explícita de valores de n para la que crece sin límite:
+
+
+\begin{equation*}
+A(n_m)\;\ge\;2^{m-2}\;\longrightarrow\;\infty \qquad\text{con } n_m = 2^{\,2^{2^m}-2}
+\end{equation*}
+
+Esto no demuestra que el teorema de Ri sea falso; demuestra que la prueba, tal como está escrita, no lo establece, porque la cota (3.12) es falsa. Lo verificamos con dos programas de lógica distinta, con una reproducción por otro sistema de IA, con el PDF a la vista y con el argumento analítico de arriba, que no necesita computadora. Escribimos al autor el 30 de septiembre, con el programa adjunto, y no hubo respuesta. Una segunda revisión externa reprodujo los números y nos corrigió una frase accesoria de la nota (el promedio no "tiende a 1 fuera de las ventanas": justo después de cada ventana sigue siendo grande). La lección es general y vale para cualquiera que lea pruebas: \textbf{cuando se cambia de índice, hay que arrastrar las multiplicidades}.
+
+
+\section*{Lo que el método dio sobre la prueba de OpenAI: dos teoremas cortos}
+
+La prueba de OpenAI (8 de septiembre de 2026) construye una solución de Navier–Stokes con una fuerza externa suave que explota en tiempo finito. Está formalizada en Lean, un verificador de pruebas por computadora. Nuestra lectura de 185 fichas no encontró ninguna objeción. Pero el sexto paso del método hace otra pregunta: \textbf{¿qué sacrifica la construcción?} Es decir, qué propiedades de los objetos aproximantes se pierden al pasar al límite y, por tanto, qué no puede tener el objeto final.
+
+
+La respuesta, en el punto singular, es la regularidad de la fuerza. La fuerza es infinitamente derivable, pero es \textbf{plana} en el punto singular: todas sus derivadas valen cero allí. Hay funciones así; el ejemplo clásico es
+
+
+\begin{equation*}
+f(x) = e^{-1/x^2}\ \text{ para } x\neq 0,\qquad f(0)=0
+\end{equation*}
+
+que es infinitamente derivable, vale cero con todas sus derivadas en el origen, y sin embargo no es idénticamente cero. Una función \emph{analítica} no puede hacer eso: si todas sus derivadas se anulan en un punto, es cero en todo un entorno. Entre "analítica" e "infinitamente derivable" hay toda una escala de clases, las clases de Denjoy–Carleman, definidas por cuánto pueden crecer las derivadas:
+
+
+\begin{equation*}
+|\partial^m f| \;\le\; C\,A^m M_m \quad\text{para todo } m,\ \text{con una sucesión } M_m \text{ fijada}
+\end{equation*}
+
+El teorema de Denjoy–Carleman dice cuáles de esas clases se comportan como las analíticas (las "cuasianalíticas"): aquellas en las que la sucesión M\_m crece tan despacio que
+
+
+\begin{equation*}
+\sum_{m\ge 1} \frac{1}{M_m^{1/m}} \;=\; \infty
+\end{equation*}
+
+En una clase cuasianalítica, una función plana en un punto es cero cerca de él.
+
+
+Constantin, Ignatova y Vicol probaron el 17 de septiembre que la fuerza de OpenAI no puede anularse idénticamente cerca del punto singular (y por tanto no puede ser analítica). Combinando eso con la planitud que la propia construcción registra, obtuvimos:
+
+
+\textbf{Teorema A (condicional).} Suponiendo la conclusión de Constantin–Ignatova–Vicol y la planitud de la fuerza en el punto singular, la fuerza de OpenAI no pertenece a ninguna clase cuasianalítica de Denjoy–Carleman en ningún entorno del punto singular.
+
+
+Dicho en palabras: la construcción no solo no es analítica; está tan lejos de serlo como las cotas orden por orden permiten. La prueba es corta porque combina dos resultados conocidos; su valor es decir con precisión qué sacrifica la construcción.
+
+
+El mismo paso aplicado al artículo de Constantin–Ignatova–Vicol encontró que la analiticidad entra en su teorema en un solo lugar: para propagar una simetría desde un núcleo que se encoge hasta una bola fija. Ellos mismos preguntan, en su Observación 2.5, si la analiticidad puede sustituirse por una condición de simetría. Puede:
+
+
+\textbf{Teorema B (condicional).} En su Teorema 1.1, la hipótesis de analiticidad de la fuerza puede reemplazarse por la invariancia por rotación del rotor de la fuerza. En consecuencia, en un punto singular como el de OpenAI, el rotor de la fuerza no puede ser invariante por rotación en ningún cilindro hacia atrás en el tiempo.
+
+
+El ingrediente es un teorema de continuación única de Fabre (1996) para el sistema de Stokes: si la diferencia entre la solución y su rotada se anula en un abierto del espacio-tiempo, se anula en todas partes.
+
+
+Las dos notas están depositadas en Zenodo con DOI, fueron revisadas adversarialmente varias veces con sistemas de IA y cotejadas contra el teorema de Fabre en el original, y \textbf{no han sido revisadas por un experto humano}. Lo decimos en la primera página de cada una.
+
+
+\section*{Lo que no afirmamos}
+
+\begin{itemize}
+\item \textbf{No encontramos ninguna falla en la prueba de OpenAI.} En lo auditado no la hay. Los dos teoremas dicen qué sacrifica la construcción, no que esté mal.
+\item \textbf{El cero en 24 pruebas no es una "tasa de falsos positivos".} Esos 24 textos no están certificados como correctos; el integrador conocía su estado; las fichas de un mismo texto no son independientes. El cero es un resultado descriptivo: en esos textos, el flujo no promovió ninguna sospecha a objeción. La sensibilidad del método se mide en las clases que sí tienen verdad conocida: los errores históricos, las refutaciones públicas y las ediciones corregidas.
+\item \textbf{Puede haber contaminación.} Las refutaciones de Li, Otelbaev y Djitte son públicas y pueden formar parte de los datos de entrenamiento de los modelos; para los demás casos no localizamos descripciones públicas, lo que hace menos probable el recuerdo pero no lo descarta.
+\item \textbf{Los lectores de IA no son deterministas}: otra corrida produce otro inventario. Lo que es fijo es el formato de la ficha y la regla de los cuatro datos, que es lo que hace comprobable cada objeción.
+\item \textbf{El método no ve lo que no es un paso al límite.} Un árbitro automático de Stanford (OSVerify) encontró en uno de los manuscritos de OpenAI tres defectos de contabilidad y redacción; nuestros lectores leyeron esos pasajes y no los marcaron. Es la frontera del método, medida.
+\item \textbf{No demostramos que el método sea mejor que una lectura ordinaria} con los mismos modelos y el mismo presupuesto. Para eso haría falta una comparación controlada, que queda como trabajo futuro.
+\end{itemize}
+
+\section*{Por qué importa ahora}
+
+En octubre de 2026 Terence Tao describió la situación actual como una era de \emph{abundancia de pruebas}: las empresas de IA producen demostraciones de problemas abiertos a un ritmo que la comunidad no puede digerir, y lo escaso pasó a ser la validación, la comprensión y la exposición. Propuso, entre los usos sensatos de la IA, los "estudios de ablación" (quitar un ingrediente de una prueba y ver qué sobrevive) y explorar "el vecindario de un teorema" (cambiar hipótesis y ver qué se mantiene). Nuestro sexto paso es exactamente eso, y nuestros dos teoremas son lo que devolvió sobre la construcción de OpenAI.
+
+
+Al mismo tiempo, Thomas Hales recordó que una prueba verificada en Lean no debe aceptarse sin una auditoría humana de que el enunciado formal dice lo que el teorema pretendía, y un trabajo de Bastounis, Circelli y Hansen documentó dos desajustes entre el código Lean de OpenAI y su prueba en lenguaje natural. Son tres preguntas distintas sobre el mismo objeto: ¿el código prueba lo que dice? ¿el código corresponde al texto? ¿el texto usa en el límite propiedades que certificó? Nosotros hicimos la tercera.
+
+
+\section*{Qué se publica, dónde y con qué licencia}
+
+\begin{enumerate}
+\item \textbf{El artículo metodológico} (inglés, 14 páginas): el método, las siete clases de casos, cuatro casos en detalle, los dos teoremas y la lista de lo que los números no soportan.
+\item \textbf{El corpus} (216 archivos): el procedimiento completo en español, 33 fichas uniformes que cubren los 47 casos, los informes de los lectores tal cual, los cotejos del integrador, los programas de verificación con sus salidas, la nota sobre Ri, las dos notas matemáticas, y los dos informes de revisión adversarial con sus cotejos.
+\item \textbf{Dónde}: Zenodo (con DOI permanente) y GitHub; después, arXiv.
+\item \textbf{Licencia}: CC BY 4.0 para los textos, MIT para los programas. No se redistribuyen artículos ajenos: cada ficha da la referencia exacta y la página.
+\end{enumerate}
+
+Cualquiera puede reproducir una verificación con una línea:
+
+
+\begin{verbatim}
+python controles/ri_check_v2.py
+\end{verbatim}
+
+\section*{Glosario mínimo}
+
+\begin{itemize}
+\item \textbf{Pasar al límite}: obtener un objeto como "el final" de una sucesión de aproximaciones.
+\item \textbf{Modo de convergencia}: en qué sentido se acercan las aproximaciones (en promedio, en energía, punto a punto). Distintos modos ven distintas cosas.
+\item \textbf{Estructura distinguida / peso nulo}: un dato señalado por el problema (un punto, un borde) que un modo de convergencia no "pesa": dos sucesiones que solo difieren allí tienen el mismo límite.
+\item \textbf{Certificado}: el argumento que lleva una propiedad a través del límite.
+\item \textbf{Objeción}: ficha \emph{post} sin certificado, con los cuatro datos. Sin los cuatro datos, es solo una sospecha.
+\item \textbf{$\forall\varepsilon\ \exists C$ / $\exists C\ \forall\varepsilon$}: "para cada caso hay una constante" frente a "una constante sirve para todos los casos". Confundirlas es el error más frecuente que encontramos.
+\item \textbf{Función plana}: todas sus derivadas valen cero en un punto sin que la función sea cero cerca.
+\item \textbf{Clase cuasianalítica}: una clase de funciones en la que ser plana en un punto obliga a ser cero cerca de él.
+\item \textbf{Lean}: un programa que comprueba mecánicamente que una prueba formal es correcta. Comprueba el enunciado formal; no comprueba que el enunciado sea el que uno quería, ni que el texto en lenguaje natural siga la misma ruta.
+\end{itemize}
+
+\end{document}
