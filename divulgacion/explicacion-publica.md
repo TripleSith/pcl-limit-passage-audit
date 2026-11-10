@@ -2,7 +2,7 @@
 
 ## Explicación para público general de lo que vamos a publicar
 
-**Dario Giménez** (investigador independiente, Montevideo), con la asistencia de Claude Fable 5.1 (Anthropic). Noviembre de 2026. Versión de divulgación del artículo *Auditing limit passages in long analytic proofs with AI readers* y de su corpus de validación.
+**Dario Giménez** (investigador independiente, Montevideo), con la asistencia de Claude Fable 5.1 (Anthropic) y revisión final con Claude Fable 5.2. Noviembre de 2026. Versión de divulgación del artículo *Auditing limit passages in long analytic proofs with AI readers* y de su corpus de validación.
 
 ## 1. En una frase
 
@@ -97,7 +97,7 @@ Todo el uso de inteligencia artificial está declarado. Los lectores son sistema
 
 **Pruebas sin refutación conocida, leídas a ciegas (24 casos).** Entre ellas la prueba de explosión de Navier–Stokes con fuerza suave de OpenAI (formalizada en Lean), trabajos publicados de Tao, Gallagher–Koch–Planchon, Constantin–Ignatova–Vicol, y 17 manuscritos generados por el modelo de OpenAI en su colección de octubre, incluidos los de mayor alcance en análisis armónico (local smoothing crítico, Bochner–Riesz en tres dimensiones, el endpoint de Schrödinger). Resultado: 3793 fichas, ninguna objeción final.
 
-**Ediciones corregidas por sus autores, con la verdad anotada de antemano (5 casos).** OpenAI corrigió el 6 de octubre varios manuscritos. Tomamos cuatro ediciones *previas*, anotamos antes de leer informe alguno dónde estaba cada reparación (comparando palabra por palabra las dos versiones), y mandamos lectores a ciegas sobre la versión vieja. Las nueve reparaciones aparecieron entre los pasos que los lectores marcaron como "merece revisión": en cuatro de nueve tramos como el primer ítem de la lista, en seis como primero o segundo, en nueve como algún ítem de 45 marcados en total. Nunca como objeción: lo que los lectores vieron fue, cada vez, un paso delegado a una cita externa o a una constante que el texto no exhibía, y eso es exactamente lo que los autores reescribieron.
+**Ediciones corregidas por sus autores, con la verdad anotada de antemano (5 casos).** OpenAI corrigió el 6 de octubre varios manuscritos. Tomamos cuatro ediciones *previas*, anotamos antes de leer informe alguno dónde estaba cada reparación (comparando palabra por palabra las dos versiones), y mandamos lectores a ciegas sobre la versión vieja. Las nueve reparaciones aparecieron entre los pasos que los lectores marcaron como "merece revisión": en cuatro de nueve tramos como el primer ítem de la lista, en seis como primero o segundo, en nueve como algún ítem de 45 marcados en total. Nunca como objeción: lo que los lectores vieron fue, cada vez, un paso delegado a una cita externa o a una constante que el texto no exhibía, y eso es exactamente lo que los autores reescribieron. De ahí sale una regla práctica para quien lea manuscritos generados por modelos: en los seis textos de OpenAI de nuestro corpus que fueron corregidos o retirados, el defecto estaba en un paso delegado (una afirmación atribuida a otro trabajo, en cinco; una constante no exhibida, en uno). Conviene empezar a leer por ahí.
 
 ## 8. El caso Ri: un error que se puede explicar con una tabla
 
@@ -171,6 +171,7 @@ Las dos notas están depositadas en Zenodo con DOI, fueron revisadas adversarial
 - **El cero en 24 pruebas no es una "tasa de falsos positivos".** Esos 24 textos no están certificados como correctos; el integrador conocía su estado; las fichas de un mismo texto no son independientes. El cero es un resultado descriptivo: en esos textos, el flujo no promovió ninguna sospecha a objeción. La sensibilidad del método se mide en las clases que sí tienen verdad conocida: los errores históricos, las refutaciones públicas y las ediciones corregidas.
 - **Puede haber contaminación.** Las refutaciones de Li, Otelbaev y Djitte son públicas y pueden formar parte de los datos de entrenamiento de los modelos; para los demás casos no localizamos descripciones públicas, lo que hace menos probable el recuerdo pero no lo descarta.
 - **Los lectores de IA no son deterministas**: otra corrida produce otro inventario. Lo que es fijo es el formato de la ficha y la regla de los cuatro datos, que es lo que hace comprobable cada objeción.
+- **Los lectores también se equivocan.** En la revisión final encontramos que una observación de un lector sobre un manuscrito de OpenAI, que habíamos anotado sin rehacer la cuenta, era falsa: el texto estaba bien. La retiramos y lo contamos. Las objeciones siempre se verificaron; desde ahora, cualquier afirmación de que un paso ajeno es falso también.
 - **El método no ve lo que no es un paso al límite.** Un árbitro automático de Stanford (OSVerify) encontró en uno de los manuscritos de OpenAI tres defectos de contabilidad y redacción; nuestros lectores leyeron esos pasajes y no los marcaron. Es la frontera del método, medida.
 - **No demostramos que el método sea mejor que una lectura ordinaria** con los mismos modelos y el mismo presupuesto. Para eso haría falta una comparación controlada, que queda como trabajo futuro.
 

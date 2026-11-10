@@ -1,4 +1,4 @@
-# Limit-passage audit protocol (PCL) — validation corpus
+# Limit-passage audit protocol (PCL) — evaluation corpus
 
 **Author:** Dario Giménez (independent researcher, Montevideo). **Assistance:** Claude Fable 5.1
 (Anthropic); external reviews of the two mathematical notes with ChatGPT (OpenAI).
@@ -33,7 +33,7 @@ See `VALIDATION.en.md` for the full table. In short:
 | Modern proofs later withdrawn or publicly refuted, read blind | Chae 2007, Li 2008, Otelbaev 2013, Djitte 2025, Xiong–Zhang 2025 | Erroneous step located; three exact matches with the published refutation (Li, Otelbaev, Djitte) |
 | Live preprints, read blind | Ri 2026, Mishra 2025, Ramm 2017, Ramm 2020 | One verified objection with an infinite family of counterexamples (Ri); one hypothesis satisfied only by u₀ = 0 (Mishra); one declared conditional link (Ramm 2017); one verified objection on a published disputed paper (Ramm 2020) |
 | Unrefuted modern proofs, read blind (no final objection) | OpenAI 2026 (Lean formalization released), Gallagher–Koch–Planchon 2013, Tao 2016, Constantin–Ignatova–Vicol 2026, Córdoba–Martínez-Zoroa 2025, Palasek 2026, Alpöge–Buckmaster–Coiculescu 2026 (declared Lean formalization), seventeen model-generated openai/math manuscripts (Mumford–Shah 366, infinity-harmonic 377, De Giorgi dim 8 375, six-vertex GFF 225, double-dimer CLE₄ 226, Haldane gap 268 ×2, pointwise multiple ergodic averages 154 ×4, universal computation with Navier–Stokes forcing 376, trilinear Hilbert transform L³ bound 086, critical local smoothing for the 3D wave equation 079, Bochner–Riesz multipliers in ℝ³ 078, Schrödinger pointwise convergence at the exact Sobolev endpoint 080 ×2) | **0 objections** in 3793 records; three non-limit items published by an external automatic referee on 086 were not flagged by the blind readers (measured boundary of the method); a handful of verified typographical inconsistencies (e.g. constants in Tao 2016 §6; a sign in an intermediate display of CMZ p. 13) |
-| Author-corrected editions, read blind with pre-registered ground truth (positive control) | Previous editions of openai/math 233 (Ashkin–Teller), 232a/232b (Lipschitz heights), 376 (box transport), corrected 6 October 2026 | **All 9 repaired locations** among the items the segment readers flagged (the reader's first item in 4 of 9 segments; 45 flagged items in all; chronology verified from the session transcript), 631 records, 0 objections; the repaired steps had been classified as delegated to an external citation or to a constant not exhibited; the four corrected sections, read blind as negatives: 208 records, 0 objections; a second pre-registered case (taming paper, a cited corollary applied outside its hypotheses) was located by the "attributed statement" column |
+| Author-corrected editions, read blind with pre-registered ground truth (positive control) | Previous editions of openai/math 233 (Ashkin–Teller), 232a/232b (Lipschitz heights), 376 (box transport), corrected 6 October 2026 | **All 9 repaired locations** among the items the segment readers flagged (the reader's first item in 4 of 9 segments; 45 flagged items in all; chronology verified from the session transcript), 642 records, 0 objections; the repaired steps had been classified as delegated to an external citation or to a constant not exhibited; the four corrected sections, read blind as negatives: 208 records, 0 objections; a second pre-registered case (taming paper, a cited corollary applied outside its hypotheses) was located by the "attributed statement" column |
 
 Two short mathematical results came out of step 6 applied to the OpenAI construction, both
 conditional on Constantin–Ignatova–Vicol (arXiv:2609.20803) and on the blowup recorded in their
@@ -58,10 +58,21 @@ Appendix A, and neither refuting the OpenAI proof:
 - `paper/`: the methodological article (Markdown, LaTeX source, PDF), version 1.0.
 - `VALIDATION.md`: the validation report in English (all classes, one table per class).
 - `notes/ri-2026-note.md`: the short note on the counting error in arXiv:2601.15685.
+- `controles/MANIFIESTO-corridas.md`, `controles/PROMPTS-lectores.md`: run manifest (95 agent launches with UTC time and instruction hash) and the verbatim instructions given to every reader.
+- `divulgacion/`: an explanation for the general public, in Spanish.
 - `web/index.html`: a one-page overview written on 1 October 2026 (figures as of that date).
 
 Third-party PDFs and text extractions are not redistributed; each sheet gives the arXiv or DOI
 reference and the exact page/equation numbers used.
+
+## How to check our claims in fifteen minutes
+
+1. **Ri 2026, estimate (3.12).** Run `python controles/ri_check_v2.py`; read the n = 16 table and the family n_m in `notes/ri-2026-note.md`; compare with (2.2), (3.1), (3.8), (3.12) of arXiv:2601.15685v1. The analytic family needs no computer.
+2. **A sign in Córdoba–Martínez-Zoroa, Lemma 2.6.** Run `python controles/cmz_c0_sign_check.py` and compare with p. 13 of arXiv:2410.22920v3 (two printed slips that cancel; the conclusion is correct).
+3. **A positive control.** Open `controles/informes/oai-prev-verdad-integrador.md` (repair locations and chronology) and any report `controles/informes/oai-*prev-tramo*.md`; check that the repaired location is among the items of its section (b).
+4. **A reader error we caught late.** `controles/FICHA-oai-079.md` records, with the computation, a reader observation that we had taken on trust and withdrew on 10 November 2026.
+
+Objections to anything in this corpus are welcome as issues, with the four data the protocol asks for: the record, the property, the later step that uses it, and the missing certificate.
 
 ## Reproducing a check
 
@@ -98,6 +109,6 @@ natural-language text in this corpus is the complementary third reading. Details
 
 ## Citation
 
-Giménez, D. (2026). *Limit-passage audit protocol (PCL): validation corpus*, version 1.1, 2 November 2026. Zenodo. doi:10.5281/zenodo.ZENODO-CORPUS-DOI
+Giménez, D. (2026). *Limit-passage audit protocol (PCL): evaluation corpus*, version 1.2, 10 November 2026. Zenodo. doi:10.5281/zenodo.ZENODO-CORPUS-DOI
 
 Machine-readable metadata: `CITATION.cff`, `.zenodo.json`. License: `LICENSE.md`.

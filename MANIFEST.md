@@ -1,6 +1,6 @@
 # Manifest
 
-220 archivos.
+223 archivos.
 
 - `PROCEDIMIENTO.md`
 - `nota-metodologica.md`
@@ -71,6 +71,8 @@
 - `controles/FICHA-tao-2016.md`
 - `controles/FICHA-whitehead-1934.md`
 - `controles/FICHA-xiong-zhang-2025.md`
+- `controles/MANIFIESTO-corridas.md`
+- `controles/PROMPTS-lectores.md`
 - `controles/README.md`
 - `controles/RI-2026-verificacion-humana.md`
 - `controles/ampere_weierstrass.py`
@@ -211,6 +213,7 @@
 - `controles/informes/oai-weilprev-tramoA.md`
 - `controles/informes/otelbaev-2013-seccion6-lector.md`
 - `controles/informes/palasek-2026-lector.md`
+- `controles/informes/paper-revision-3-fable52.md`
 - `controles/informes/paper-revision-adversarial-1.md`
 - `controles/informes/paper-revision-adversarial-2-cotejo.md`
 - `controles/informes/ramm-2019-1904.11569-lector.md`

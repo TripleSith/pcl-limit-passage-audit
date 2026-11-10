@@ -11,8 +11,8 @@ International License (CC BY 4.0)**. You are free to share and adapt the materia
 provided you give appropriate credit, link to the license and indicate if changes were made.
 Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Suggested attribution: Giménez, D. (2026). *Limit-passage audit protocol (PCL): validation
-corpus*, version 1.0, Zenodo, doi:10.5281/zenodo.ZENODO-CORPUS-DOI.
+Suggested attribution: Giménez, D. (2026). *Limit-passage audit protocol (PCL): evaluation
+corpus*, version 1.2, Zenodo, doi:10.5281/zenodo.ZENODO-CORPUS-DOI.
 
 ## Scripts
 

@@ -2,11 +2,12 @@
 
 **Dario Giménez** — Independent researcher, Montevideo, Uruguay — dario@onland.com.uy
 
-Version 1.1, 2 November 2026 (v0.1 of 1 October revised after one adversarial review pass; v1.0 of 21 October added the
+Version 1.2, 10 November 2026 (v0.1 of 1 October revised after one adversarial review pass; v1.0 of 21 October added the
 blind rounds on the openai/math collection of 8–18 October, the positive controls on author-corrected
-editions, and names the two live preprints after the courtesy period; v1.1 integrates a second adversarial review, recorded in the corpus; see Acknowledgments).
-Prepared with the assistance of Claude Fable 5.1 (Anthropic). The second of the two mathematical
-notes cited in Section 5 was additionally reviewed with ChatGPT (OpenAI). The author takes
+editions, and names the two live preprints after the courtesy period; v1.1 of 2 November integrated a second adversarial review; v1.2 integrates a final review pass that re-verified the readers' sub-objection
+observations, the record counts and the two mathematical notes; all three reviews are recorded in the corpus; see Acknowledgments).
+Prepared with the assistance of Claude Fable 5.1 (Anthropic), which served as readers and integrator's assistant; the complete package was
+reviewed with ChatGPT (OpenAI) and, in the final pass, with Claude Fable 5.2 (Anthropic). The author takes
 responsibility for all statements.
 
 ## Abstract
@@ -50,16 +51,16 @@ does not claim to have tested, the questions on which long flawed proofs often f
 finite object silently transferred to its limit.
 
 This paper describes a protocol for reading proofs with exactly that question in mind, and reports
-its validation. The protocol is deliberately narrow. It does not try to check a proof; it inventories
+what it produced on a corpus of 47 cases. The protocol is deliberately narrow. It does not try to check a proof; it inventories
 its limit passages and asks, for each property used after a limit, where the certificate is. The
 reading was done by AI language models, in parallel on text segments, blind to the status of the
 paper; the integrator (the author, working interactively with the same model) checked every flagged
-step against the PDF and, where possible, against a numerical model. The validation corpus measures
-two things: whether the protocol finds the step in proofs known to fail, and whether it stays
-silent on proofs with no known flaw.
+step against the PDF and, where possible, against a numerical model. The corpus was assembled to observe
+two things: whether the readers point at the step in proofs known to fail, and what they report on
+proofs with no known flaw. Section 6 states how far those observations go.
 
 **Contributions.** (i) A registry format and a decision rule (Section 2) that reduce "suspicion" to
-"objection" only when four data are present. (ii) A validation on 47 cases (Section 4), reported by
+"objection" only when four data are present. (ii) An evaluation on 47 cases (Section 4), reported by
 class. (iii) Two conditional results on the OpenAI construction obtained by the protocol's sixth
 step (Section 5), deposited separately (Zenodo, not peer reviewed) [G1, G2]. (iv) A list of what
 the numbers do not support (Section 6).
@@ -93,11 +94,11 @@ different things. Our results extend [CIV]; the chronology is OpenAI, then [CIV]
 Let P_n be the path with vertices 0, …, n. Its mean degree is 2 − 2/(n+1) → 2, while deg(0) = 1 for
 every n. Rooted at 0 the limit is the half-line ℕ, where the origin keeps degree 1; rooted at a
 uniformly random vertex (Benjamini–Schramm) the limit is the two-sided path ℤ, where every vertex has
-degree 2. Both limits exist and differ. In general the two sides of
+degree 2. Both limits exist and differ. In general the identity
 
-    lim F(X_n) ≠ F(lim X_n)
+    lim F(X_n) = F(lim X_n)
 
-need not agree when F depends on a *distinguished structure* S_n ⊂ X_n (an origin, an axis, a boundary, a
+can fail when F depends on a *distinguished structure* S_n ⊂ X_n (an origin, an axis, a boundary, a
 singular point, a terminal time) that the mode of convergence does not preserve. We say S_n has
 *null weight* in a mode of convergence τ, relative to a class of admissible perturbations, if two
 admissible sequences agreeing outside S_n have the same τ-limit whenever either has one: a point in
@@ -120,9 +121,16 @@ semicontinuity, compactness plus uniqueness, monotonicity, a uniform bound ∃C 
 An audit is *closed with respect to limits* when every post record it identified is linked to a
 certificate whose applicability has been checked, or to an explicitly declared external dependency.
 The status is relative to the recorded inventory, which may omit passages, and does not certify the
-proof: an annotated certificate can be false, circular or inapplicable, which is why step 3 separates
-"certificate located", "applicability checked", "internal proof reviewed", "external dependency not
-reviewed", "obligation pending" and "inference contradicted".
+proof: an annotated certificate can be false, circular or inapplicable. The corpus reported here
+used the verdicts of Section 2.5; a finer status vocabulary ("certificate located", "applicability
+checked", "internal proof reviewed", "external dependency not reviewed", "obligation pending",
+"inference contradicted") is the natural refinement and was added to the protocol after the campaign.
+
+An example. The critical record of the Ri 2026 case (Section 4.3) reads: X_n, the sums over k ≤ n
+of the weights b(j₀(2k)); τ, n → ∞ with a bound required to be uniform in n; S_n, the dyadic windows
+where the underlying weight exceeds 1; P, "the average over k ≤ n is at most 3"; label post, because the
+bound feeds (3.14), (3.15), the absorption (3.29) and the uniform estimate (3.30); certificate, none:
+the text counts dyadic indices where it must count integers. Those are the four data of the objection.
 
 ### 2.3 The quantifier form
 
@@ -147,7 +155,7 @@ of limit with derivative or integral; rescaling toward a point; weak convergence
 coarse-graining; localization by cutoffs; integration constants fixed by regularity on a
 distinguished set; uniformity claims; and an infinite exponent in one variable (sup norms, L^∞ in
 one direction, weak L^p), which removes absolute continuity. The catalogue was not frozen during
-the validation; Section 4.1 records which items were added after which case.
+the campaign; Section 4.1 records which items were added after which case.
 
 ### 2.5 Verdicts and the four-data rule
 
@@ -232,7 +240,7 @@ through a summarizer. We therefore treat the
 three exact matches as consistency checks, not as the main evidence. What is fixed across runs is
 the registry format and the four-data rule, which make any reported objection checkable by anyone.
 
-## 4. Validation
+## 4. Evaluation
 
 ### 4.1 Corpus and its evolution
 
@@ -270,7 +278,7 @@ sections were afterwards read blind as negatives. A fifth case in this class is 
 *Taming implies compatibility on four-manifolds*, whose repair concerns a cited corollary applied
 outside its hypotheses rather than a limit step. One further candidate (Kulik 2026) was discarded
 because the text could not be located and is not counted. The full table with verification
-artefacts is in the accompanying validation report.
+artefacts is in the accompanying evaluation report (`VALIDATION.md` in the corpus).
 
 Class (d) was chosen among proofs whose known error is of limit type; those five cases therefore
 measure the ability to find a limit error knowing that there is one, not the ability to discriminate.
@@ -283,7 +291,7 @@ text was false or merely incomplete, so class (g) measures localization of a del
 
 The catalogue and the steps were amended during the campaign: operation 14 (infinite exponent in
 one variable) was added after Xiong–Zhang 2025; the non-triviality check of the limit object in
-step 0 after the 2025 preprint of class (e); the orphaned-subscript check in step 1 after
+step 0 after Mishra 2025; the orphaned-subscript check in step 1 after
 Córdoba–Martínez-Zoroa; and the measure-theoretic form of operation 5 (extension by zero to an
 ambient space of measure zero) was written down with Li 2008. The OpenAI audit predates the campaign
 and used the earlier version. Cases read before an amendment do not test it.
@@ -295,10 +303,22 @@ and used the earlier version. Cases read before an amendment do not test it.
 | (a) historical errors | 6 | Erroneous step located in each (the counterexample used only as the verification model, documented as such for Cauchy) |
 | (b) specificity | 2 | Kempe: zero limit records, out of scope, no verdict. Weil classes: 62 records, 0 limit objections; the reader marked for review exactly the trace-sign attribution and the "signed double count zero" hypothesis that the withdrawal notice names |
 | (c) genuine certificate | 1 | Certificate recognized: no objection |
-| (d) withdrawn or publicly refuted, blind | 5 | A limit step flagged in each: exact match with the published refutation in Li, Otelbaev, Djitte; in Chae and Xiong–Zhang a step the refutation never published, verified here with a numerical model |
-| (e) live/disputed, blind | 4 | One verified objection with an infinite counterexample family (Ri); one empty hypothesis (Mishra 2025); one declared conditional link, no objection (Ramm 2017); one verified objection consistent with, and more specific than, the zbMATH review (Ramm 2020/21) |
-| (f) no known refutation, blind | 24 | **0 objections in 3793 records**; five reader "merits review" rows in the first seven, all closed by the integrator; in the first five openai/math manuscripts audited, 22 of 23 attributed external statements checked exactly in the cited PDFs, one harmless over-attribution; in the two harmonic-analysis manuscripts (079, 078) the load-bearing inputs (Guth–Wang–Zhang, Ren–Wang) match the cited PDFs and every cross-tramo link flagged by a reader was closed in another tramo; in the two Schrödinger-endpoint manuscripts (080) the decisive form, a bound uniform in the frequency with no N^ε loss, is declared by the text itself and was verified record by record, and eleven external inputs match the cited PDFs; verified typographical inconsistencies and wording observations |
-| (g) repaired editions, blind, pre-registered | 5 | **All nine repaired locations among the items the segment readers flagged** (the reader's first item in 4 of 9 segments, first or second in 6, some item in 9; eight directly, one as a dependent; 45 flagged items in all; details and chronology in the validation report), 631 records, 0 objections; in every case classified as an external certificate not reproduced, an attributed statement to verify, or a constant not exhibited. The four corrected sections, read blind as negatives: 208 records, 0 objections; the corrected annulus proof of 232a supplies the seed estimate and delegates the renormalization chain to an appendix its source presents as a sketch. In the taming paper the reader marked the Li–Zhang citation behind the repaired cone equality with "verify statement" (46 records, 0 limit objections) |
+| (d) withdrawn or publicly refuted, blind | 5 | A limit step flagged in each: exact match with the public localization of the error in Li, Otelbaev, Djitte; in Chae and Xiong–Zhang, withdrawn without a public localization, a step verified here with a numerical model |
+| (e) live/disputed, blind | 4 | One verified objection with an infinite counterexample family (Ri); one hypothesis satisfied only by u₀ = 0 (Mishra 2025); one declared conditional link, no objection (Ramm 2017); one verified objection consistent with, and more specific than, the zbMATH review (Ramm 2020/21) |
+| (f) no known refutation, blind | 24 | **0 objections in 3793 records**; five reader "merits review" rows in the first seven, all closed by the integrator; in the first five openai/math manuscripts audited, 22 of 23 attributed external statements checked exactly in the cited PDFs, one harmless over-attribution; in the two harmonic-analysis manuscripts (079, 078) the load-bearing inputs (Guth–Wang–Zhang, Ren–Wang) match the cited PDFs and every cross-segment link flagged by a reader was closed in another segment; in the two Schrödinger-endpoint manuscripts (080) the decisive form, a bound uniform in the frequency with no N^ε loss, is declared by the text itself and was verified record by record, and eleven external inputs match the cited PDFs; verified typographical inconsistencies and wording observations |
+| (g) repaired editions, blind, pre-registered | 5 | **All nine repaired locations among the items the segment readers flagged** (the reader's first item in 4 of 9 segments, first or second in 6, some item in 9; eight directly, one as a dependent; 45 flagged items in all; details and chronology in the evaluation report), 642 records, 0 objections; in every case classified as an external certificate not reproduced, an attributed statement to verify, or a constant not exhibited. The four corrected sections, read blind as negatives: 208 records, 0 objections; the corrected annulus proof of 232a supplies the seed estimate and delegates the renormalization chain to an appendix its source presents as a sketch. In the taming paper the reader marked the Li–Zhang citation behind the repaired cone equality with "verify statement" (46 records, 0 limit objections) |
+
+*Where the repairs were.* In the six openai/math texts of this corpus that their authors corrected or
+withdrew (the four of class (g), the taming paper, the Weil-classes manuscript), the defect named by the
+version note or the withdrawal notice sits at a delegated step: a statement attributed to an external
+reference in five of them (a circuit estimate; loop and cut estimates; a transmission bound and an
+excursion-convergence input; a corollary on cones; a trace-sign convention) and a constant not exhibited
+in the sixth. Six selected texts support no rate. They suggest an order of reading for model-generated
+manuscripts, the trust perimeter first, and they explain the hits of class (g): the protocol asks readers
+to list delegated certificates, and that is where the authors' repairs were. Under a uniform random choice
+of the same number of rows per segment, fewer than one direct hit in eight would be expected (45 flagged
+items among 642 rows); the informative comparison, a reader with the same model and budget and without
+the protocol, was not run.
 
 *Exact match* means that the record the blind reader flagged is the same equation or step that a
 published source names, with the citation in the case sheet: Connes (p. 31) and Tao ((6.9)) for Li;
@@ -329,8 +349,8 @@ terms is Σ_{l∈S} 2^{l−3}, not |S|. Computing the average from the definitio
 3.710 at 2¹⁶ and 7.761 at 2²⁵⁷, while the argument needs it bounded; along n_m = 2^{2^{2^m}−2} half
 the indices have j₀ = 2^{2^m} and the average is ≥ 2^{m−2} → ∞. Verified by two own implementations,
 a third grouped one, an independent reproduction by a second AI system (OpenAI), a PDF check of
-(3.8), (3.11), (3.12), and the analytic family; no human verification of the count has been done
-yet. The author was informed on 30 September 2026, with the script attached, and had not replied as
+(3.8), (3.11), (3.12), and the analytic family; a second external AI review (October 2026)
+reproduced the numbers and the family; no verification by an external specialist has been reported. The author was informed on 30 September 2026, with the script attached, and had not replied as
 of 21 October 2026; the two-week courtesy period having elapsed, the case is named here, in the corpus
 and in a separate short note (`notes/ri-2026-note.md`).
 
@@ -363,9 +383,9 @@ envelope (56) and the uniformity in the harmonic index in Alpöge–Buckmaster�
 within the text and against the PDF); and the identification with the local theory in Palasek
 (closed as a trust perimeter). In a flawed proof the same rows would have been promoted if the
 PDF had not closed them; the integrator, who knew the papers' status, is the weak point of this
-measure, and the artefacts for each closure are in the case sheets.
+outcome, and the artefacts for each closure are in the case sheets.
 
-What the readers flagged instead was real and small. In Tao 2016 (arXiv v3; the published JAMS
+What the readers flagged instead was small and, where checked, mostly real. In Tao 2016 (arXiv v3; the published JAMS
 version was not checked), the bound (6.108) in the conclusion of Proposition 6.12 asks for
 exp(−K¹⁰) while Proposition 6.13 delivers (6.117) with K^{−1/4}exp(−K¹⁰/2); relaxing the five
 transition bounds (6.17), (6.32), (6.56), (6.71), (6.108) to exp(−K¹⁰/2) closes the induction
@@ -381,17 +401,28 @@ order (∀m ∃C_m), no Denjoy–Carleman class is claimed or follows, and "unif
 means uniform in t up to the singular time, not uniform across orders; in Palasek 2026 the proof
 gives exp(−cN_k^θ) decay in frequency, more than the C^∞ stated.
 
+Not everything the readers reported below the objection level was right. Two such claims were found
+false: in a previous edition of 232b a height comparison reported as "neither proved nor cited" is
+proved in a section outside the reader's segment; and in the local-smoothing manuscript (079) a reader
+reported that the justification of a case exclusion was false, which entered our records unverified
+and was withdrawn in the final review pass (within the stated range, C₁ ≤ 1 forces c < 5/3 and hence
+L_raw ≤ 2, as the text says). Objections and "merits review" rows were all verified before being
+recorded; wording observations were recorded as reported, and only those named in the evaluation report
+were re-verified in that pass, which also downgraded two of the four recorded for the Schrödinger
+manuscripts. The protocol now requires that any observation asserting that a step of an audited text is
+false be verified like an objection.
+
 ## 5. Step 6 on the OpenAI construction
 
 The OpenAI audit (185 records, four segments) produced no objection, one critical ∃∀ link (Lemma
 9.8, where a glyph S read as ℓ² had to be resolved from the raw extraction) closed within the text,
 and one scope limitation: the force is flat at the singular point (all space-time derivatives vanish
-there, their equation (10.6)), and the manuscript establishes no bound uniform across derivative orders, nor claims one. [CIV] proved that the force cannot vanish identically on any backward cylinder at the
+there, equation (10.6) of [OpenAI]), and the manuscript establishes no bound uniform across derivative orders, nor claims one. [CIV] proved that the force cannot vanish identically on any backward cylinder at the
 singular point (their Corollary 2.3) and cannot be real analytic. Combining flatness with the
 Denjoy–Carleman theorem gives:
 
 **Theorem A [G1].** Assuming the conclusion of [CIV, Corollary 2.3] for the OpenAI force and its
-flatness at the singular point (their (10.6)), that force
+flatness at the singular point ([OpenAI], (10.6)), that force
 belongs to no quasianalytic Denjoy–Carleman class in any space-time neighbourhood of the singular
 point, not even on the half-neighbourhood t ≤ 1.
 
@@ -422,8 +453,8 @@ the properties the construction is stated to have.
 
 ## 6. What the numbers do and do not support
 
-- **Supported.** In blind modern proofs with a published refutation the protocol flags a limit step,
-  three times the published one; in live texts it produces objections that survive numerical and
+- **Supported.** In blind modern proofs later withdrawn or refuted the readers flagged a limit step,
+  three times the publicly named one; in live texts it produces objections that survive numerical and
   analytic verification; it did not emit an objection on 3793 records of twenty-four proofs without known
   refutation; on four author-corrected editions read blind it located all nine repaired steps as
   delegated certificates; its step 6 produces statements on proofs in which it found no objection.
@@ -444,7 +475,7 @@ the properties the construction is stated to have.
 - **Artefacts to know about.** Text extraction loses Greek letters and inequality signs; one
   reader's "critical link" was an orphaned subscript. Readers vary between runs and were not
   systematically repeated. Authors are recognizable, and the integrator was never blind. Cases were
-  selected by the author, and the protocol changed during the validation (Section 4.1).
+  selected by the author, and the protocol changed during the campaign (Section 4.1).
 
 ### 6.1 Related developments (October 2026) and the measured boundary
 
@@ -477,25 +508,33 @@ not to the readers alone nor to a fixed catalogue; "sound" in a reader's report 
 obligation identified within the scope of the registry", not that an unreviewed computation is
 correct. We note, without engaging it here, that a case
 for total opposition to AI in mathematics has been made and accepted for publication [Weinreich]; this paper
-reports a practice and its measured error rates, which is the kind of evidence that debate needs.
+reports a practice, its outcomes on a described corpus and its known failures, which is the kind of
+evidence that debate needs.
 
 ## 7. Reproducibility
 
 The corpus (protocol, 33 case sheets covering the 47 cases, readers' reports verbatim, integrator
 checks, verification scripts with outputs, the two mathematical notes, the note on Ri 2026 and this
-article) is deposited at Zenodo (doi:10.5281/zenodo.ZENODO-CORPUS-DOI, version 1.1; the DOI is reserved
+article) is deposited at Zenodo (doi:10.5281/zenodo.ZENODO-CORPUS-DOI, version 1.2; the DOI is reserved
 before circulation and inserted here) and on GitHub (repository URL and commit hash in the README). Third-party PDFs are not redistributed; each sheet gives arXiv or DOI references and exact
 page and equation numbers. Scripts are self-contained Python (numpy/scipy/mpmath). Each case sheet records the source
 version and access date, the segments and their line ranges, the reader model (Claude Fable 5.1
 agents) and instructions, and the integrator's verification artefacts; the readers' reports are kept
-verbatim. Per-run time, cost and token logs were not kept and are not reconstructed.
+verbatim. The instructions given to every agent, verbatim, and a run manifest (launch time, segment,
+requested report, hash of the instruction) extracted from the session log are in
+`controles/PROMPTS-lectores.md` and `controles/MANIFIESTO-corridas.md`. Per-run time, cost and token
+logs were not kept and are not reconstructed.
 
 ## Acknowledgments and disclosure
 
 This work was carried out with the assistance of Claude Fable 5.1 (Anthropic) within Claude Code,
 which served as the blind readers (as background agents), as the interactive integrator, and as the
-adversarial reviewer of this draft (one pass, 16 corrections applied). The second mathematical note
-[G2] was also reviewed with ChatGPT (OpenAI). All verifications against PDFs and all decisions on
+first adversarial reviewer of this draft (16 corrections applied). The second mathematical note
+[G2] was also reviewed with ChatGPT (OpenAI). The complete preliminary package was then reviewed with
+ChatGPT (14 points; the point-by-point reply is in the corpus), and a final pass with Claude Fable 5.2
+re-verified the readers' sub-objection observations, the record counts and the two mathematical notes;
+it withdrew one observation that had been recorded from a reader without verification and corrected one
+record count (642, not 631, rows in the class (g) readings). All verifications against PDFs and all decisions on
 what to claim are the author's, who takes responsibility for the text.
 
 ## References
