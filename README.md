@@ -41,8 +41,10 @@ Appendix A, and neither refuting the OpenAI proof:
 
 - *A quasianalytic obstruction for flat forcing at the singular point of the OpenAI Navier–Stokes
   construction*, doi:10.5281/zenodo.22925482.
-- *Rotation invariance of curl f replaces analyticity in Theorem 1.1 of Constantin–Ignatova–Vicol*
-  (answers their Remark 2.5), doi:10.5281/zenodo.23021281.
+- *Rotation invariance of the curl of the force replaces analyticity in the regularity theorem of
+  Constantin, Ignatova and Vicol* (answers their Remark 2.5), doi:10.5281/zenodo.23021281, registered
+  28 September 2026. The same theorem was proved independently, by the same route, by Ingimarson,
+  Kukavica and Xu (arXiv:2610.25531, 18 October 2026), who do not cite the note.
 
 ## Layout
 
@@ -90,13 +92,18 @@ the corresponding sheet.
 - The readers are AI models; results vary between runs. What is fixed is the registry format and
   the four-data rule, which is what makes a reported objection checkable by a human.
 - The two mathematical notes have been reviewed adversarially (five passes with AI systems) and
-  checked against the cited unique-continuation theorem; they have not yet been reviewed by a human
-  expert. The authors they answer have been informed.
+  checked against the cited unique-continuation theorem; neither note has been reviewed by a human
+  expert. The statement of the second has an independent proof by specialists (arXiv:2610.25531); the
+  first has no external confirmation. The authors they answer have been informed.
+- The author is not a specialist in the audited proofs and does not present himself as one. He went
+  through the Ri computation himself with the PDF in hand; no external specialist has confirmed it.
+  Everything here is stated so that it can be checked without relying on him.
 - The author of the live preprint with the verified objection (Ri 2026) was contacted on 30 September
-  2026 and had not replied as of 21 October 2026; the authors of Constantin–Ignatova–Vicol were informed
-  on 28 September 2026 and had not replied as of the same date. Dates are recorded in the sheets.
+  2026 and had not replied as of 7 December 2026; the authors of Constantin–Ignatova–Vicol were informed
+  on 28 September 2026 and had not replied as of the same date. The other courtesy letters of the
+  corpus were also sent and remain unanswered. Dates are recorded in the sheets.
 
-## Context (October 2026)
+## Context (October–December 2026)
 
 Tao's "Math 2.0" (Caltech, 9–10 October 2026) describes an era of proof abundance in which validation is
 the scarce resource and proposes, among the sustainable uses of AI, "ablation studies" and exploring "the
@@ -107,8 +114,17 @@ mismatches between the Lean code and the text of the OpenAI Navier–Stokes proo
 natural-language text in this corpus is the complementary third reading. Details and sources:
 `controles/informes/contexto-publicacion-21-10.md` (Spanish).
 
+Since then (sources in `controles/informes/contexto-publicacion-07-12.md`): Alpöge and Buckmaster
+released a manuscript and Lean formalization claiming blow-up for Navier–Stokes without force
+(20 November 2026), which, if it stands, makes constraints on the force a statement about a class of
+constructions and no longer about the Millennium question; a proof of the generalized Riemann
+hypothesis was released as Lean code only, which this protocol cannot read, since it audits
+natural-language text; and a forum for commenting on individual openai/math manuscripts (MathHelm)
+opened. As of 7 December 2026 the openai/math changelog records no proof repair or withdrawal after
+7 October for the manuscripts read here.
+
 ## Citation
 
-Giménez, D. (2026). *Limit-passage audit protocol (PCL): evaluation corpus*, version 1.2, 10 November 2026. Zenodo. doi:10.5281/zenodo.ZENODO-CORPUS-DOI
+Giménez, D. (2026). *Limit-passage audit protocol (PCL): evaluation corpus*, version 1.3, 7 December 2026. Zenodo. doi:10.5281/zenodo.ZENODO-CORPUS-DOI
 
 Machine-readable metadata: `CITATION.cff`, `.zenodo.json`. License: `LICENSE.md`.

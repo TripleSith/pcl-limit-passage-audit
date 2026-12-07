@@ -2,7 +2,7 @@
 
 ## Explicación para público general de lo que vamos a publicar
 
-**Dario Giménez** (investigador independiente, Montevideo), con la asistencia de Claude Fable 5.1 (Anthropic) y revisión final con Claude Fable 5.2. Noviembre de 2026. Versión de divulgación del artículo *Auditing limit passages in long analytic proofs with AI readers* y de su corpus de validación.
+**Dario Giménez** (investigador independiente, Montevideo), con la asistencia de Claude Fable 5.1 (Anthropic) y revisión final con Claude Fable 5.2. Noviembre de 2026, actualizada el 7 de diciembre de 2026. Versión de divulgación del artículo *Auditing limit passages in long analytic proofs with AI readers* y de su corpus de validación.
 
 ## 1. En una frase
 
@@ -165,6 +165,8 @@ El ingrediente es un teorema de continuación única de Fabre (1996) para el sis
 
 Las dos notas están depositadas en Zenodo con DOI, fueron revisadas adversarialmente varias veces con sistemas de IA y cotejadas contra el teorema de Fabre en el original, y **no han sido revisadas por un experto humano**. Lo decimos en la primera página de cada una.
 
+**Una confirmación externa del Teorema B.** El 18 de octubre de 2026 tres especialistas (Ingimarson, Kukavica y Xu, arXiv:2610.25531) publicaron una prueba del mismo teorema por el mismo camino: la misma ecuación para la diferencia, el mismo teorema de Fabre y el mismo argumento para el tiempo. Nuestra nota quedó registrada en Zenodo el 28 de septiembre, veinte días antes; ellos no la citan y nada indica que la conocieran. Lo leemos como trabajo independiente. Lo que confirma es que el enunciado es verdadero y el camino funciona, no que nuestro texto esté revisado. El Teorema A sigue sin confirmación externa.
+
 ## 10. Lo que no afirmamos
 
 - **No encontramos ninguna falla en la prueba de OpenAI.** En lo auditado no la hay. Los dos teoremas dicen qué sacrifica la construcción, no que esté mal.
@@ -180,6 +182,8 @@ Las dos notas están depositadas en Zenodo con DOI, fueron revisadas adversarial
 En octubre de 2026 Terence Tao describió la situación actual como una era de *abundancia de pruebas*: las empresas de IA producen demostraciones de problemas abiertos a un ritmo que la comunidad no puede digerir, y lo escaso pasó a ser la validación, la comprensión y la exposición. Propuso, entre los usos sensatos de la IA, los "estudios de ablación" (quitar un ingrediente de una prueba y ver qué sobrevive) y explorar "el vecindario de un teorema" (cambiar hipótesis y ver qué se mantiene). Nuestro sexto paso es exactamente eso, y nuestros dos teoremas son lo que devolvió sobre la construcción de OpenAI.
 
 Al mismo tiempo, Thomas Hales recordó que una prueba verificada en Lean no debe aceptarse sin una auditoría humana de que el enunciado formal dice lo que el teorema pretendía, y un trabajo de Bastounis, Circelli y Hansen documentó dos desajustes entre el código Lean de OpenAI y su prueba en lenguaje natural. Son tres preguntas distintas sobre el mismo objeto: ¿el código prueba lo que dice? ¿el código corresponde al texto? ¿el texto usa en el límite propiedades que certificó? Nosotros hicimos la tercera.
+
+**Actualización al 7 de diciembre de 2026.** El 20 de noviembre Alpöge y Buckmaster publicaron un manuscrito, con formalización en Lean, que afirma que las ecuaciones de Navier–Stokes pueden explotar *sin ninguna fuerza externa*; todavía no fue digerido por la comunidad y su certificado numérico aún no es público. Si se sostiene, las restricciones sobre la fuerza (las de Constantin–Ignatova–Vicol y nuestros dos teoremas) dejan de hablar del problema del milenio y pasan a hablar de una familia de construcciones. También implicaría que el teorema que Ri afirma es falso, sin decir dónde falla su argumento; nuestra objeción señala una estimación concreta y no depende de eso. El mismo día se anunció una prueba de la hipótesis de Riemann generalizada publicada solo como código Lean: un método como el nuestro, que lee texto, no tiene nada que leer ahí. El autor de esta explicación no es especialista en las pruebas auditadas y no se presenta como tal: por eso todo lo que afirmamos está escrito para que otro lo pueda comprobar sin depender de él. Las cartas a los autores se enviaron y siguen sin respuesta.
 
 ## 12. Qué se publica, dónde y con qué licencia
 

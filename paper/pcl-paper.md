@@ -2,10 +2,11 @@
 
 **Dario Giménez** — Independent researcher, Montevideo, Uruguay — dario@onland.com.uy
 
-Version 1.2, 10 November 2026 (v0.1 of 1 October revised after one adversarial review pass; v1.0 of 21 October added the
+Version 1.3, 7 December 2026 (v0.1 of 1 October revised after one adversarial review pass; v1.0 of 21 October added the
 blind rounds on the openai/math collection of 8–18 October, the positive controls on author-corrected
 editions, and names the two live preprints after the courtesy period; v1.1 of 2 November integrated a second adversarial review; v1.2 integrates a final review pass that re-verified the readers' sub-objection
-observations, the record counts and the two mathematical notes; all three reviews are recorded in the corpus; see Acknowledgments).
+observations, the record counts and the two mathematical notes; v1.3 updates the correspondence and the external context to
+7 December and records an independent proof, by specialists, of the statement of the second note; all reviews are recorded in the corpus; see Acknowledgments).
 Prepared with the assistance of Claude Fable 5.1 (Anthropic), which served as readers and integrator's assistant; the complete package was
 reviewed with ChatGPT (OpenAI) and, in the final pass, with Claude Fable 5.2 (Anthropic). The author takes
 responsibility for all statements.
@@ -28,7 +29,9 @@ author-corrected openai/math editions read blind, with the repair locations reco
 report was opened, all nine repairs were among the items the readers flagged, four as the reader's
 first item. Applied to the OpenAI Navier–Stokes construction, the step "what does the proof
 sacrifice" yielded two short conditional results, deposited but not peer reviewed, on the regularity
-and the symmetry of the force at the singular point. We state what the numbers do not support.
+and the symmetry of the force at the singular point; the second was proved independently, by the same
+route, in a preprint by specialists posted three weeks after the deposit. We state what the numbers do
+not support.
 
 ## 1. Introduction
 
@@ -39,7 +42,9 @@ order of ten thousand concurrent agents, reached the result after 88 hours, was 
 another model in a further 17 hours, and exchanged almost five million messages; its computational
 cost was estimated by OpenAI at "several million dollars" [Quanta]. Nine days after the announcement, Constantin, Ignatova and Vicol [CIV] proved that no
 such construction can have a real-analytic force near the singular point: the OpenAI force does not
-satisfy their hypothesis (1.6).
+satisfy their hypothesis (1.6). On 20 November 2026 Alpöge and Buckmaster released a manuscript, with a
+Lean formalization and a computer-assisted certificate not yet public, claiming blow-up without any
+force from smooth compactly supported data [AB]; it is not audited here (Section 6.1).
 
 A kernel check certifies a formal proposition relative to its definitions and axioms; whether that
 proposition is the intended theorem is a separate human audit of statement fidelity [Hales], and a
@@ -62,7 +67,8 @@ proofs with no known flaw. Section 6 states how far those observations go.
 **Contributions.** (i) A registry format and a decision rule (Section 2) that reduce "suspicion" to
 "objection" only when four data are present. (ii) An evaluation on 47 cases (Section 4), reported by
 class. (iii) Two conditional results on the OpenAI construction obtained by the protocol's sixth
-step (Section 5), deposited separately (Zenodo, not peer reviewed) [G1, G2]. (iv) A list of what
+step (Section 5), deposited separately (Zenodo, not peer reviewed) [G1, G2]; the statement of [G2]
+has since been proved independently [IKX]. (iv) A list of what
 the numbers do not support (Section 6).
 
 **Where this sits in October 2026.** Tao describes the present as an era of proof abundance in which
@@ -350,9 +356,14 @@ terms is Σ_{l∈S} 2^{l−3}, not |S|. Computing the average from the definitio
 the indices have j₀ = 2^{2^m} and the average is ≥ 2^{m−2} → ∞. Verified by two own implementations,
 a third grouped one, an independent reproduction by a second AI system (OpenAI), a PDF check of
 (3.8), (3.11), (3.12), and the analytic family; a second external AI review (October 2026)
-reproduced the numbers and the family; no verification by an external specialist has been reported. The author was informed on 30 September 2026, with the script attached, and had not replied as
-of 21 October 2026; the two-week courtesy period having elapsed, the case is named here, in the corpus
-and in a separate short note (`notes/ri-2026-note.md`).
+reproduced the numbers and the family; the author of this paper followed the step-by-step guide with the
+PDF in hand, as a non-specialist; no verification by an external specialist has been reported. The author
+of the preprint was informed on 30 September 2026, with the script attached, and had not replied as
+of 7 December 2026 (the preprint remains at version 1); the two-week courtesy period having elapsed, the
+case is named here, in the corpus and in a separate short note (`notes/ri-2026-note.md`). The theorem
+claimed in the preprint, global regularity of Leray–Hopf solutions without force, is also incompatible
+with the blow-up claimed in [AB]; that bears on the conclusion and not on where the argument fails, and
+the objection above does not depend on it.
 
 **Córdoba–Martínez-Zoroa (the base result of the "blowup with smooth forcing" family).** The
 reader applied Frullani's integral to the printed computation of the sign of the constant C₀ (Lemma
@@ -368,7 +379,8 @@ classified "merits review" by the reader and closed by the integrator.
 ### 4.4 Unrefuted proofs: no final objection
 
 Across 24 selected manuscripts without a known refutation, the workflow produced 3793 registry
-entries and no final objection. These are descriptive outcomes on a purposive corpus, not estimates
+entries and no final objection. (As of 7 December 2026 the changelog of openai/math records no proof
+repair or withdrawal after 7 October for the manuscripts of that collection read here.) These are descriptive outcomes on a purposive corpus, not estimates
 of false-positive rates: correctness labels were not independently established for these
 manuscripts, entries within a text are dependent, and adjudication by the integrator was not blinded.
 The zero is consistent with two readings that the data do not separate, that the texts are correct
@@ -443,11 +455,22 @@ which [CIV] report were compared against the released Lean code by Armstrong and
 
 Both results are short and combine classical tools. They were reviewed adversarially with AI
 systems (three passes for Theorem A; five for the second result, four of them with a second
-system), and the cited unique-continuation theorem was checked in Fabre's original; neither has
-been reviewed by a human expert. The authors of [CIV] were informed on 28 September 2026 and had not
-replied as of 21 October 2026; version 2 of their preprint (29 September) leaves Remark 2.5
-unchanged, and as of 3 October no indexed text answered it (antecedent search recorded in the
-corpus). The results refute nothing: they say what the construction
+system), and the cited unique-continuation theorem was checked in Fabre's original; neither note has
+been reviewed by a human expert.
+
+The statement of [G2] now has an independent proof by specialists. On 18 October 2026 Ingimarson,
+Kukavica and Xu posted a preprint [IKX] that answers the same remark of [CIV] with the same theorem
+and by the same route: the equation for u − R_φ u with the gradient part of the force difference
+absorbed into the pressure, [Fabre, Theorem 1.4], and a Baire category argument for the time thickness
+of the core. They add two remarks that [G2] does not contain (invariance under a single rotation of
+irrational angle suffices; the analyticity hypothesis of [CIV] can be localized to a shell). [G2] was
+registered at Zenodo on 28 September 2026 (DataCite record of the DOI) and sent that day to the authors
+of [CIV]; [IKX] does not cite it, and we have no indication that its authors knew of it. We read this as
+independent work. It is the only external confirmation, so far, of a statement produced by this
+workflow, and it confirms the statement and the route, not our write-up; Theorem A has no such
+confirmation. The authors of [CIV] had not replied as of 7 December 2026; version 2 of their preprint
+(29 September) leaves Remark 2.5 unchanged, and our antecedent search of 3 October, recorded in the
+corpus, predates [IKX]. The results refute nothing: they say what the construction
 sacrifices, the regularity and the symmetry of the force at the singular point, conditionally on
 the properties the construction is stated to have.
 
@@ -467,7 +490,8 @@ the properties the construction is stated to have.
   limit steps: in the trilinear Hilbert transform manuscript an external automatic referee had
   published three such items (an index-boundary hypothesis, an algebraic identity, an inverted
   convention); pre-registered, read and rated sound by the blind readers, flagged by none.
-  Expert validation of the two results. That the exact matches are more than recall of public
+  Expert review of the two notes (the statement of [G2] has an independent proof [IKX]; Theorem A
+  has none). That the exact matches are more than recall of public
   refutations (Section 3). Anything about errors that are not of limit type (Kempe 1879 was
   declared out of scope). Anything about the references a proof cites without reproducing.
   Superiority over the agent run or over [CIV]: the agents were tasked with constructing a blowup,
@@ -477,10 +501,10 @@ the properties the construction is stated to have.
   systematically repeated. Authors are recognizable, and the integrator was never blind. Cases were
   selected by the author, and the protocol changed during the campaign (Section 4.1).
 
-### 6.1 Related developments (October 2026) and the measured boundary
+### 6.1 Related developments (October–December 2026) and the measured boundary
 
 Two independent instruments have, since the first draft, found defects in texts of this corpus that this
-protocol does not look for. An automatic referee (OSVerify, Stanford), which by 21 October reports five major
+protocol does not look for. An automatic referee (OSVerify, Stanford), which as of 7 December reports five major
 and thirteen minor items over eleven openai/math preprints, each verified by human experts [OSV], published
 three items on the trilinear Hilbert transform manuscript (086) before our reading: an index-boundary
 hypothesis, an algebraic identity, an inverted counting convention. They were pre-registered; the blind readers
@@ -499,10 +523,23 @@ kernel check with statement audit [Hales], formal/informal comparison [BCH], and
 text (this work), ask different questions; whether they are complementary in practice is a hypothesis
 this corpus motivates and does not test.
 
+The context moved again before this version. On 20 November 2026 Alpöge and Buckmaster released a
+79-page manuscript with a Lean formalization claiming blow-up for the equations without force [AB], and
+Alpöge a proof of the generalized Riemann hypothesis released only as Lean code, which Tao lists as the
+least digested of the results announced that day [Tao-Nov]. Two consequences for this work. If the
+unforced result stands, constraints on the force of forced constructions, the subject of [CIV], [G1],
+[G2] and [IKX], no longer bear on the Millennium question itself and remain statements about a class of
+constructions. And a proof that exists only as formal code has no text for this protocol to read: the
+limit audit applies to natural-language manuscripts and to nothing else. A forum where researchers
+comment under their real names on individual manuscripts of the openai/math collection opened in
+November [MathHelm]; reader reports of the kind kept in this corpus are raw material for that sort of
+digestion, and whether they are of use there is untested.
+
 On disclosure and responsibility the practice here follows the norms Tao has proposed [Tao-views]: every use of
 AI is disclosed (the readers are AI systems; the integrator is the author; the two notes were reviewed with a
-second system), the author can present the protocol, the corpus and the two notes at expert level, and does
-not claim to present the audited proofs as a specialist would. All results here are attributed to the
+second system), and the author, who is not a specialist in the audited proofs nor in the analysis used in
+the two notes and does not present himself as one, can explain the protocol and the corpus and went through
+the Ri computation himself; this is why every claim is stated so that it can be checked without relying on him. All results here are attributed to the
 complete human–AI workflow (blind readers, integrator with reference checks and numerical models),
 not to the readers alone nor to a fixed catalogue; "sound" in a reader's report means "no pending
 obligation identified within the scope of the registry", not that an unreviewed computation is
@@ -515,7 +552,7 @@ evidence that debate needs.
 
 The corpus (protocol, 33 case sheets covering the 47 cases, readers' reports verbatim, integrator
 checks, verification scripts with outputs, the two mathematical notes, the note on Ri 2026 and this
-article) is deposited at Zenodo (doi:10.5281/zenodo.ZENODO-CORPUS-DOI, version 1.2; the DOI is reserved
+article) is deposited at Zenodo (doi:10.5281/zenodo.ZENODO-CORPUS-DOI, version 1.3; the DOI is reserved
 before circulation and inserted here) and on GitHub (repository URL and commit hash in the README). Third-party PDFs are not redistributed; each sheet gives arXiv or DOI references and exact
 page and equation numbers. Scripts are self-contained Python (numpy/scipy/mpmath). Each case sheet records the source
 version and access date, the segments and their line ranges, the reader model (Claude Fable 5.1
@@ -535,7 +572,9 @@ ChatGPT (14 points; the point-by-point reply is in the corpus), and a final pass
 re-verified the readers' sub-objection observations, the record counts and the two mathematical notes;
 it withdrew one observation that had been recorded from a reader without verification and corrected one
 record count (642, not 631, rows in the class (g) readings). All verifications against PDFs and all decisions on
-what to claim are the author's, who takes responsibility for the text.
+what to claim are the author's, who takes responsibility for the text. Version 1.3 (7 December 2026) was
+prepared with Claude Fable 5.2: it updates the correspondence status and the external context, and adds the
+comparison of [G2] with [IKX].
 
 ## References
 
@@ -543,7 +582,11 @@ what to claim are the author's, who takes responsibility for the text.
 - [Quanta] K. Kakaes, *AI Has Solved One of Math's $1 Million Millennium Prize Problems*, Quanta Magazine, 8 September 2026, https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/ (figures: "10,000 or so" agents, "After 88 hours", "an additional 17 hours", "almost 5 million messages", cost "several million dollars" as an estimate attributed to S. Bubeck; the article gives no token figures). Token counts and dollar figures circulated by secondary press are not used here.
 - [CIV] P. Constantin, M. Ignatova, V. Vicol, *Regularity of asymptotically axisymmetric solutions to the 3D Navier–Stokes equations with analytic forcing*, arXiv:2609.20803 (2026).
 - [G1] D. Giménez, *A quasianalytic obstruction for flat forcing at the singular point of the OpenAI Navier–Stokes construction*, Zenodo, doi:10.5281/zenodo.22925482 (2026).
-- [G2] D. Giménez, *Rotation invariance of curl f replaces analyticity in Theorem 1.1 of Constantin–Ignatova–Vicol*, Zenodo, doi:10.5281/zenodo.23021281 (2026).
+- [G2] D. Giménez, *Rotation invariance of the curl of the force replaces analyticity in the regularity theorem of Constantin, Ignatova and Vicol*, Zenodo, doi:10.5281/zenodo.23021281 (registered 28 September 2026).
+- [IKX] B. Ingimarson, I. Kukavica, Q. Xu, *Regularity of asymptotically axisymmetric Navier–Stokes flows with rotationally invariant curl of the force*, arXiv:2610.25531v1 (18 October 2026).
+- [AB] L. Alpöge, T. Buckmaster, *Finite-time blow-up for the Navier–Stokes equations*, manuscript (79 pages, version of 20 November 2026) and Lean formalization, https://github.com/tristanbuckmaster/navier-stokes/ (consulted 7 December 2026).
+- [Tao-Nov] T. Tao, *Unforced Euler singularity, unforced Navier–Stokes singularity, and the Generalized Riemann Hypothesis*, blog post, 20 November 2026, https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/
+- [MathHelm] MathHelm scientific committee, *Introducing MathHelm: a place to discuss AI-generated papers*, guest post on T. Tao's blog, 13 November 2026; https://mathhelm.org/
 - [Fabre] C. Fabre, *Uniqueness results for Stokes equations and their consequences in linear and nonlinear control problems*, ESAIM Contrôle Optim. Calc. Var. 1 (1996) 267–302.
 - [Chae] D. Chae, *Global regularity for the 3D Navier–Stokes and the 3D Euler equations*, arXiv:0711.2453v1 (15 November 2007); withdrawn by the author the next day.
 - [Li] X.-J. Li, *A proof of the Riemann hypothesis*, arXiv:0807.0090v1 (2008); v4 withdrawn July 2008; later versions (2024–2025) not audited.
@@ -561,7 +604,7 @@ what to claim are the author's, who takes responsibility for the text.
 - [Hales] T. Hales, *What mathematicians should know about the Lean theorem prover: questions of reliability and AI*, guest post on T. Tao's blog, 9 October 2026.
 - [BCH] A. Bastounis, F. Circelli, A. C. Hansen, *Navier–Stokes lost in translation: why Lean verification of AI autoformalisation does not guarantee correct natural language proofs*, arXiv:2610.08144 (6 October 2026).
 - [AGMAI] Advisory Group on Mathematics and Artificial Intelligence, *General guidelines for the responsible release of AI-generated mathematics* (29 September 2026) and *On OpenAI's release of mathematical results* (6 October 2026), https://agmai.org/
-- [OSV] OSVerify, *One-sided verification under limited expert review*, case studies on openai/math preprints, https://osverify.github.io/ (consulted 21 October 2026).
+- [OSV] OSVerify, *One-sided verification under limited expert review*, case studies on openai/math preprints, https://osverify.github.io/ (consulted 21 October and 7 December 2026).
 - [SS] M. Sienicki, K. Sienicki, *A human audit of OpenAI's AI-generated mathematical proofs*, arXiv:2608.14673v3 (2026).
 - [Weinreich] M. Weinreich, *The crisis of AI-generated mathematics*, arXiv:2608.02859v2 (18 October 2026), to appear in Notices Amer. Math. Soc.
 - [CMZ] D. Córdoba, L. Martínez-Zoroa, *Finite time singularities of smooth solutions for the 2D incompressible porous media (IPM) equation with a smooth source*, arXiv:2410.22920v3 (2025).

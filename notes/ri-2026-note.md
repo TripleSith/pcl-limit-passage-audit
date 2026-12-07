@@ -2,7 +2,7 @@
 
 **Dario Giménez** — Independent researcher, Montevideo, Uruguay — dario@onland.com.uy
 
-Note of 21 October 2026, revised 2 November 2026. Found on 26 September 2026 by two blind AI readers (Claude Fable 5.1, Anthropic) following the limit-passage audit protocol (PCL); verified by the author with two independent implementations, a PDF check and an analytic argument, and reproduced by a second AI system (OpenAI, 27 September 2026). The author of the preprint was informed on 30 September 2026 and had not replied as of 21 October 2026. This note is part of the PCL validation corpus (doi:10.5281/zenodo.ZENODO-CORPUS-DOI), case sheet `controles/FICHA-ri-2026.md`.
+Note of 21 October 2026, revised 2 November and 7 December 2026. Found on 26 September 2026 by two blind AI readers (Claude Fable 5.1, Anthropic) following the limit-passage audit protocol (PCL); verified by the author with two independent implementations, a PDF check and an analytic argument, and reproduced by a second AI system (OpenAI, 27 September 2026). The author of the preprint was informed on 30 September 2026 and had not replied as of 7 December 2026. This note is part of the PCL evaluation corpus (doi:10.5281/zenodo.ZENODO-CORPUS-DOI), case sheet `controles/FICHA-ri-2026.md`.
 
 ## 1. The claim and the step
 
@@ -56,17 +56,19 @@ If (3.12) does not hold with a universal constant, C₂ in (3.15) carries a fact
 2. Integrator's first implementation, grouped by dyadic index (`controles/ri_averaging_check.py`, output `controles/salida-ri-averaging.txt`).
 3. Second implementation by direct enumeration up to n = 2^18 and exact grouped computation up to n = 2^397, including the n = 16 table, the floor/ceiling readings and the family n_m (`controles/ri_check_v2.py`, 27 September; the k = 1 term of the grouped function corrected after an external review).
 4. Independent reproduction by a second AI system (OpenAI, 27 September 2026), re-derived from the definitions rather than copied from the first scripts: recurrence of order O(p) with assertions, three routes agreeing (`controles/ri_check_v3_openai.py`). The two own implementations use different logic (grouping by dyadic index; direct enumeration), so a shared transcription error would not pass unnoticed between them; the analytic family in Section 3 needs no computation at all.
-5. PDF check of (2.2), (3.1), (3.5), (3.8), (3.11), (3.12) and of the uses in (3.14), (3.15), (3.29)–(3.30) on the rendered pages; a step-by-step guide for a human verification with the PDF in hand is in `controles/RI-2026-verificacion-humana.md`. No verification by an external specialist has been reported to the author of this note; the author's own checks are the ones listed above. A second external review (October 2026) reproduced the numbers and the analytic family and corrected the statement about the average outside the windows that an earlier draft of this note contained.
+5. PDF check of (2.2), (3.1), (3.5), (3.8), (3.11), (3.12) and of the uses in (3.14), (3.15), (3.29)–(3.30) on the rendered pages; a step-by-step guide for a human verification with the PDF in hand is in `controles/RI-2026-verificacion-humana.md`. The author of this note followed that guide himself; he is not a specialist in the field and does not present himself as one. No verification by an external specialist has been reported to him. A second external review (October 2026) reproduced the numbers and the analytic family and corrected the statement about the average outside the windows that an earlier draft of this note contained.
 
 Reproduce: `python controles/ri_check_v2.py` prints every number quoted above.
 
 ## 6. Correspondence
 
-A neutral letter, phrased as a question and with the script attached, was sent to the author of arXiv:2601.15685 on 30 September 2026. No reply had been received as of 21 October 2026. In accordance with the corpus policy (two-week courtesy period before naming a live preprint), the case is now named.
+A neutral letter, phrased as a question and with the script attached, was sent to the author of arXiv:2601.15685 on 30 September 2026. No reply had been received as of 7 December 2026, and the preprint remains at version 1. In accordance with the corpus policy (two-week courtesy period before naming a live preprint), the case is now named.
+
+On 20 November 2026 L. Alpöge and T. Buckmaster released a manuscript, with a Lean formalization, claiming finite-time blow-up for the three-dimensional equations without force from smooth compactly supported data (https://github.com/tristanbuckmaster/navier-stokes/). If that result stands, the theorem claimed in arXiv:2601.15685 is false. That bears on the conclusion of the preprint, not on where its argument fails; the objection of this note is to one printed estimate and does not depend on it.
 
 ## References
 
 - M.-H. Ri, *Global regularity for the Navier–Stokes equations with application to global solvability for the Euler equations*, arXiv:2601.15685v1 (2026).
-- D. Giménez, *Limit-passage audit protocol (PCL): validation corpus*, version 1.0, Zenodo, doi:10.5281/zenodo.ZENODO-CORPUS-DOI (2026): `controles/FICHA-ri-2026.md`, `controles/control-ciego-ri-2026.md`, `controles/RI-2026-verificacion-humana.md`.
+- D. Giménez, *Limit-passage audit protocol (PCL): evaluation corpus*, version 1.3, Zenodo, doi:10.5281/zenodo.ZENODO-CORPUS-DOI (2026): `controles/FICHA-ri-2026.md`, `controles/control-ciego-ri-2026.md`, `controles/RI-2026-verificacion-humana.md`.
 
 License: CC BY 4.0 (text), MIT (scripts).

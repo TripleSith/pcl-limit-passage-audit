@@ -1,4 +1,4 @@
-# Evaluation report (10 November 2026; first version 1 October 2026; file name kept from earlier versions)
+# Evaluation report (10 November 2026, status lines updated 7 December 2026; first version 1 October 2026; file name kept from earlier versions)
 
 All cases were processed with the same registry template and the same decision rule. "Blind" means
 the AI readers received the extracted text and the protocol only, with no information on the
@@ -39,7 +39,7 @@ protocol records it as such: no objection.
 | Case | Protocol output | Status |
 |---|---|---|
 | Ri 2026, arXiv:2601.15685 | (3.12) counts dyadic indices instead of integers; with j₀(2k) = ⌈log₂k⌉+2 the average (1/n)Σ b(j₀(2k)) is 3.006 at n = 2¹⁴, 3.710 at 2¹⁶, 7.761 at 2²⁵⁷; analytic family n_m = 2^{2^{2^m}−2} with average ≥ 2^{m−2} → ∞ | Four implementations (two own, one grouped, one external), PDF check, analytic proof; author contacted 30-09-2026, no reply as of 21-10-2026; separate note `notes/ri-2026-note.md` |
-| Mishra 2025, arXiv:2504.10494 | Hypothesis satisfied only by u₀ = 0 (Φ ≡ 0) plus ≥ 8 further errors | `mishra_product_check.py`; courtesy letter drafted |
+| Mishra 2025, arXiv:2504.10494 | Hypothesis satisfied only by u₀ = 0 (Φ ≡ 0) plus ≥ 8 further errors | `mishra_product_check.py`; courtesy letter sent, no reply as of 7 December 2026 |
 | Ramm 2017 | The critical ∃∀ (21) is an explicit hypothesis: declared link, no objection | Calibration case |
 | Ramm 2020/2021 (published, disputed) | Classical inequality (60) with kernel (t−s)^{−5/4} has right-hand side +∞; the regularized version is a fractional derivative D^{1/4}b ~ b(0)t^{−1/4}/Γ(3/4) → ∞; ψ ~ t^{1/4}; sign of (I+B) vs (I−B)^{−1} | `ramm_hypersingular_check.py`; consistent with (and more specific than) the zbMATH review |
 
@@ -106,7 +106,7 @@ locations lie in four manuscripts and several hits share one alert, so these are
 independent detections. Items that do not coincide with a repair are not thereby false positives;
 their status is undetermined.
 
-Record counts in this section are the numbered rows of table (a) of each reader report, recounted on 10 November 2026 (642; an earlier figure of 642 summed the approximate counts the readers declared). For scale: the 45 flagged items are 7% of the 642 rows, and under a uniform random choice of the same number of rows per segment fewer than one direct hit in eight would be expected; a uniform choice is a weak null, because the protocol asks readers to list delegated certificates and the repairs were at delegated steps (a statement attributed to an external reference in three of the four manuscripts, a constant not exhibited in the fourth). The informative baseline, a reader with the same model and budget and without the protocol, was not run.
+Record counts in this section are the numbered rows of table (a) of each reader report, recounted on 10 November 2026 (642; an earlier figure of 631 summed the approximate counts the readers declared). For scale: the 45 flagged items are 7% of the 642 rows, and under a uniform random choice of the same number of rows per segment fewer than one direct hit in eight would be expected; a uniform choice is a weak null, because the protocol asks readers to list delegated certificates and the repairs were at delegated steps (a statement attributed to an external reference in three of the four manuscripts, a constant not exhibited in the fourth). The informative baseline, a reader with the same model and budget and without the protocol, was not run.
 
 
 The four corrected sections were afterwards read blind as negatives (`controles/control-oai-etapa1ter-2026.md`): about 208 records, 0 objections; every new certificate exists and says what is attributed to it. The corrected annulus section of 232a proves the seed crossing estimate itself and delegates the renormalization chain to Appendix A of Glazman–Lammers, which that paper presents as a sketch ("we do not provide further details"): the repair moved the trust perimeter rather than removing it. A "merits review" item of a previous-edition reader (height comparison "neither proved nor cited" in 232b) turned out to be proved, without a label, in a segment that reader had not read: a cross-segment false alarm, recorded as such.

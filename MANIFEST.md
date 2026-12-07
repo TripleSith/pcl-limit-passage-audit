@@ -1,6 +1,6 @@
 # Manifest
 
-223 archivos.
+224 archivos.
 
 - `PROCEDIMIENTO.md`
 - `nota-metodologica.md`
@@ -141,6 +141,7 @@
 - `controles/informes/cmz-2024-integrador.md`
 - `controles/informes/cmz-2024-tramo1.md`
 - `controles/informes/cmz-2024-tramo2.md`
+- `controles/informes/contexto-publicacion-07-12.md`
 - `controles/informes/contexto-publicacion-21-10.md`
 - `controles/informes/gkp-2010-lector.md`
 - `controles/informes/oai-078-tramo1.md`

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this corpus or the protocol, please cite it as below."
 type: dataset
 title: "Limit-passage audit protocol (PCL): evaluation corpus"
-version: "1.2"
-date-released: "2026-11-10"
+version: "1.3"
+date-released: "2026-12-07"
 authors:
   - family-names: "Giménez"
     given-names: "Dario"
@@ -38,7 +38,7 @@ references:
     doi: "10.5281/zenodo.22925482"
     year: 2026
   - type: article
-    title: "Rotation invariance of curl f replaces analyticity in Theorem 1.1 of Constantin-Ignatova-Vicol"
+    title: "Rotation invariance of the curl of the force replaces analyticity in the regularity theorem of Constantin, Ignatova and Vicol"
     authors:
       - family-names: "Giménez"
         given-names: "Dario"

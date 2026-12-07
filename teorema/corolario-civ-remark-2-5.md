@@ -167,3 +167,11 @@ Nota breve en LaTeX (`nota/nota-curl-invariancia.tex`) con el Lema 1, el Teorema
 Crédito a Claude Fable 5.1 (Anthropic); mención de las dos revisiones. Actualizar en la nota
 cuasianalítica y en la web el punto "reemplazar cuasianaliticidad por invariancia rotacional de
 curl f" de "abierto" a "resuelto, sujeto a revisión especializada".
+
+## Adenda del 7-12-2026: prueba independiente
+
+El 18-10-2026 Ingimarson, Kukavica y Xu publicaron arXiv:2610.25531, que prueba el mismo teorema por el
+mismo camino (diferencia u − R_φ u, [Fabre, Teorema 1.4], Baire) y añade dos observaciones que esta nota
+no tiene (basta una rotación de ángulo irracional; la analiticidad de CIV puede localizarse a una cáscara).
+No citan esta nota, registrada en Zenodo el 28-09-2026; se lee como trabajo independiente. Cotejo en
+`controles/informes/antecedentes-corolario-civ.md`.

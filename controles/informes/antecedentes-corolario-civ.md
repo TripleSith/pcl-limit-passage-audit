@@ -56,3 +56,25 @@ MathOverflow solo vía buscador web. Repetir la búsqueda antes de cualquier dif
 particular, cuando aparezca Part II de Lei–Ren o una v3 de CIV.
 
 Archivos: `fuentes/civ-2026-arxiv-2609.20803v2.*`, `fuentes/lei-ren-2026-arxiv-2609.35406.*`.
+
+## Adenda del 7-12-2026: la búsqueda repetida encontró una prueba independiente
+
+Al repetir la búsqueda antes de publicar apareció **arXiv:2610.25531** (B. Ingimarson, I. Kukavica, Q. Xu,
+*Regularity of asymptotically axisymmetric Navier–Stokes flows with rotationally invariant curl of the
+force*, 18-10-2026, v1). Leída entera en su versión HTML.
+
+- Enunciado: su Teorema 1 es el Teorema 1.1 de CIV con la analiticidad reemplazada por la invariancia por
+  rotación de curl f, sin regularidad ni cota inferior del radio del núcleo. Coincide con el Teorema 2 de
+  nuestra nota; su Proposición 1 coincide con nuestro Lema 1.
+- Método: d = u − R_φ u; potencial explícito χ(x,t) = ∫₀¹ g(sx,t)·x ds para g = f − R_φ f irrotacional,
+  absorbido en la presión; [Fabre, Teorema 1.4] con a = u_k δ_{jl}, b = U_j δ_{kl}; Baire sobre los cerrados
+  de tiempos con núcleo común; densidad y continuidad. Es el mismo camino.
+- Lo que añaden: basta la invariancia bajo una rotación de ángulo irracional (su Remark 1); la analiticidad
+  de CIV puede localizarse a una cáscara (su Remark 2).
+- No citan nuestra nota. Agradecimientos: «We used ChatGPT for help with writing and some arguments».
+- Fechas: nuestra nota lleva fecha 27-09-2026, DOI registrado en DataCite el 28-09-2026 20:29 UTC, carta a
+  CIV el 28-09. Su preprint es del 18-10-2026.
+
+Lectura: trabajo independiente (no hay indicio de lo contrario y la pregunta estaba planteada en público).
+No se afirma prioridad más allá de las fechas de los registros, que cualquiera puede consultar. Borrador de
+carta de cortesía a los autores: `nota/correo-IKX.md`.

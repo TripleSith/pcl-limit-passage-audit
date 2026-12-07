@@ -1,7 +1,7 @@
 {
   "title": "Limit-passage audit protocol (PCL): evaluation corpus",
-  "version": "1.2",
-  "publication_date": "2026-11-10",
+  "version": "1.3",
+  "publication_date": "2026-12-07",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "CC-BY-4.0",
@@ -15,7 +15,8 @@
     {"identifier": "10.5281/zenodo.22925482", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
     {"identifier": "10.5281/zenodo.23021281", "relation": "references", "resource_type": "publication-preprint", "scheme": "doi"},
     {"identifier": "arXiv:2601.15685", "relation": "reviews", "resource_type": "publication-preprint", "scheme": "arxiv"},
-    {"identifier": "arXiv:2609.20803", "relation": "references", "resource_type": "publication-preprint", "scheme": "arxiv"}
+    {"identifier": "arXiv:2609.20803", "relation": "references", "resource_type": "publication-preprint", "scheme": "arxiv"},
+    {"identifier": "arXiv:2610.25531", "relation": "references", "resource_type": "publication-preprint", "scheme": "arxiv"}
   ],
-  "notes": "Version 1.2, 10 November 2026 (three review passes integrated). The author of arXiv:2601.15685 (verified objection, separate note in notes/) was contacted on 30 September 2026 and the authors of arXiv:2609.20803 on 28 September 2026; neither had replied as of 21 October 2026."
+  "notes": "Version 1.3, 7 December 2026 (three review passes integrated; correspondence and context updated). The author of arXiv:2601.15685 (verified objection, separate note in notes/) was contacted on 30 September 2026 and the authors of arXiv:2609.20803 on 28 September 2026; neither had replied as of 7 December 2026. The statement of the second mathematical note (doi:10.5281/zenodo.23021281, registered 28 September 2026) was proved independently in arXiv:2610.25531 (18 October 2026)."
 }
