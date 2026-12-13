@@ -2,7 +2,7 @@
 
 **Dario Giménez** — Independent researcher, Montevideo, Uruguay — dario@onland.com.uy
 
-Note of 21 October 2026, revised 2 November and 7 December 2026. Found on 26 September 2026 by two blind AI readers (Claude Fable 5.1, Anthropic) following the limit-passage audit protocol (PCL); verified by the author with two independent implementations, a PDF check and an analytic argument, and reproduced by a second AI system (OpenAI, 27 September 2026). The author of the preprint was informed on 30 September 2026 and had not replied as of 7 December 2026. This note is part of the PCL evaluation corpus (doi:10.5281/zenodo.ZENODO-CORPUS-DOI), case sheet `controles/FICHA-ri-2026.md`.
+Note of 21 October 2026, revised 2 November and 7 December 2026. Found on 26 September 2026 by two blind AI readers (Claude Fable 5.1, Anthropic) following the limit-passage audit protocol (PCL); verified by the author with two independent implementations, a PDF check and an analytic argument, and reproduced by a second AI system (OpenAI, 27 September 2026). The author of the preprint was informed on 30 September 2026 and had not replied as of 7 December 2026. This note is part of the PCL evaluation corpus (doi:10.5281/zenodo.25155466), case sheet `controles/FICHA-ri-2026.md`.
 
 ## 1. The claim and the step
 
@@ -69,6 +69,6 @@ On 20 November 2026 L. Alpöge and T. Buckmaster released a manuscript, with a L
 ## References
 
 - M.-H. Ri, *Global regularity for the Navier–Stokes equations with application to global solvability for the Euler equations*, arXiv:2601.15685v1 (2026).
-- D. Giménez, *Limit-passage audit protocol (PCL): evaluation corpus*, version 1.3, Zenodo, doi:10.5281/zenodo.ZENODO-CORPUS-DOI (2026): `controles/FICHA-ri-2026.md`, `controles/control-ciego-ri-2026.md`, `controles/RI-2026-verificacion-humana.md`.
+- D. Giménez, *Limit-passage audit protocol (PCL): evaluation corpus*, version 1.3, Zenodo, doi:10.5281/zenodo.25155466 (2026): `controles/FICHA-ri-2026.md`, `controles/control-ciego-ri-2026.md`, `controles/RI-2026-verificacion-humana.md`.
 
 License: CC BY 4.0 (text), MIT (scripts).

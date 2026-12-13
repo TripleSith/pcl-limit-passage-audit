@@ -552,8 +552,8 @@ evidence that debate needs.
 
 The corpus (protocol, 33 case sheets covering the 47 cases, readers' reports verbatim, integrator
 checks, verification scripts with outputs, the two mathematical notes, the note on Ri 2026 and this
-article) is deposited at Zenodo (doi:10.5281/zenodo.ZENODO-CORPUS-DOI, version 1.3; the DOI is reserved
-before circulation and inserted here) and on GitHub (GITHUB-REPO-URL). Third-party PDFs are not redistributed; each sheet gives arXiv or DOI references and exact
+article) is deposited at Zenodo (doi:10.5281/zenodo.25155466, version 1.3; the DOI is reserved
+before circulation and inserted here) and on GitHub (https://github.com/TripleSith/pcl-limit-passage-audit). Third-party PDFs are not redistributed; each sheet gives arXiv or DOI references and exact
 page and equation numbers. Scripts are self-contained Python (numpy/scipy/mpmath). Each case sheet records the source
 version and access date, the segments and their line ranges, the reader model (Claude Fable 5.1
 agents) and instructions, and the integrator's verification artefacts; the readers' reports are kept

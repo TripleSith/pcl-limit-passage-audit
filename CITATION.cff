@@ -3,13 +3,13 @@ message: "If you use this corpus or the protocol, please cite it as below."
 type: dataset
 title: "Limit-passage audit protocol (PCL): evaluation corpus"
 version: "1.3"
-date-released: "2026-12-07"
+date-released: "2026-12-13"
 authors:
   - family-names: "Giménez"
     given-names: "Dario"
     affiliation: "Independent researcher, Montevideo, Uruguay"
     email: "dario@onland.com.uy"
-doi: "10.5281/zenodo.ZENODO-CORPUS-DOI"
+doi: "10.5281/zenodo.25155466"
 license: "CC-BY-4.0"
 keywords:
   - "proof verification"

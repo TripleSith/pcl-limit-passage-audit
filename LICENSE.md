@@ -12,7 +12,7 @@ provided you give appropriate credit, link to the license and indicate if change
 Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 Suggested attribution: Giménez, D. (2026). *Limit-passage audit protocol (PCL): evaluation
-corpus*, version 1.3, Zenodo, doi:10.5281/zenodo.ZENODO-CORPUS-DOI.
+corpus*, version 1.3, Zenodo, doi:10.5281/zenodo.25155466.
 
 ## Scripts
 

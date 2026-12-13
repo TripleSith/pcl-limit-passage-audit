@@ -125,8 +125,8 @@ opened. As of 7 December 2026 the openai/math changelog records no proof repair 
 
 ## Citation
 
-Giménez, D. (2026). *Limit-passage audit protocol (PCL): evaluation corpus*, version 1.3, 7 December 2026. Zenodo. doi:10.5281/zenodo.ZENODO-CORPUS-DOI
+Giménez, D. (2026). *Limit-passage audit protocol (PCL): evaluation corpus*, version 1.3, 7 December 2026. Zenodo. doi:10.5281/zenodo.25155466
 
-Repository: GITHUB-REPO-URL
+Repository: https://github.com/TripleSith/pcl-limit-passage-audit
 
 Machine-readable metadata: `CITATION.cff`, `.zenodo.json`. License: `LICENSE.md`.
